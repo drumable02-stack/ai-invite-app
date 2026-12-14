@@ -16,7 +16,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Clipboard from "expo-clipboard";
 import { useStore } from "./store";
 import { preset } from "./config/appPreset";
-import { Service, descriptions } from "./data/services";
+import { Service } from "./data/services";
 import { Ticket, valid } from "./model";
 import { Banner, mock, demo } from "./ads";
 import { logos } from "./logos";
@@ -97,9 +97,11 @@ export function Btn({
 }
 export function Page({
   guide,
+  headerAction,
   children,
 }: {
-  guide: string;
+  guide?: string;
+  headerAction?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const { message, setMessage, busy } = useStore();
@@ -125,32 +127,35 @@ export function Page({
             {preset.name}
           </Text>
           {(demo || mock) && <Text style={st.badge}>테스트 모드</Text>}
+          {headerAction}
         </View>
-        <View
-          style={[
-            st.row,
-            {
-              backgroundColor: c.tint,
-              paddingHorizontal: 12,
-              paddingVertical: 9,
-              borderRadius: 12,
-              gap: 7,
-            },
-          ]}
-        >
-          <Ionicons name="sparkles" size={16} color={c.blue} />
-          <Text
-            style={{
-              color: c.ink,
-              fontSize: 13,
-              fontWeight: "500",
-              flex: 1,
-              lineHeight: 18,
-            }}
+        {guide && (
+          <View
+            style={[
+              st.row,
+              {
+                backgroundColor: c.tint,
+                paddingHorizontal: 12,
+                paddingVertical: 9,
+                borderRadius: 12,
+                gap: 7,
+              },
+            ]}
           >
-            {guide}
-          </Text>
-        </View>
+            <Ionicons name="sparkles" size={16} color={c.blue} />
+            <Text
+              style={{
+                color: c.ink,
+                fontSize: 13,
+                fontWeight: "500",
+                flex: 1,
+                lineHeight: 18,
+              }}
+            >
+              {guide}
+            </Text>
+          </View>
+        )}
         {children}
       </ScrollView>
       {focused && !!message && (
@@ -159,7 +164,7 @@ export function Page({
           onPress={() => setMessage("")}
           style={{
             position: "absolute",
-            bottom: 64,
+            bottom: 72,
             alignSelf: "center",
             backgroundColor: c.ink,
             padding: 15,
@@ -197,11 +202,11 @@ export function Page({
 
 export function Brand({
   s,
-  detail = false,
+
   badge,
 }: {
   s: Service;
-  detail?: boolean;
+
   badge?: React.ReactNode;
 }) {
   return (
@@ -226,7 +231,6 @@ export function Brand({
           {badge}
         </View>
         <Text style={{ fontSize: 12, color: c.muted }}>{s.en}</Text>
-        {detail && <Text style={st.sub}>{descriptions[s.id]}</Text>}
       </View>
     </>
   );

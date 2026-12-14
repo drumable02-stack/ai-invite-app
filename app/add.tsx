@@ -1,30 +1,20 @@
 import React, { useState } from "react";
-import {
-  Text,
-  TextInput,
-  View,
-  Pressable,
-  ScrollView,
-  Modal,
-  Keyboard,
-} from "react-native";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Text, TextInput, View, Keyboard } from "react-native";
+import { ServiceGrid } from "../src/ServiceGrid";
 import { services, Service } from "../src/data/services";
-import { Page, Btn, c, st, Brand } from "../src/ui";
+import { Page, Btn, c, st } from "../src/ui";
 import { useStore } from "../src/store";
 import { valid } from "../src/model";
 export default function Add() {
-  const [s, select] = useState<Service>(),
+  const [s, select] = useState<Service>(services[0]),
     [input, set] = useState(""),
-    [n, count] = useState("1"),
-    [open, show] = useState(false);
+    [n, count] = useState("1");
   const { rows, run, setMessage } = useStore();
-  const { bottom } = useSafeAreaInsets();
+
   async function save() {
     Keyboard.dismiss();
     const value = input.trim();
-    if (!s) return setMessage("먼저 AI 서비스를 선택해 주세요.");
+
     if (!valid(value, s.domains))
       return setMessage("초대 코드나 링크를 다시 확인해 주세요.");
     if (!/^([1-9]|[1-4][0-9]|50)$/.test(n))
@@ -38,29 +28,20 @@ export default function Add() {
     }
   }
   return (
-    <Page guide="코드와 횟수를 적고 광고를 보면 등록돼요">
-      <View style={st.card}>
-        <Text style={st.title}>초대장 등록</Text>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            Keyboard.dismiss();
-            show(true);
-          }}
-          style={[st.row, st.input]}
-        >
-          {s ? (
-            <Brand s={s} />
-          ) : (
-            <Text style={[st.text, { flex: 1, fontWeight: "600" }]}>
-              AI 서비스 선택하기
-            </Text>
-          )}
-          <Ionicons name="chevron-down" color={c.muted} size={20} />
-        </Pressable>
+    <Page>
+      <Text style={st.title}>어떤 AI 초대장을 등록할까요?</Text>
+      <ServiceGrid
+        selected={s}
+        onSelect={(item) => {
+          Keyboard.dismiss();
+          select(item);
+        }}
+      />
+      <View style={[st.card, { padding: 16, gap: 12 }]}>
+        <Text style={st.title}>{s.name} 초대장 등록</Text>
         <View style={{ gap: 8 }}>
           <Text style={st.text}>
-            {s?.domains ? "초대 코드 또는 링크" : "초대 코드"}
+            {s.domains ? "초대 코드 또는 링크" : "초대 코드"}
           </Text>
           <TextInput
             style={st.input}
@@ -73,7 +54,7 @@ export default function Add() {
           />
           <Text style={st.sub}>
             영문, 숫자, 밑줄, 붙임표로 4~100자
-            {s?.domains ? " 또는 " + s.domains.join(", ") + " 링크" : ""}
+            {s.domains ? " 또는 " + s.domains.join(", ") + " 링크" : ""}
           </Text>
         </View>
         <View style={st.row}>
@@ -98,84 +79,6 @@ export default function Add() {
         </View>
         <Btn active title="광고 보고 초대장 등록하기" on={save} />
       </View>
-      <Modal
-        transparent
-        visible={open}
-        animationType="slide"
-        onRequestClose={() => show(false)}
-      >
-        <View
-          style={{
-            flex: 1,
-            justifyContent: "flex-end",
-            backgroundColor: "#191F2866",
-          }}
-        >
-          <Pressable
-            accessibilityLabel="닫기"
-            style={{ flex: 1 }}
-            onPress={() => show(false)}
-          />
-          <View
-            style={{
-              height: "82%",
-              overflow: "hidden",
-              backgroundColor: c.card,
-              borderTopLeftRadius: 26,
-              borderTopRightRadius: 26,
-              padding: 20,
-              paddingBottom: bottom + 16,
-            }}
-          >
-            <View
-              style={[
-                st.row,
-                {
-                  justifyContent: "space-between",
-                  backgroundColor: c.card,
-                  paddingBottom: 12,
-                  borderBottomColor: c.line,
-                  borderBottomWidth: 1,
-                },
-              ]}
-            >
-              <Text style={st.title}>AI 서비스 선택하기</Text>
-              <Btn title="닫기" on={() => show(false)} />
-            </View>
-            <ScrollView
-              style={{ flex: 1, overflow: "hidden", marginTop: 8 }}
-              contentContainerStyle={{ paddingTop: 2 }}
-              showsVerticalScrollIndicator={false}
-            >
-              {services.map((item) => (
-                <Pressable
-                  key={item.id}
-                  accessibilityRole="button"
-                  style={[
-                    st.row,
-                    {
-                      paddingVertical: 14,
-                      borderBottomColor: c.line,
-                      borderBottomWidth: 1,
-                    },
-                  ]}
-                  onPress={() => {
-                    select(item);
-                    show(false);
-                  }}
-                >
-                  <Brand s={item} detail />
-                  <Ionicons
-                    name={s === item ? "checkmark-circle" : "chevron-forward"}
-                    color={s === item ? c.blue : c.muted}
-                    size={19}
-                  />
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
     </Page>
   );
 }

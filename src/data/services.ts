@@ -1,6 +1,6 @@
 // Set home and allowed domains after confirming each provider.
 export type Service = {
-  id: keyof typeof descriptions;
+  id: keyof typeof guides;
   name: string;
   en: string;
   status: string;
@@ -34,18 +34,84 @@ export const services: Service[] = (
   domains: domains && [...domains],
 }));
 
-export const descriptions = {
-  pickle: "나만의 가상 비서",
-  muse: "아이디어와 창작 도우미",
-  duet: "클로드와 함께하는 작업",
-  guest: "클로드 체험 초대권",
-  manus: "여러 단계의 업무 도우미",
-  cue: "대화로 찾는 답변",
-  crack: "캐릭터와 나누는 대화",
-  dream: "상상을 그림으로 표현",
-  aside: "곁에서 돕는 작업 비서",
-  vooy: "여행과 일정 도우미",
-  keyring: "개인 정보를 연결하는 비서",
-  pally: "친구와 소통하는 도우미",
-  instinct: "맞춤 추천 도우미",
+// Language labels describe the app interface, not the languages spoken by the model.
+export const guides = {
+  pickle: {
+    summary: "전화, 쇼핑 주문, 식당 예약을 대신해요.",
+    features: "전화 대행 · 주문 · 예약",
+    languages: "한국어, 영어 등 5개",
+    join: "피클 앱에서 초대 코드 사용",
+  },
+  muse: {
+    summary: "메일을 정리하고 식당 예약을 도와줘요.",
+    features: "메일 관리 · 일정 조율 · 예약",
+    languages: "한국어, 영어 등 46개",
+    join: "Meta Muse 앱에서 초대 확인",
+  },
+  duet: {
+    summary: "아침마다 할 일과 회의 준비를 정리해요.",
+    features: "아침 브리핑 · 회의 준비",
+    languages: "한국어, 영어 등 32개",
+    join: "Claude Duet 앱에서 초대 확인",
+  },
+  guest: {
+    summary: "글쓰기와 복잡한 문제 풀이를 도와줘요.",
+    features: "글쓰기 · 자료 조사 · 코딩",
+    languages: "한국어, 영어 등 32개",
+    join: "클로드 계정으로 게스트패스 사용",
+  },
+  manus: {
+    summary: "자료를 분석해 보고서로 만들어요.",
+    features: "웹 조사 · 분석 · 문서 제작",
+    languages: "한국어, 영어 등 22개",
+    join: "초대 링크 열기 또는 코드 사용",
+  },
+  cue: {
+    summary: "연결한 앱으로 여행과 일정을 계획해요.",
+    features: "여행 계획 · 일정 관리",
+    languages: "한국어, 영어 등 23개",
+    join: "Cue 앱에서 초대 확인",
+  },
+  crack: {
+    summary: "캐릭터와 대화하며 이야기를 만들어요.",
+    features: "캐릭터 제작 · 이야기 채팅",
+    languages: "한국어",
+    join: "크랙 앱에서 초대 확인",
+  },
+  dream: {
+    summary: "대본과 사진으로 제품 영상을 만들어요.",
+    features: "영상 제작 · 장면 편집",
+    languages: "한국어, 영어 등 (웹 화면)",
+    join: "드림랜더 웹에서 초대 확인",
+  },
+  aside: {
+    summary: "여러 웹사이트에서 업무를 처리해요.",
+    features: "웹 탐색 · 자료 수집 · 업무 자동화",
+    languages: "공식 사이트에서 확인",
+    join: "어사이드 브라우저 설치 후 확인",
+  },
+  vooy: {
+    summary: "메신저로 맛집과 이동 경로를 찾아줘요.",
+    features: "장소 추천 · 동선 계획",
+    languages: "한국어, 영어, 일본어",
+    join: "vooy 앱에서 초대 확인",
+  },
+  keyring: {
+    summary: "채팅으로 부탁한 일을 대신 처리해요.",
+    features: "채팅 요청 · 일상 업무 대행",
+    languages: "한국어",
+    join: "키링 앱에서 초대 확인",
+  },
+  pally: {
+    summary: "메신저에서 메일과 일정을 관리해요.",
+    features: "메일 관리 · 일정 · 알림",
+    languages: "공식 사이트에서 확인",
+    join: "공식 사이트에서 메신저 연결",
+  },
+  instinct: {
+    summary: "식당 예약과 항공편, 숙소 찾기를 도와요.",
+    features: "식당 예약 · 여행 준비",
+    languages: "공식 사이트에서 확인",
+    join: "인스팅트 웹에서 로그인 후 확인",
+  },
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import { Platform, Text } from "react-native";
+import { Platform, Text, View, Image } from "react-native";
 import Constants from "expo-constants";
 import { preset } from "./config/appPreset";
 export const demo =
@@ -15,24 +15,79 @@ const sdk: typeof import("react-native-google-mobile-ads") | null = mock
   : // eslint-disable-next-line @typescript-eslint/no-require-imports
     require("react-native-google-mobile-ads");
 export function Banner() {
-  if (!sdk)
-    return (
-      <Text
-        style={{
-          color: preset.colors.muted,
-          textAlign: "center",
-          padding: 6,
-          fontSize: 11,
-        }}
-      >
-        광고 · 초대장모아
-      </Text>
-    );
+  const c = preset.colors;
   return (
-    <sdk.BannerAd
-      unitId={process.env.EXPO_PUBLIC_BANNER || sdk.TestIds.BANNER}
-      size={sdk.BannerAdSize.BANNER}
-    />
+    <View
+      style={{
+        height: 66,
+        width: "100%",
+        borderTopColor: c.line,
+        borderTopWidth: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: c.card,
+      }}
+    >
+      {sdk ? (
+        <>
+          <Text
+            style={{
+              color: c.muted,
+              fontSize: 9,
+              fontWeight: "700",
+              backgroundColor: c.bg,
+              lineHeight: 12,
+              paddingHorizontal: 4,
+              borderRadius: 3,
+            }}
+          >
+            AD
+          </Text>
+          <sdk.BannerAd
+            unitId={process.env.EXPO_PUBLIC_BANNER || sdk.TestIds.BANNER}
+            size={sdk.BannerAdSize.BANNER}
+          />
+        </>
+      ) : (
+        <View
+          style={{
+            width: "100%",
+            maxWidth: 520,
+            paddingHorizontal: 16,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 12,
+          }}
+        >
+          <Image
+            source={require("../assets/icon.png")}
+            style={{ width: 44, height: 44, borderRadius: 12 }}
+          />
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={{ color: c.ink, fontSize: 14, fontWeight: "600" }}>
+              AI 초대장, 한곳에서 만나요
+            </Text>
+            <Text style={{ color: c.muted, fontSize: 12 }}>
+              초대장모아 · 테스트 광고
+            </Text>
+          </View>
+          <Text
+            style={{
+              color: c.muted,
+              fontSize: 10,
+              fontWeight: "700",
+              borderWidth: 1,
+              borderColor: c.line,
+              paddingHorizontal: 5,
+              paddingVertical: 2,
+              borderRadius: 5,
+            }}
+          >
+            AD
+          </Text>
+        </View>
+      )}
+    </View>
   );
 }
 export async function showAd() {

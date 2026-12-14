@@ -19,6 +19,12 @@ npx expo export -p web -p android
 
 환경변수가 없으면 AsyncStorage에 UUID와 13개 데모 서비스를 저장합니다. 연습용 코드는 실제 이용권이 아닙니다. 로컬 등록은 해당 기기에서만 보이고 자기 초대장은 수령할 수 없습니다. 브라우저 사이트 데이터를 지우면 로컬 기록과 익명 세션이 사라집니다.
 
+## 서비스 선택과 안내
+
+받기와 등록 탭은 같은 5열 그리드를 사용합니다. 받기 탭의 돋보기를 누르면 검색과 필터가 열립니다. 그리드에서 게스트패스는 짧은 이름으로 표시하고 선택하면 전체 이름을 보여 줍니다.
+
+서비스별 설명은 `src/data/services.ts`의 `guides`에서 관리합니다. 앱 9종의 기능과 화면 언어는 [출처 목록](assets/logos/SOURCES.md)의 App Store 식별자로 조회한 한국 스토어 메타데이터를 참고했습니다. 나머지 서비스는 [Dream Render](https://dreamrender.com), [Aside](https://aside.com), [Pally](https://pally.com), [Instinct](https://instinct.com)의 소개를 참고했습니다. 언어는 앱 또는 사이트 표시 기준이며 AI 응답 언어와 다를 수 있습니다. 가입 안내는 초대장 사용 경로를 요약한 것으로, 실제 가입 조건과 코드 사용 가능 여부는 발급처에서 확인해야 합니다.
+
 ## 설정과 운영
 
 - src/config/appPreset.ts에서 앱 이름, 색상, 필터 이름을 변경합니다. 필터는 all, hot, new, available 키로 구분합니다.

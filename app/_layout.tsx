@@ -13,12 +13,13 @@ export default function Layout() {
       <Tabs
         screenOptions={{
           headerShown: false,
+          tabBarLabelStyle: { fontSize: 11, lineHeight: 16 },
           tabBarActiveTintColor: c.blue,
           tabBarInactiveTintColor: c.muted,
           tabBarStyle: {
-            height: 62 + bottom,
-            paddingBottom: bottom + 5,
-            paddingTop: 5,
+            height: 64 + bottom,
+            paddingBottom: bottom + 3,
+            paddingTop: 1,
             backgroundColor: c.card,
             borderTopColor: c.line,
           },
@@ -30,9 +31,9 @@ export default function Layout() {
               key={icon}
               name={["index", "add", "mine"][i]}
               options={{
-                title: ["초대장 찾기", "초대장 등록", "내 초대장"][i],
+                title: ["초대장 받기", "초대장 등록", "내 초대장"][i],
                 tabBarIcon: ({ color }) => (
-                  <Ionicons name={icon} color={color} size={24} />
+                  <Ionicons name={icon} color={color} size={22} />
                 ),
               }}
             />
