@@ -1,6 +1,7 @@
 import { useIsFocused } from "@react-navigation/native";
 import React from "react";
 import {
+  Image,
   View,
   Text,
   Pressable,
@@ -15,10 +16,10 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Clipboard from "expo-clipboard";
 import { useStore } from "./store";
 import { preset } from "./config/appPreset";
-import { Service } from "./data/services";
+import { Service, descriptions } from "./data/services";
 import { Ticket, valid } from "./model";
 import { Banner, mock, demo } from "./ads";
-import { SymbolIcon, describe } from "./Symbol";
+import { logos } from "./logos";
 export const c = preset.colors;
 export const st = StyleSheet.create({
   row: {
@@ -111,28 +112,40 @@ export function Page({
           alignSelf: "center",
           width: "100%",
           maxWidth: 560,
-          padding: 18,
-          gap: 14,
+          paddingHorizontal: 14,
+          paddingVertical: 12,
+          gap: 9,
         }}
       >
         <View style={st.row}>
-          <Ionicons name="mail" size={30} color={c.blue} />
+          <Ionicons name="mail" size={24} color={c.blue} />
           <Text
-            style={[st.title, { fontSize: 25, fontWeight: "800", flex: 1 }]}
+            style={[st.title, { fontSize: 21, fontWeight: "700", flex: 1 }]}
           >
             {preset.name}
           </Text>
           {(demo || mock) && <Text style={st.badge}>테스트 모드</Text>}
         </View>
-        <View style={[st.card, st.row, { padding: 15, gap: 8 }]}>
-          <Ionicons name="sparkles" size={18} color={c.blue} />
+        <View
+          style={[
+            st.row,
+            {
+              backgroundColor: c.tint,
+              paddingHorizontal: 12,
+              paddingVertical: 9,
+              borderRadius: 12,
+              gap: 7,
+            },
+          ]}
+        >
+          <Ionicons name="sparkles" size={16} color={c.blue} />
           <Text
             style={{
               color: c.ink,
-              fontSize: 14,
-              fontWeight: "600",
+              fontSize: 13,
+              fontWeight: "500",
               flex: 1,
-              lineHeight: 21,
+              lineHeight: 18,
             }}
           >
             {guide}
@@ -181,14 +194,39 @@ export function Page({
     </SafeAreaView>
   );
 }
-export function Brand({ s, detail = false }: { s: Service; detail?: boolean }) {
+
+export function Brand({
+  s,
+  detail = false,
+  badge,
+}: {
+  s: Service;
+  detail?: boolean;
+  badge?: React.ReactNode;
+}) {
   return (
     <>
-      <SymbolIcon s={s} />
-      <View style={{ flex: 1, gap: 3 }}>
-        <Text style={st.title}>{s.name}</Text>
-        <Text style={st.sub}>{s.en}</Text>
-        {detail && <Text style={st.sub}>{describe(s)}</Text>}
+      <Image
+        source={logos[s.id]}
+        resizeMode="contain"
+        style={{
+          width: 44,
+          height: 44,
+          borderRadius: 12,
+          borderWidth: 1,
+          borderColor: c.line,
+          backgroundColor: c.card,
+        }}
+      />
+      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+        <View style={[st.row, { gap: 5 }]}>
+          <Text style={{ fontSize: 16, fontWeight: "600", color: c.ink }}>
+            {s.name}
+          </Text>
+          {badge}
+        </View>
+        <Text style={{ fontSize: 12, color: c.muted }}>{s.en}</Text>
+        {detail && <Text style={st.sub}>{descriptions[s.id]}</Text>}
       </View>
     </>
   );
@@ -197,45 +235,61 @@ export function Heading({
   s,
   left,
   total,
+  action,
 }: {
   s: Service;
   left: number;
   total: number;
+  action?: React.ReactNode;
 }) {
   const hot = s.status === "HOT";
+  const badge =
+    left > 0 ? (
+      <Text
+        style={{
+          fontSize: 11,
+          fontWeight: "600",
+          color: hot ? "#C64030" : "#00804D",
+          backgroundColor: hot ? "#FFF0EC" : "#E2FAF0",
+          paddingHorizontal: 6,
+          paddingVertical: 2,
+          borderRadius: 6,
+        }}
+      >
+        {hot ? "인기" : "신규"}
+      </Text>
+    ) : null;
   return (
     <>
-      <View style={st.row}>
-        <Brand s={s} />
-        <Text
-          style={[
-            st.badge,
-            !left
-              ? { color: c.muted, backgroundColor: c.bg }
-              : hot
-                ? { color: "#C64030", backgroundColor: "#FFF0EC" }
-                : { color: "#00804D", backgroundColor: "#E2FAF0" },
-          ]}
-        >
-          {!left ? "대기 중" : hot ? "인기" : "신규"}
-        </Text>
+      <View style={[st.row, { flexWrap: "nowrap" }]}>
+        <Brand s={s} badge={badge} />
+        {action}
       </View>
       <View style={st.row}>
         <View
-          style={{ flex: 1, height: 7, borderRadius: 7, backgroundColor: c.bg }}
+          style={{ flex: 1, height: 4, borderRadius: 4, backgroundColor: c.bg }}
         >
           <View
             style={{
-              width: `${(100 * left) / (total || 1)}%`,
+              width: `${total ? (100 * left) / total : 0}%`,
+              height: 4,
+              borderRadius: 4,
               backgroundColor: c.mint,
-              height: 7,
-              borderRadius: 7,
             }}
           />
         </View>
-        <Text style={st.sub}>
-          {total}장 중{" "}
-          <Text style={{ fontWeight: "700", color: c.ink }}>{left}장 남음</Text>
+        <Text
+          style={{
+            fontSize: 12,
+            color: c.muted,
+            fontVariant: ["tabular-nums"],
+          }}
+        >
+          {action
+            ? left
+              ? left + "장 남음"
+              : "잔여 없음"
+            : `${total}장 중 ${left}장 남음`}
         </Text>
       </View>
     </>

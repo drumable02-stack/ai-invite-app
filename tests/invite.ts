@@ -98,3 +98,36 @@ test("필터 키와 광고 대상", () => {
     assert.ok(needsAd(op));
   assert.ok(!needsAd("list") && !needsAd("report"));
 });
+
+test("서비스별 연습 코드 재고와 이전 수령 기록 유지", async () => {
+  const { localTickets } = await import("../src/seed");
+  const { services } = await import("../src/data/services");
+  const rows = localTickets();
+  assert.equal(new Set(rows.map((t) => t.value)).size, rows.length);
+  for (const s of services) {
+    const group = rows.filter((t) => t.service === s.id);
+    assert.equal(
+      group.reduce((n, t) => n + t.left, 0),
+      s.stock,
+    );
+    assert.ok(group.length >= 2 && group.length <= 3);
+    const next = change(rows, { op: "claim", id: s.id }, "");
+    assert.ok(
+      next.some((t) => t.service === s.id && !t.received && t.left > 0),
+    );
+    const reported = change(next, { op: "report", id: s.id }, "");
+    assert.deepEqual(localTickets(reported), reported);
+  }
+  const mine = change(
+    [],
+    { op: "add", id: "cue", value: "MINE", count: 4 },
+    "user",
+  );
+  const old = { ...rows[0], received: true, total: 10, reports: 1 };
+  const migrated = localTickets([old, ...mine]);
+  assert.ok(migrated[0].reported && migrated[0].received);
+  assert.deepEqual(
+    migrated.filter((t) => t.mine),
+    mine,
+  );
+});

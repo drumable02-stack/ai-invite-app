@@ -1,3 +1,4 @@
+import { localTickets } from "./seed";
 import "react-native-url-polyfill/auto";
 import React, {
   createContext,
@@ -25,18 +26,6 @@ const db =
       })
     : null;
 
-const seed = services.map((s, i) => ({
-  id: s.id,
-  service: s.id,
-  value: "AI-" + (83001 + i),
-  total: 10,
-  left: s.stock,
-  paused: false,
-  reports: 0,
-  reported: false,
-  mine: false,
-  received: false,
-}));
 async function sync(a: Action) {
   let uuid = await AsyncStorage.getItem("device");
   if (!uuid) {
@@ -47,18 +36,7 @@ async function sync(a: Action) {
   if (!db) {
     const name = "local:" + uuid;
     const rows = change(
-      (
-        (JSON.parse((await AsyncStorage.getItem(name)) ?? "null") ??
-          seed) as Ticket[]
-      ).map((t) =>
-        t.mine
-          ? t
-          : {
-              ...t,
-              reported: t.reports > 0,
-              value: seed.find((x) => x.id === t.id)?.value ?? t.value,
-            },
-      ),
+      localTickets(JSON.parse((await AsyncStorage.getItem(name)) ?? "[]")),
       a,
       randomUUID(),
       s?.domains,

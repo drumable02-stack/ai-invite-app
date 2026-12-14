@@ -118,7 +118,8 @@ export default function Add() {
           />
           <View
             style={{
-              maxHeight: "82%",
+              height: "82%",
+              overflow: "hidden",
               backgroundColor: c.card,
               borderTopLeftRadius: 26,
               borderTopRightRadius: 26,
@@ -126,11 +127,26 @@ export default function Add() {
               paddingBottom: bottom + 16,
             }}
           >
-            <View style={[st.row, { justifyContent: "space-between" }]}>
+            <View
+              style={[
+                st.row,
+                {
+                  justifyContent: "space-between",
+                  backgroundColor: c.card,
+                  paddingBottom: 12,
+                  borderBottomColor: c.line,
+                  borderBottomWidth: 1,
+                },
+              ]}
+            >
               <Text style={st.title}>AI 서비스 선택하기</Text>
               <Btn title="닫기" on={() => show(false)} />
             </View>
-            <ScrollView>
+            <ScrollView
+              style={{ flex: 1, overflow: "hidden", marginTop: 8 }}
+              contentContainerStyle={{ paddingTop: 2 }}
+              showsVerticalScrollIndicator={false}
+            >
               {services.map((item) => (
                 <Pressable
                   key={item.id}
