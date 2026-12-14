@@ -1,3 +1,4 @@
+import { Suggestion } from "./Suggestion";
 import React from "react";
 import {
   Image,
@@ -22,6 +23,7 @@ export function ServiceGrid({
   onSelect: (s: Service) => void;
   active?: (s: Service) => boolean;
 }) {
+  const [open, show] = React.useState(false);
   const { width } = useWindowDimensions();
   return (
     <View style={styles.grid}>
@@ -79,6 +81,47 @@ export function ServiceGrid({
           </View>
         );
       })}
+      <View style={styles.cell}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="서비스 제안"
+          onPress={() => show(true)}
+          style={({ pressed }) => [
+            styles.tile,
+            {
+              borderStyle: "dashed",
+              borderColor: "#CBD5E1",
+              backgroundColor: pressed ? c.tint : c.card,
+            },
+          ]}
+        >
+          <Text
+            style={{
+              color: c.muted,
+              fontSize: 23,
+              fontWeight: "700",
+              width: 34,
+              lineHeight: 34,
+              borderRadius: 17,
+              textAlign: "center",
+              backgroundColor: c.bg,
+            }}
+          >
+            ?
+          </Text>
+          <Text
+            numberOfLines={1}
+            style={{
+              fontSize: width < 350 ? 10 : 11,
+              color: "#475569",
+              fontWeight: "600",
+            }}
+          >
+            서비스 제안
+          </Text>
+        </Pressable>
+      </View>
+      {open && <Suggestion close={() => show(false)} />}
     </View>
   );
 }

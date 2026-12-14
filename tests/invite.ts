@@ -1,3 +1,5 @@
+import { normalizeRequest, submitAfterAd } from "../src/request";
+import { examples, services } from "../src/data/services";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -52,6 +54,26 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
         ])
       ).rows[0].items;
     }
+    await call(1, "list", "");
+    await db.exec("set role authenticated");
+    await assert.rejects(db.query("select * from public.service_requests"));
+    await assert.rejects(db.query("select submit_service_request('   ')"));
+    await db.query("select submit_service_request('My AI', null, true)");
+    await db.query("select submit_service_request(' My  AI ', '설명')");
+    await assert.rejects(db.query("select submit_service_request('my ai')"));
+    await assert.rejects(
+      db.query("select submit_service_request('MY AI',null,true)"),
+    );
+    await db.exec("reset role");
+    await call(2, "list", "");
+    await db.query("select submit_service_request('My AI')");
+    assert.equal(
+      (await db.query("select * from public.service_requests")).rows.length,
+      2,
+    );
+    await db.exec("set role anon");
+    await assert.rejects(db.query("select submit_service_request('anon')"));
+    await db.exec("reset role");
     const a = { value: "https://manus.im/test", count: 4 };
     await assert.rejects(call(1, "add", "cue", a));
     const [{ id }] = await call(1, "add", "manus", a);
@@ -130,4 +152,41 @@ test("서비스별 연습 코드 재고와 이전 수령 기록 유지", async (
     migrated.filter((t) => t.mine),
     mine,
   );
+});
+test("제안 검증 및 광고 미완료 시 저장 방지", async () => {
+  assert.throws(() => normalizeRequest("　 \t", "내용"));
+  assert.throws(() => normalizeRequest("가".repeat(81), ""));
+  assert.deepEqual(normalizeRequest(" My   AI ", "  "), {
+    name: "My AI",
+    details: "",
+  });
+  const calls: string[] = [];
+  const check = async () => {
+    calls.push("check");
+  };
+  const save = async () => {
+    calls.push("save");
+  };
+  await assert.rejects(submitAfterAd(check, async () => false, save));
+  assert.deepEqual(calls, ["check"]);
+  await submitAfterAd(
+    check,
+    async () => {
+      calls.push("ad");
+      return true;
+    },
+    save,
+  );
+  assert.deepEqual(calls, ["check", "check", "ad", "save"]);
+});
+test("13개 서비스에 서로 다른 활용 예시 26개", () => {
+  const titles = new Set<string>();
+  for (const s of services) {
+    assert.equal(examples[s.id].length, 2);
+    for (const [title, question, result] of examples[s.id]) {
+      assert.ok(title && question && result);
+      titles.add(title);
+    }
+  }
+  assert.equal(titles.size, 26);
 });

@@ -81,3 +81,41 @@ do $$ begin
   alter publication supabase_realtime add table public.inventory_clock;
  end if;
 end $$;
+
+-- Service suggestions: Supabase anonymous sessions use the authenticated role.
+create table if not exists public.service_requests (
+  id uuid primary key default gen_random_uuid(),
+  requester uuid not null,
+  name text not null check (char_length(name) between 1 and 80 and name ~ '[^[:space:]]'),
+  details text check (char_length(details) <= 500),
+  created_at timestamptz not null default now()
+);
+create unique index if not exists service_requests_per_user
+  on public.service_requests(requester, lower(name));
+alter table public.service_requests enable row level security;
+revoke all on public.service_requests from public, anon, authenticated;
+
+create or replace function public.submit_service_request(
+  p_name text, p_details text default null, p_check_only boolean default false
+) returns void language plpgsql security definer set search_path='' as $$
+declare
+  u uuid := auth.uid();
+  title text := btrim(regexp_replace(p_name, '[[:space:]　]+', ' ', 'g'));
+  note text := nullif(btrim(p_details), '');
+begin
+  if u is null then raise exception '익명 세션이 필요해요.'; end if;
+  if title is null or title = '' then raise exception 'AI 서비스 이름을 입력해 주세요.'; end if;
+  if char_length(title)>80 or char_length(note)>500 then
+    raise exception '이름은 80자, 설명은 500자까지 입력해 주세요.';
+  end if;
+  if p_check_only then
+    if exists(select 1 from public.service_requests where requester=u and lower(name)=lower(title)) then
+      raise exception '이미 제안한 서비스예요.';
+    end if;
+    return;
+  end if;
+  insert into public.service_requests(requester,name,details) values(u,title,note);
+exception when unique_violation then raise exception '이미 제안한 서비스예요.';
+end $$;
+revoke all on function public.submit_service_request(text,text,boolean) from public,anon;
+grant execute on function public.submit_service_request(text,text,boolean) to authenticated;

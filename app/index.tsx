@@ -1,3 +1,4 @@
+import { Examples } from "../src/Examples";
 import React, { useState } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -127,16 +128,16 @@ export default function Find() {
           </View>
         </>
       )}
+      <ServiceGrid
+        items={list.map((x) => x.s)}
+        selected={current?.s}
+        onSelect={select}
+        active={(s) => list.some((x) => x.s === s && x.left > 0)}
+      />
       {!current ? (
         <Text style={st.sub}>조건에 맞는 AI가 없어요.</Text>
       ) : (
         <>
-          <ServiceGrid
-            items={list.map((x) => x.s)}
-            selected={current.s}
-            onSelect={select}
-            active={(s) => list.some((x) => x.s === s && x.left > 0)}
-          />
           <View
             style={{
               backgroundColor: "#E9EDF2",
@@ -202,6 +203,7 @@ export default function Find() {
               {name}
               {particle} 이런 일을 대신해요
             </Text>
+            <Examples key={current.s.id} service={current.s} />
             {Object.entries({
               "주요 기능": info.features,
               "지원 언어": info.languages,

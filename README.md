@@ -45,13 +45,20 @@ npx eas-cli build -p android --profile production
 preview는 APK, production은 AAB입니다. 동적 설정 사용 시 EAS에서 제공하는 projectId를 app.config.ts의 extra.eas.projectId에 반영하세요. EAS 프로젝트에도 공개 환경변수를 설정합니다.
 
 - app.json의 react-native-google-mobile-ads.androidAppId는 Google 테스트 ID입니다. src/ads.tsx에서 EXPO_PUBLIC_REWARD, EXPO_PUBLIC_BANNER 미지정 시 테스트 광고를 사용합니다. 네이티브 설정 변경 후 재빌드하세요. 웹, Expo Go, 로컬 환경에서는 1.2초 모의 광고를 사용합니다.
-- 하단 배너와 보상형 광고를 사용합니다. 수령, 등록, 일시정지, 재개, 1회 추가, 삭제 확정은 광고 완료 후에만 실행합니다. 조회, 복사, 신고, 삭제 취소는 광고 없이 실행합니다.
+- 하단 배너와 보상형 광고를 사용합니다. 수령, 등록, 일시정지, 재개, 1회 추가, 삭제 확정, 서비스 제안은 광고 완료 후에만 실행합니다. 조회, 복사, 신고, 삭제 취소는 광고 없이 실행합니다.
 - Android에서 광고가 로드되지 않거나 사용자가 완료 전에 닫으면 작업은 실행되지 않습니다. 서버는 광고 완료를 독립 검증하지 않습니다. 출시 전 서버 측 보상 검증, 광고 동의, 개인정보 처리방침, 광고를 거절할 경우 기본 기능 접근을 제한하는 방식이 AdMob 정책에 부합하는지 검토하세요.
 - 서비스 로고는 assets/logos의 256×256 PNG를 사용합니다. [파일별 출처 및 사용 유의사항](assets/logos/SOURCES.md)을 확인하세요.
 
 ## 기존 Supabase 업데이트
 
 기존 데이터가 있는 경우 초기화 SQL 전체를 다시 실행하지 마세요. 아래의 `create or replace function public.invite`부터 `grant execute`까지 실행해 개인별 신고 상태와 등록순 배정을 적용하세요. 이전 우선순위 열은 읽거나 쓰지 않습니다. 새 프로젝트에서는 아래 전체를 한 번 실행하세요.
+
+## 서비스 제안과 활용 예시
+
+- 받기와 등록 탭의 물음표를 누르면 제안서를 작성할 수 있습니다. 이름은 필수(80자), 링크 또는 설명은 선택(500자)입니다. 같은 사용자의 서비스명은 대소문자, 양끝 공백과 연속 공백을 정리해 중복을 막습니다.
+- 데모는 기기별 AsyncStorage에만 저장합니다. Supabase에서는 익명 로그인 후 submit_service_request를 검사 모드로 호출하고 광고 완료 후 저장합니다. RLS로 직접 접근을 차단했습니다. 운영자는 SQL Editor에서 public.service_requests를 검토할 수 있습니다.
+- 기존 프로젝트에는 supabase/schema.sql의 `-- Service suggestions`부터 아래의 제출 함수 권한 부여까지 적용하세요. 신규 설치용 SQL은 `npm run --silent sql`로 서비스 목록까지 포함해 생성합니다.
+- src/data/services.ts의 examples는 각 서비스의 공개 기능을 설명하기 위해 작성한 대화 예시입니다. 가격, 날짜, 예약 결과 등은 가상 데이터입니다. 지원 언어는 앱 화면 기준이며 공개 정보가 부족한 서비스의 자세한 가입 조건은 발급처에 확인하세요.
 
 ## Supabase 초기화 SQL
 
@@ -139,6 +146,44 @@ do $$ begin
   alter publication supabase_realtime add table public.inventory_clock;
  end if;
 end $$;
+
+-- Service suggestions: Supabase anonymous sessions use the authenticated role.
+create table if not exists public.service_requests (
+  id uuid primary key default gen_random_uuid(),
+  requester uuid not null,
+  name text not null check (char_length(name) between 1 and 80 and name ~ '[^[:space:]]'),
+  details text check (char_length(details) <= 500),
+  created_at timestamptz not null default now()
+);
+create unique index if not exists service_requests_per_user
+  on public.service_requests(requester, lower(name));
+alter table public.service_requests enable row level security;
+revoke all on public.service_requests from public, anon, authenticated;
+
+create or replace function public.submit_service_request(
+  p_name text, p_details text default null, p_check_only boolean default false
+) returns void language plpgsql security definer set search_path='' as $$
+declare
+  u uuid := auth.uid();
+  title text := btrim(regexp_replace(p_name, '[[:space:]　]+', ' ', 'g'));
+  note text := nullif(btrim(p_details), '');
+begin
+  if u is null then raise exception '익명 세션이 필요해요.'; end if;
+  if title is null or title = '' then raise exception 'AI 서비스 이름을 입력해 주세요.'; end if;
+  if char_length(title)>80 or char_length(note)>500 then
+    raise exception '이름은 80자, 설명은 500자까지 입력해 주세요.';
+  end if;
+  if p_check_only then
+    if exists(select 1 from public.service_requests where requester=u and lower(name)=lower(title)) then
+      raise exception '이미 제안한 서비스예요.';
+    end if;
+    return;
+  end if;
+  insert into public.service_requests(requester,name,details) values(u,title,note);
+exception when unique_violation then raise exception '이미 제안한 서비스예요.';
+end $$;
+revoke all on function public.submit_service_request(text,text,boolean) from public,anon;
+grant execute on function public.submit_service_request(text,text,boolean) to authenticated;
 
 insert into public.providers values
 ('pickle','{}'),

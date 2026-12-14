@@ -1,7 +1,7 @@
 import { services } from "../src/data/services";
 import { readFileSync } from "node:fs";
 export const sql =
-  readFileSync("schema.sql", "utf8") +
+  readFileSync("supabase/schema.sql", "utf8") +
   "\ninsert into public.providers values\n" +
   services
     .map((s) => `('${s.id}','{${s.domains?.join(",") ?? ""}}')`)

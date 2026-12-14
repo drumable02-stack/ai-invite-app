@@ -1,3 +1,4 @@
+import { normalizeRequest, submitAfterAd } from "./request";
 import { localTickets } from "./seed";
 import "react-native-url-polyfill/auto";
 import React, {
@@ -26,12 +27,16 @@ const db =
       })
     : null;
 
-async function sync(a: Action) {
+async function deviceId() {
   let uuid = await AsyncStorage.getItem("device");
   if (!uuid) {
     uuid = randomUUID();
     await AsyncStorage.setItem("device", uuid);
   }
+  return uuid;
+}
+async function sync(a: Action) {
+  const uuid = await deviceId();
   const s = services.find((s) => s.id === a.id);
   if (!db) {
     const name = "local:" + uuid;
@@ -44,10 +49,7 @@ async function sync(a: Action) {
     if (a.op !== "list") await AsyncStorage.setItem(name, JSON.stringify(rows));
     return rows;
   }
-  if (!(await db.auth.getSession()).data.session) {
-    const { error } = await db.auth.signInAnonymously();
-    if (error) throw error;
-  }
+  await ensureSession();
   const { data, error } = await db.rpc("invite", { a });
   if (error) throw Error(error.message);
   return data as Ticket[];
@@ -127,3 +129,40 @@ export function Provider({ children }: { children: React.ReactNode }) {
   );
 }
 export const useStore = () => useContext(Context)!;
+
+async function ensureSession() {
+  if (!db) return;
+  if (!(await db.auth.getSession()).data.session) {
+    const { error } = await db.auth.signInAnonymously();
+    if (error) throw error;
+  }
+}
+export async function sendSuggestion(input: string, description: string) {
+  const { name, details } = normalizeRequest(input, description);
+  if (db) await ensureSession();
+  const key = db
+    ? ""
+    : "suggestion:" + (await deviceId()) + ":" + name.toLowerCase();
+  async function submit(checkOnly: boolean) {
+    if (db) {
+      const { error } = await db.rpc("submit_service_request", {
+        p_name: name,
+        p_details: details,
+        p_check_only: checkOnly,
+      });
+      if (error) throw Error(error.message);
+      return;
+    }
+    if (await AsyncStorage.getItem(key)) throw Error("이미 제안한 서비스예요.");
+    if (!checkOnly)
+      await AsyncStorage.setItem(
+        key,
+        JSON.stringify({ name, details, createdAt: new Date().toISOString() }),
+      );
+  }
+  await submitAfterAd(
+    () => submit(true),
+    showAd,
+    () => submit(false),
+  );
+}
