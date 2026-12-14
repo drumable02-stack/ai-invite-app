@@ -1,16 +1,15 @@
 import React, { useState } from "react";
-import { View, Text, TextInput } from "react-native";
+import { View, Text, TextInput, Pressable } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Page, Heading, Btn, c, st, Receipt } from "../src/ui";
-import { preset } from "../src/config/appPreset";
+import { preset, Filter } from "../src/config/appPreset";
 import { services } from "../src/data/services";
-import { available } from "../src/model";
+import { available, matches } from "../src/model";
 import { useStore } from "../src/store";
-import { showAd } from "../src/ads";
 export default function Find() {
-  const { rows, run, free } = useStore();
+  const { rows, run } = useStore();
   const [q, search] = useState(""),
-    [filter, set] = useState(0),
-    [open, select] = useState("");
+    [filter, set] = useState<Filter>("all");
   const list = services
     .map((s) => {
       const all = rows.filter((t) => t.service === s.id && !t.mine);
@@ -28,67 +27,84 @@ export default function Find() {
     .filter(
       ({ s, left }) =>
         (s.name + s.en).toLowerCase().includes(q.trim().toLowerCase()) &&
-        [true, s.status === "HOT", s.status === "NEW", left > 0][filter],
+        matches(filter, s.status, left),
     );
   return (
-    <Page title={preset.name}>
-      <TextInput
-        style={st.input}
-        placeholder="서비스 이름 검색"
-        placeholderTextColor={c.muted}
-        value={q}
-        onChangeText={search}
-      />
-      <View style={st.row}>
-        {preset.categories.map((title, i) => (
-          <Btn
-            key={title}
-            title={title}
-            active={filter === i}
-            on={() => set(i)}
-          />
+    <Page guide="AI 고르고 광고 보면 초대장을 받을 수 있어요">
+      <View
+        style={[
+          st.row,
+          { backgroundColor: c.card, paddingHorizontal: 16, borderRadius: 16 },
+        ]}
+      >
+        <Ionicons name="search" size={21} color={c.muted} />
+        <TextInput
+          style={[
+            st.input,
+            { backgroundColor: c.card, flex: 1, paddingHorizontal: 0 },
+          ]}
+          placeholder="어떤 AI를 찾으세요?"
+          placeholderTextColor={c.muted}
+          value={q}
+          onChangeText={search}
+        />
+        {!!q && (
+          <Pressable
+            accessibilityLabel="검색어 지우기"
+            onPress={() => search("")}
+          >
+            <Ionicons name="close-circle" size={21} color={c.muted} />
+          </Pressable>
+        )}
+      </View>
+      <View style={[st.row, { gap: 6 }]}>
+        {(Object.keys(preset.categories) as Filter[]).map((key) => (
+          <Pressable
+            key={key}
+            accessibilityRole="button"
+            accessibilityState={{ selected: key === filter }}
+            onPress={() => set(key)}
+            style={{
+              borderRadius: 22,
+              paddingHorizontal: 13,
+              paddingVertical: 11,
+              backgroundColor: key === filter ? c.ink : c.card,
+            }}
+          >
+            <Text
+              style={{
+                fontWeight: "600",
+                color: key === filter ? c.card : c.muted,
+              }}
+            >
+              {preset.categories[key]}
+            </Text>
+          </Pressable>
         ))}
       </View>
-      <Text style={st.sub}>
-        {list.length
-          ? list.length + "개 서비스 · 내 기기에서 받을 수 있는 수량"
-          : "검색 결과가 없어요."}
-      </Text>
+      {!list.length && <Text style={st.sub}>조건에 맞는 AI가 없어요.</Text>}
       {list.map(({ s, left, total, received }) => (
         <View key={s.id} style={st.card}>
           <Heading {...{ s, left, total }} />
-          {open === s.id ? (
-            <>
-              {received.map((t) => (
-                <Receipt key={t.id} {...{ s, t }} />
-              ))}
-              {!!left && (
-                <Btn
-                  active
-                  title={free ? "초대장 받기" : "광고 보고 초대장 받기"}
-                  on={() =>
-                    run(
-                      { op: "claim", id: s.id },
-                      free ? undefined : () => showAd(),
-                    )
-                  }
-                />
-              )}
-              <Btn title="접기" on={() => select("")} />
-            </>
-          ) : (
+          {received.map((t) => (
+            <Receipt key={t.id} {...{ s, t }} />
+          ))}
+          {left > 0 ? (
             <Btn
-              active={!!left}
-              disabled={!left && !received.length}
-              title={
-                received.length
-                  ? "받은 초대장 보기"
-                  : left
-                    ? "초대장 선택"
-                    : "입고 대기"
-              }
-              on={() => select(s.id)}
+              active
+              title="광고 보고 초대장 받기"
+              on={async () => {
+                if (
+                  (await run({ op: "claim", id: s.id })) &&
+                  filter === "available"
+                )
+                  set("all");
+              }}
             />
+          ) : (
+            !received.length && (
+              <Text style={st.sub}>새 초대장을 기다리고 있어요.</Text>
+            )
           )}
         </View>
       ))}

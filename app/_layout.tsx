@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import React from "react";
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -5,15 +6,22 @@ import { StatusBar } from "expo-status-bar";
 import { Provider } from "../src/store";
 import { c } from "../src/ui";
 export default function Layout() {
+  const { bottom } = useSafeAreaInsets();
   return (
     <Provider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: c.mint,
+          tabBarActiveTintColor: c.blue,
           tabBarInactiveTintColor: c.muted,
-          tabBarStyle: { backgroundColor: c.bg, borderTopColor: c.line },
+          tabBarStyle: {
+            height: 62 + bottom,
+            paddingBottom: bottom + 5,
+            paddingTop: 5,
+            backgroundColor: c.card,
+            borderTopColor: c.line,
+          },
         }}
       >
         {(["search", "add-circle-outline", "person-outline"] as const).map(

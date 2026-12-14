@@ -4,7 +4,7 @@ create table public.tickets(
  owner uuid not null, service text not null references public.providers,
  val text not null, total int not null check(total between 1 and 50),
  remaining int not null check(remaining between 0 and total),
- paused boolean default false, boost boolean default false, deleted boolean default false,
+ paused boolean default false, deleted boolean default false,
  created timestamptz default now()
 );
 create unique index active_code on public.tickets(service,val) where not deleted;
@@ -17,7 +17,7 @@ alter table public.tickets enable row level security;
 alter table public.receipts enable row level security;
 revoke all on public.providers, public.tickets, public.receipts from anon,authenticated;
 
-create function public.invite(a jsonb) returns jsonb
+create or replace function public.invite(a jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
  u uuid:=auth.uid(); k text:=a->>'id'; op text:=a->>'op';
@@ -29,13 +29,13 @@ begin
     (v ~ '^https://[a-z0-9.-]+/[^[:space:]\\]+$' and exists(
      select from public.providers where id=k and split_part(v,'/',3)=any(domains))))
     then raise exception '잘못된 링크 또는 코드'; end if;
-  insert into public.tickets(owner,service,val,total,remaining,boost)
-    values(u,k,v,n,n,coalesce((a->>'boost')::boolean,false));
+  insert into public.tickets(owner,service,val,total,remaining)
+    values(u,k,v,n,n);
  elsif op='claim' then
   select id into target from public.tickets t
    where service=k and owner<>u and remaining>0 and not paused and not deleted
    and not exists(select from public.receipts where ticket=t.id and recipient=u)
-   order by boost desc,created,id limit 1 for update skip locked;
+   order by created,id limit 1 for update skip locked;
   if target is null then raise exception '받을 초대장이 없어요.'; end if;
   insert into public.receipts(ticket,recipient) values(target,u);
   update public.tickets set remaining=remaining-1 where id=target;
@@ -46,14 +46,13 @@ begin
   if (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    update public.tickets set paused=true where id=k::uuid;
   end if;
- elsif op in ('delete','more','toggle','pin') then
+ elsif op in ('delete','more','toggle') then
   perform from public.tickets where id=k::uuid and owner=u and not deleted for update;
   if not found then raise exception '변경 권한 없음'; end if;
   if op<>'delete' and (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    raise exception '신고로 정지된 초대장'; end if;
   update public.tickets set deleted=op='delete',
    paused=case when op='toggle' then not paused else paused end,
-   boost=boost or op='pin',
    total=total+(op='more')::int,remaining=remaining+(op='more')::int
    where id=k::uuid;
  elsif op<>'list' then raise exception '지원하지 않는 요청'; end if;
@@ -61,9 +60,9 @@ begin
  return (select coalesce(jsonb_agg(jsonb_build_object(
  'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null,
  'value',case when owner=u or r.ticket is not null then val else '' end,
- 'left',remaining,'total',total,'paused',paused or deleted,'boost',boost,
+ 'left',remaining,'total',total,'paused',paused or deleted,'reported',coalesce(r.reported,false),
  'reports',(select count(*) from public.receipts where ticket=t.id and reported)
- ) order by boost desc,created),'[]'::jsonb)
+ ) order by created,id),'[]'::jsonb)
  from public.tickets t left join public.receipts r on r.ticket=t.id and r.recipient=u
  where not deleted or r.ticket is not null);
 exception when unique_violation then raise exception '이미 등록했거나 받은 초대장이에요.';

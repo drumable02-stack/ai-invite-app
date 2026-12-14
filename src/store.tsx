@@ -10,8 +10,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { randomUUID } from "expo-crypto";
 import { createClient } from "@supabase/supabase-js";
 import { services } from "./data/services";
-import { Action, change, Ticket } from "./model";
-import { purchase, restore } from "./billing";
+import { Action, change, Ticket, needsAd } from "./model";
+import { showAd } from "./ads";
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL,
   key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 const db =
@@ -24,16 +24,16 @@ const db =
         },
       })
     : null;
-export const demo = !db;
-const seed = services.map((s) => ({
+
+const seed = services.map((s, i) => ({
   id: s.id,
   service: s.id,
-  value: "DEMO-" + s.id,
+  value: "AI-" + (83001 + i),
   total: 10,
   left: s.stock,
   paused: false,
   reports: 0,
-  boost: false,
+  reported: false,
   mine: false,
   received: false,
 }));
@@ -47,7 +47,18 @@ async function sync(a: Action) {
   if (!db) {
     const name = "local:" + uuid;
     const rows = change(
-      JSON.parse((await AsyncStorage.getItem(name)) ?? "null") ?? seed,
+      (
+        (JSON.parse((await AsyncStorage.getItem(name)) ?? "null") ??
+          seed) as Ticket[]
+      ).map((t) =>
+        t.mine
+          ? t
+          : {
+              ...t,
+              reported: t.reports > 0,
+              value: seed.find((x) => x.id === t.id)?.value ?? t.value,
+            },
+      ),
       a,
       randomUUID(),
       s?.domains,
@@ -65,35 +76,54 @@ async function sync(a: Action) {
 }
 function useStateStore() {
   const [rows, setRows] = useState<Ticket[]>([]),
-    [message, setMessage] = useState(""),
-    [busy, setBusy] = useState(false),
-    [free, setFree] = useState(false);
+    [message, setText] = useState(""),
+    [busy, setBusy] = useState(false);
+  const toast = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const setMessage = React.useCallback((value: string) => {
+    clearTimeout(toast.current);
+    setText(value);
+    if (value) toast.current = setTimeout(() => setText(""), 3500);
+  }, []);
+
   const lock = useRef(false);
-  async function run(a: Action, before?: () => Promise<boolean>) {
-    if (lock.current) return;
-    lock.current = true;
-    const quiet = a.op === "list";
-    if (!quiet) {
-      setBusy(true);
-      setMessage("");
-    }
-    try {
-      if (before && !(await before())) throw Error("완료되지 않았어요.");
-      const next = await sync(a);
-      setRows(next);
-      return next;
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "연결을 확인하세요.");
-    } finally {
-      lock.current = false;
-      setBusy(false);
-    }
-  }
+  const run = React.useCallback(
+    async (a: Action) => {
+      if (lock.current) return;
+      lock.current = true;
+      const quiet = a.op === "list";
+      if (!quiet) {
+        setMessage("");
+      }
+      try {
+        if (needsAd(a.op)) {
+          setBusy(true);
+          const done = await showAd().catch(() => false);
+          setBusy(false);
+          if (!done)
+            throw Error(
+              "광고를 끝까지 봐야 진행할 수 있어요. 다시 시도해 주세요.",
+            );
+        }
+        const next = await sync(a);
+        setRows(next);
+        if (a.op === "claim")
+          setMessage("초대장을 받았어요! 복사해서 바로 쓰세요");
+        return next;
+      } catch (e) {
+        setMessage(
+          e instanceof Error && /^[가-힣]/.test(e.message)
+            ? e.message
+            : "연결을 확인한 뒤 다시 시도해 주세요.",
+        );
+      } finally {
+        lock.current = false;
+        setBusy(false);
+      }
+    },
+    [setMessage],
+  );
   useEffect(() => {
     void run({ op: "list", id: "" });
-    restore()
-      .then(setFree)
-      .catch(() => setMessage("구매 복원 실패"));
     const refresh = () => void run({ op: "list", id: "" });
     const channel = db
       ?.channel("inventory")
@@ -105,18 +135,12 @@ function useStateStore() {
       .subscribe();
     const timer = setInterval(refresh, db ? 15000 : 5000);
     return () => {
+      clearTimeout(toast.current);
       clearInterval(timer);
       if (channel) void channel.unsubscribe();
     };
-  }, []);
-  async function removeAds() {
-    try {
-      if (await purchase("remove_ads")) setFree(true);
-    } catch {
-      setMessage("구매를 완료하지 못했어요.");
-    }
-  }
-  return { rows, run, message, setMessage, busy, free, removeAds };
+  }, [run]);
+  return { rows, run, message, setMessage, busy };
 }
 const Context = createContext<ReturnType<typeof useStateStore> | null>(null);
 export function Provider({ children }: { children: React.ReactNode }) {

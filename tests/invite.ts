@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
-import { valid, change, Ticket } from "../src/model";
+import { matches, needsAd, valid, change, Ticket } from "../src/model";
 import { sql } from "../scripts/sql";
 test("허용 도메인 및 코드 검증", () => {
   for (const value of [
@@ -14,7 +14,7 @@ test("허용 도메인 및 코드 검증", () => {
     assert.equal(valid(value, ["manus.im"]), false);
   assert.ok(valid("https://manus.im/test", ["manus.im"]));
 });
-test("로컬 수량과 중복, 소유권, 우선 배정", () => {
+test("로컬 수량과 중복, 소유권, 등록 순서", () => {
   const a = { op: "add", value: "abcd", count: 1, id: "cue" } as const;
   const r = change([], a, "1");
   assert.throws(() => change(r, a, "2"));
@@ -22,10 +22,16 @@ test("로컬 수량과 중복, 소유권, 우선 배정", () => {
   const claim = { op: "claim", id: "cue" } as const;
   assert.throws(() => change(r, claim, ""));
   const other = { ...r[0], mine: false };
-  const next = change([other, { ...other, id: "2", boost: true }], claim, "");
+  assert.deepEqual(
+    change([...r, { ...other, id: "keep" }], { op: "delete", id: "1" }, "").map(
+      (t) => t.id,
+    ),
+    ["keep"],
+  );
+  const next = change([other, { ...other, id: "2" }], claim, "");
   assert.deepEqual(
     next.map((t) => t.left),
-    [1, 0],
+    [0, 1],
   );
   assert.throws(() => change(next, { op: "delete", id: "2" }, ""));
 });
@@ -52,13 +58,12 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
     await assert.rejects(call(2, "add", "manus", a));
     assert.equal((await call(2, "list", ""))[0].value, "");
     await assert.rejects(call(2, "delete", id));
-    const [single] = await call(1, "add", "cue", {
+    const [, single] = await call(1, "add", "cue", {
       value: "SINGLE",
       count: 1,
-      boost: true,
     });
     assert.equal(single.left, 1);
-    assert.equal((await call(5, "claim", "cue"))[0].left, 0);
+    assert.equal((await call(5, "claim", "cue"))[1].left, 0);
     await assert.rejects(call(6, "claim", "cue"));
     await call(1, "more", single.id);
     await call(1, "toggle", single.id);
@@ -69,7 +74,9 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
     for (const i of [2, 3, 4]) {
       assert.equal((await call(i, "claim", "manus"))[0].value, a.value);
       await assert.rejects(call(i, "claim", "manus"));
+      assert.equal((await call(i, "list", ""))[0].reported, false);
       await call(i, "report", id);
+      assert.equal((await call(i, "list", ""))[0].reported, true);
       await assert.rejects(call(i, "report", id));
     }
     await assert.rejects(call(5, "claim", "manus"));
@@ -79,4 +86,15 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
   } finally {
     await db.close();
   }
+});
+
+test("필터 키와 광고 대상", () => {
+  assert.ok(matches("all", "NEW", 0));
+  assert.ok(matches("hot", "HOT", 0));
+  assert.ok(!matches("new", "HOT", 1));
+  assert.ok(!matches("available", "NEW", 0));
+  assert.ok(matches("available", "HOT", 1));
+  for (const op of ["claim", "add", "toggle", "more", "delete"] as const)
+    assert.ok(needsAd(op));
+  assert.ok(!needsAd("list") && !needsAd("report"));
 });

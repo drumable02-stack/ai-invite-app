@@ -1,3 +1,4 @@
+import { useIsFocused } from "@react-navigation/native";
 import React from "react";
 import {
   View,
@@ -10,12 +11,14 @@ import {
   Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Clipboard from "expo-clipboard";
-import { demo, useStore } from "./store";
+import { useStore } from "./store";
 import { preset } from "./config/appPreset";
-import { Service, services } from "./data/services";
+import { Service } from "./data/services";
 import { Ticket, valid } from "./model";
-import { Banner } from "./ads";
+import { Banner, mock, demo } from "./ads";
+import { SymbolIcon, describe } from "./Symbol";
 export const c = preset.colors;
 export const st = StyleSheet.create({
   row: {
@@ -24,49 +27,66 @@ export const st = StyleSheet.create({
     gap: 10,
     flexWrap: "wrap",
   },
-  card: { padding: 18, gap: 15, borderRadius: 22, backgroundColor: c.card },
-  input: {
+  card: {
+    padding: 20,
+    gap: 16,
+    borderRadius: 20,
     backgroundColor: c.card,
-    padding: 16,
-    borderRadius: 16,
+    boxShadow: "0 3px 12px rgba(25,31,40,0.045)",
+  },
+  input: {
+    backgroundColor: c.bg,
+    padding: 15,
+    borderRadius: 14,
     color: c.ink,
     fontSize: 16,
-    borderWidth: 1,
-    borderColor: c.line,
   },
-  title: { color: c.ink, fontWeight: "800", fontSize: 18 },
-  sub: { color: c.muted, fontSize: 13 },
-  text: { color: c.ink, fontSize: 15 },
+  title: { color: c.ink, fontWeight: "700", fontSize: 18 },
+  sub: { color: c.muted, fontSize: 13, lineHeight: 19 },
+  text: { color: c.ink, fontSize: 15, lineHeight: 22 },
+  badge: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#1763C3",
+    backgroundColor: c.tint,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 10,
+  },
 });
 export function Btn({
   title,
   on,
   active = false,
   disabled = false,
+  danger = false,
 }: {
   title: string;
   on: () => void;
   active?: boolean;
   disabled?: boolean;
+  danger?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={on}
       style={({ pressed }) => ({
-        paddingHorizontal: 15,
-        paddingVertical: 12,
+        paddingHorizontal: 13,
+        paddingVertical: 13,
         borderRadius: 14,
-        backgroundColor: active ? c.mint : c.line,
-        opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
+        backgroundColor: danger ? c.red : active ? c.blue : c.bg,
+        opacity: pressed ? 0.7 : 1,
       })}
     >
       <Text
         style={{
           textAlign: "center",
+          fontSize: 15,
           fontWeight: "700",
-          color: active ? c.bg : c.ink,
+          color: disabled ? c.muted : active || danger ? c.card : c.ink,
         }}
       >
         {title}
@@ -75,13 +95,14 @@ export function Btn({
   );
 }
 export function Page({
-  title,
+  guide,
   children,
 }: {
-  title: string;
+  guide: string;
   children: React.ReactNode;
 }) {
-  const { message, setMessage, busy, free } = useStore();
+  const { message, setMessage, busy } = useStore();
+  const focused = useIsFocused();
   return (
     <SafeAreaView edges={["top"]} style={{ backgroundColor: c.bg, flex: 1 }}>
       <ScrollView
@@ -89,48 +110,87 @@ export function Page({
         contentContainerStyle={{
           alignSelf: "center",
           width: "100%",
-          maxWidth: 590,
-          padding: 20,
-          gap: 16,
+          maxWidth: 560,
+          padding: 18,
+          gap: 14,
         }}
       >
         <View style={st.row}>
-          <Text style={{ color: c.mint, fontWeight: "900", letterSpacing: 2 }}>
-            {preset.english.toUpperCase()}
+          <Ionicons name="mail" size={30} color={c.blue} />
+          <Text
+            style={[st.title, { fontSize: 25, fontWeight: "800", flex: 1 }]}
+          >
+            {preset.name}
           </Text>
-          {demo && <Text style={st.sub}>데모 · 실제 사용 불가</Text>}
+          {(demo || mock) && <Text style={st.badge}>테스트 모드</Text>}
         </View>
-        <Text style={[st.title, { fontSize: 28 }]}>{title}</Text>
+        <View style={[st.card, st.row, { padding: 15, gap: 8 }]}>
+          <Ionicons name="sparkles" size={18} color={c.blue} />
+          <Text
+            style={{
+              color: c.ink,
+              fontSize: 14,
+              fontWeight: "600",
+              flex: 1,
+              lineHeight: 21,
+            }}
+          >
+            {guide}
+          </Text>
+        </View>
         {children}
       </ScrollView>
-      {!!message && (
+      {focused && !!message && (
         <Pressable
+          accessibilityLiveRegion="polite"
           onPress={() => setMessage("")}
-          style={{ backgroundColor: c.line, padding: 14 }}
+          style={{
+            position: "absolute",
+            bottom: 64,
+            alignSelf: "center",
+            backgroundColor: c.ink,
+            padding: 15,
+            borderRadius: 16,
+            maxWidth: "94%",
+            zIndex: 5,
+          }}
         >
-          <Text style={st.text}>{message}　×</Text>
+          <Text style={{ color: c.card, fontSize: 14 }}>{message}</Text>
         </Pressable>
       )}
-      {!free && (
-        <View style={{ alignItems: "center" }}>
-          <Banner />
-        </View>
-      )}
-      <Modal transparent visible={busy}>
+      <View style={{ alignItems: "center", backgroundColor: c.card }}>
+        {focused && <Banner />}
+      </View>
+      <Modal transparent visible={focused && busy}>
         <View
           style={{
             flex: 1,
-            backgroundColor: "#000B",
+            backgroundColor: "#191F2866",
             justifyContent: "center",
             alignItems: "center",
-            gap: 16,
           }}
         >
-          <ActivityIndicator color={c.mint} />
-          <Text style={st.text}>광고 및 요청 처리 중…</Text>
+          <View style={st.card}>
+            <ActivityIndicator color={c.blue} />
+            <Text style={st.text}>
+              {mock ? "잠시 광고를 보고 있어요" : "광고를 준비하고 있어요"}
+            </Text>
+          </View>
         </View>
       </Modal>
     </SafeAreaView>
+  );
+}
+export function Brand({ s, detail = false }: { s: Service; detail?: boolean }) {
+  return (
+    <>
+      <SymbolIcon s={s} />
+      <View style={{ flex: 1, gap: 3 }}>
+        <Text style={st.title}>{s.name}</Text>
+        <Text style={st.sub}>{s.en}</Text>
+        {detail && <Text style={st.sub}>{describe(s)}</Text>}
+      </View>
+    </>
   );
 }
 export function Heading({
@@ -142,61 +202,40 @@ export function Heading({
   left: number;
   total: number;
 }) {
-  const accent = preset.accents[services.indexOf(s) % preset.accents.length];
+  const hot = s.status === "HOT";
   return (
     <>
       <View style={st.row}>
+        <Brand s={s} />
         <Text
-          style={{
-            backgroundColor: accent,
-            color: c.bg,
-            fontWeight: "900",
-            fontSize: 23,
-            width: 48,
-            lineHeight: 48,
-            textAlign: "center",
-            borderRadius: 16,
-          }}
+          style={[
+            st.badge,
+            !left
+              ? { color: c.muted, backgroundColor: c.bg }
+              : hot
+                ? { color: "#C64030", backgroundColor: "#FFF0EC" }
+                : { color: "#00804D", backgroundColor: "#E2FAF0" },
+          ]}
         >
-          {s.en[0].toUpperCase()}
-        </Text>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text style={st.title}>{s.name}</Text>
-          <Text style={st.sub}>{s.en}</Text>
-        </View>
-        <Text
-          style={{
-            color: !left ? c.muted : s.status === "HOT" ? c.hot : c.blue,
-            backgroundColor: c.bg,
-            padding: 8,
-            borderRadius: 10,
-            fontWeight: "800",
-            fontSize: 12,
-          }}
-        >
-          {left ? s.status : "대기"}
+          {!left ? "대기 중" : hot ? "인기" : "신규"}
         </Text>
       </View>
       <View style={st.row}>
         <View
-          style={{
-            flex: 1,
-            height: 6,
-            borderRadius: 6,
-            backgroundColor: c.line,
-          }}
+          style={{ flex: 1, height: 7, borderRadius: 7, backgroundColor: c.bg }}
         >
           <View
             style={{
-              width: ((100 * left) / (total || 1) + "%") as `${number}%`,
+              width: `${(100 * left) / (total || 1)}%`,
               backgroundColor: c.mint,
-              height: 6,
-              borderRadius: 6,
+              height: 7,
+              borderRadius: 7,
             }}
           />
         </View>
         <Text style={st.sub}>
-          잔여 {left} / {total}
+          {total}장 중{" "}
+          <Text style={{ fontWeight: "700", color: c.ink }}>{left}장 남음</Text>
         </Text>
       </View>
     </>
@@ -209,18 +248,21 @@ export function Receipt({ t, s }: { t: Ticket; s: Service }) {
       ? t.value
       : s.home;
   return (
-    <>
-      <Text selectable style={st.text}>
+    <View style={{ gap: 10 }}>
+      <Text selectable style={[st.input, { fontWeight: "700" }]}>
         {t.value}
       </Text>
+      {demo && !t.mine && (
+        <Text style={st.sub}>연습용 코드예요. 실제 가입에는 쓸 수 없어요.</Text>
+      )}
       <View style={st.row}>
         <Btn
           title="복사"
           active
           on={() =>
             Clipboard.setStringAsync(t.value)
-              .then((ok) => setMessage(ok ? "복사했어요" : "복사 실패"))
-              .catch(() => setMessage("복사 실패"))
+              .then((ok) => setMessage(ok ? "복사했어요" : "복사하지 못했어요"))
+              .catch(() => setMessage("복사하지 못했어요"))
           }
         />
         {url && (
@@ -234,13 +276,14 @@ export function Receipt({ t, s }: { t: Ticket; s: Service }) {
           />
         )}
         <Btn
-          title="신고"
+          title={t.reported ? "신고 완료" : "신고"}
+          disabled={t.reported}
           on={async () => {
             if (await run({ op: "report", id: t.id }))
               setMessage("신고를 접수했어요.");
           }}
         />
       </View>
-    </>
+    </View>
   );
 }

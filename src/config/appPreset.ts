@@ -1,16 +1,16 @@
 export const preset = {
-  name: "AI비서 초대장",
-  english: "AI Invite",
-  categories: ["전체", "인기", "신규", "즉시가능"],
+  name: "초대장모아",
+  categories: { all: "전체", hot: "인기", new: "신규", available: "바로 받기" },
   colors: {
-    bg: "#0F172A",
-    card: "#1E293B",
-    mint: "#10B981",
-    ink: "#F8FAFC",
-    muted: "#ABBBD1",
-    line: "#334155",
-    hot: "#FF967F",
-    blue: "#91B9FF",
+    bg: "#F2F4F6",
+    card: "#FFFFFF",
+    blue: "#3182F6",
+    mint: "#00C471",
+    ink: "#191F28",
+    muted: "#6B7684",
+    line: "#E5E8EB",
+    red: "#D83242",
+    tint: "#EAF3FF",
   },
-  accents: ["#BCF582", "#ACB9FF", "#FFAF89", "#FFCB83", "#81E6D9", "#F9A8D4"],
 };
+export type Filter = keyof typeof preset.categories;

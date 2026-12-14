@@ -2,13 +2,18 @@ import React from "react";
 import { Platform, Text } from "react-native";
 import Constants from "expo-constants";
 import { preset } from "./config/appPreset";
-const mock =
-  Platform.OS !== "android" || Constants.executionEnvironment === "storeClient";
+export const demo =
+  !process.env.EXPO_PUBLIC_SUPABASE_URL ||
+  !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+export const mock =
+  demo ||
+  Platform.OS !== "android" ||
+  Constants.executionEnvironment === "storeClient";
 // Expo Go and web do not include the native SDK.
 const sdk: typeof import("react-native-google-mobile-ads") | null = mock
   ? null
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-  : require("react-native-google-mobile-ads");
+  : // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require("react-native-google-mobile-ads");
 export function Banner() {
   if (!sdk)
     return (
@@ -20,7 +25,7 @@ export function Banner() {
           fontSize: 11,
         }}
       >
-        AD · 테스트 배너
+        광고 · 초대장모아
       </Text>
     );
   return (
@@ -30,14 +35,14 @@ export function Banner() {
     />
   );
 }
-export async function showAd(reward = false) {
+export async function showAd() {
   if (!sdk) {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     return true;
   }
   const {
     RewardedAd,
-    InterstitialAd,
+
     TestIds,
     AdEventType,
     RewardedAdEventType,
@@ -45,13 +50,9 @@ export async function showAd(reward = false) {
   await sdk.default().initialize();
   return new Promise<boolean>((resolve) => {
     let earned = false;
-    const ad = reward
-      ? RewardedAd.createForAdRequest(
-          process.env.EXPO_PUBLIC_REWARD || TestIds.REWARDED,
-        )
-      : InterstitialAd.createForAdRequest(
-          process.env.EXPO_PUBLIC_INTERSTITIAL || TestIds.INTERSTITIAL,
-        );
+    const ad = RewardedAd.createForAdRequest(
+      process.env.EXPO_PUBLIC_REWARD || TestIds.REWARDED,
+    );
     const timeout = setTimeout(() => finish(false), 20000);
     function finish(ok: boolean) {
       clearTimeout(timeout);
@@ -61,14 +62,13 @@ export async function showAd(reward = false) {
     function listen({ type }: { type: string }) {
       if (type === AdEventType.ERROR) finish(false);
       if (type === RewardedAdEventType.EARNED_REWARD) earned = true;
-      if (type === AdEventType.CLOSED) finish(!reward || earned);
-      if (type === AdEventType.LOADED || type === RewardedAdEventType.LOADED) {
+      if (type === AdEventType.CLOSED) finish(earned);
+      if (type === RewardedAdEventType.LOADED) {
         clearTimeout(timeout);
         ad.show().catch(() => finish(false));
       }
     }
-    if (ad instanceof RewardedAd) ad.addAdEventsListener(listen);
-    else ad.addAdEventsListener(listen);
+    ad.addAdEventsListener(listen);
     ad.load();
   });
 }
