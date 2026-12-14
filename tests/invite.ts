@@ -1,5 +1,6 @@
 import { normalizeRequest, submitAfterAd } from "../src/request";
-import { examples, services } from "../src/data/services";
+import { readFileSync } from "node:fs";
+import { services } from "../src/data/services";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -179,14 +180,19 @@ test("제안 검증 및 광고 미완료 시 저장 방지", async () => {
   );
   assert.deepEqual(calls, ["check", "check", "ad", "save"]);
 });
-test("13개 서비스에 서로 다른 활용 예시 26개", () => {
-  const titles = new Set<string>();
-  for (const s of services) {
-    assert.equal(examples[s.id].length, 2);
-    for (const [title, question, result] of examples[s.id]) {
-      assert.ok(title && question && result);
-      titles.add(title);
+test("서비스별 640×880 예시 PNG 두 장씩 확인", () => {
+  assert.equal(services.length, 13);
+  for (const { id } of services) {
+    for (const index of [1, 2]) {
+      const path = `assets/examples/${id}_${index}.png`;
+      const image = readFileSync(path);
+      assert.equal(
+        image.subarray(0, 8).toString("hex"),
+        "89504e470d0a1a0a",
+        path,
+      );
+      assert.equal(image.readUInt32BE(16), 640, path);
+      assert.equal(image.readUInt32BE(20), 880, path);
     }
   }
-  assert.equal(titles.size, 26);
 });
