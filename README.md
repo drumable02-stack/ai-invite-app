@@ -59,7 +59,7 @@ preview는 APK, production은 AAB입니다. 동적 설정 사용 시 EAS에서 �
 - 받기와 등록 탭의 물음표를 누르면 제안서를 작성할 수 있습니다. 이름은 필수(80자), 링크 또는 설명은 선택(500자)입니다. 같은 사용자의 서비스명은 대소문자, 양끝 공백과 연속 공백을 정리해 중복을 막습니다.
 - 데모는 기기별 AsyncStorage에만 저장합니다. Supabase에서는 익명 로그인 후 submit_service_request를 검사 모드로 호출하고 광고 완료 후 저장합니다. RLS로 직접 접근을 차단했습니다. 운영자는 SQL Editor에서 public.service_requests를 검토할 수 있습니다.
 - 기존 프로젝트에는 supabase/schema.sql의 `-- Service suggestions`부터 아래의 제출 함수 권한 부여까지 적용하세요. 신규 설치용 SQL은 `npm run --silent sql`로 서비스 목록까지 포함해 생성합니다.
-- 활용 예시는 assets/examples/{serviceId}_1.png와 _2.png(각 640×880)를 사용합니다. src/data/exampleImages.ts에서 정적 경로와 접근성 문구를 관리합니다. 가격, 날짜, 예약 결과 등은 가상 데이터입니다. 지원 언어는 앱 화면 기준이며 공개 정보가 부족한 서비스의 자세한 가입 조건은 발급처에 확인하세요.
+- 활용 예시는 src/Examples.tsx에서 그립니다. src/locales/{언어}.json의 guides 안에 서비스마다 examples 2개를 작성합니다. 기존 assets/examples PNG는 번들에서 제외됩니다. 가격, 날짜, 예약 결과 등은 가상 데이터입니다. 지원 언어는 앱 화면 기준이며 공개 정보가 부족한 서비스의 자세한 가입 조건은 발급처에 확인하세요.
 
 ## Supabase 초기화 SQL
 
@@ -210,3 +210,5 @@ insert into public.providers values
 ('pally','{}'),
 ('instinct','{}');
 ```
+
+홈 화면 이름은 app.config.ts의 locales 설정에 따라 기기 언어로 표시됩니다. 기본값은 AI Invite이며 변경 후에는 앱을 다시 빌드하세요. 앱 안에서 선택한 언어는 예시 카드에도 적용됩니다.

@@ -8,7 +8,7 @@ import {
 } from "../src/i18n";
 import { services, serviceName, guideFor } from "../src/data/services";
 import { normalizeRequest, submitAfterAd } from "../src/request";
-import { readFileSync } from "node:fs";
+
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -221,20 +221,27 @@ test("제안 검증 및 광고 미완료 시 저장 방지", async () => {
   );
   assert.deepEqual(calls, ["check", "check", "ad", "save"]);
 });
-test("서비스별 640×880 예시 PNG 두 장씩 확인", () => {
+test("8개 언어에 각각 13종 × 2장의 폰 예시가 모두 있다", () => {
+  assert.equal(languages.length, 8);
   assert.equal(services.length, 13);
-  for (const { id } of services) {
-    for (const index of [1, 2]) {
-      const path = `assets/examples/${id}_${index}.png`;
-      const image = readFileSync(path);
-      assert.equal(
-        image.subarray(0, 8).toString("hex"),
-        "89504e470d0a1a0a",
-        path,
-      );
-      assert.equal(image.readUInt32BE(16), 640, path);
-      assert.equal(image.readUInt32BE(20), 880, path);
+  for (const l of languages) {
+    const titles = new Set<string>();
+    for (const service of services) {
+      const cards = guideFor(service, l).examples;
+      assert.equal(cards.length, 2);
+      for (const card of cards) {
+        assert.deepEqual(Object.keys(card).sort(), [
+          "prompt",
+          "reply",
+          "summary",
+          "title",
+        ]);
+        for (const value of Object.values(card))
+          assert.ok(value.trim(), l + " " + service.id);
+        titles.add(card.title);
+      }
     }
+    assert.equal(titles.size, 26, l);
   }
 });
 
@@ -286,9 +293,7 @@ test("8개 언어의 번역 키, 문장 변수, 서비스 안내와 예시가 �
       ]);
       assert.equal(g.examples.length, 2);
       assert.ok(
-        [g.features, g.summary, g.languages, g.join, ...g.examples].every((x) =>
-          x.trim(),
-        ),
+        [g.features, g.summary, g.languages, g.join].every((x) => x.trim()),
       );
       assert.equal(serviceName(s, l), l === "ko" ? s.name : s.en);
     }

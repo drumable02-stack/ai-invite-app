@@ -103,7 +103,8 @@
     "missing": "Enter an AI service name.",
     "tooLong": "Limit: 80 characters for the name, 500 for details.",
     "duplicateRequest": "You’ve already suggested this service.",
-    "disclaimer": "This unofficial user community is not affiliated with any listed AI service. All service names and logos belong to their respective owners."
+    "disclaimer": "This unofficial user community is not affiliated with any listed AI service. All service names and logos belong to their respective owners.",
+    "messagePlaceholder": "Message"
   },
   "guides": {
     "pickle": {
@@ -112,8 +113,18 @@
       "languages": "5 incl. Korean and English",
       "join": "Use an invite code in Pickle",
       "examples": [
-        "Call the florist and ask about pickup at six.",
-        "Add two bags of coffee and confirm the price before paying."
+        {
+          "title": "Calls on your behalf",
+          "prompt": "Call the florist and ask about pickup at six.",
+          "reply": "Yes, if you order by four.",
+          "summary": "Bouquet pickup · 6 pm"
+        },
+        {
+          "title": "From cart to checkout",
+          "prompt": "Add two bags of coffee and confirm the price before paying.",
+          "reply": "Added both. Ready to pay?",
+          "summary": "2 bags · $24"
+        }
       ]
     },
     "muse": {
@@ -122,8 +133,18 @@
       "languages": "46 incl. Korean and English",
       "join": "Check your invite in Meta Muse",
       "examples": [
-        "Which emails need a reply today?",
-        "Find headphones on sale within my budget."
+        {
+          "title": "Inbox priorities",
+          "prompt": "Which emails need a reply today?",
+          "reply": "Start with the quote request.",
+          "summary": "2 replies · Quote and schedule"
+        },
+        {
+          "title": "Shop within budget",
+          "prompt": "Find headphones on sale within my budget.",
+          "reply": "Two models fit your budget.",
+          "summary": "From $79 · 20% off"
+        }
       ]
     },
     "duet": {
@@ -132,8 +153,18 @@
       "languages": "32 incl. Korean and English",
       "join": "Connect Duet to your Claude account",
       "examples": [
-        "What should I do before my first meeting?",
-        "Gather Slack updates and files for the client meeting."
+        {
+          "title": "Morning briefing",
+          "prompt": "What should I do before my first meeting?",
+          "reply": "Review the updated budget first.",
+          "summary": "9:30 Review → 10:00 Meeting"
+        },
+        {
+          "title": "Meeting prep",
+          "prompt": "Gather Slack updates and files for the client meeting.",
+          "reply": "I gathered the latest changes.",
+          "summary": "3 messages · 1 proposal"
+        }
       ]
     },
     "guest": {
@@ -142,8 +173,18 @@
       "languages": "32 incl. Korean and English",
       "join": "Redeem a guest pass with your Claude account",
       "examples": [
-        "Rewrite this email in a friendlier tone.",
-        "Why does my average calculation fail for an empty list?"
+        {
+          "title": "A warmer email",
+          "prompt": "Rewrite this email in a friendlier tone.",
+          "reply": "Try a polite request.",
+          "summary": "“Could you review this by Friday?”"
+        },
+        {
+          "title": "Debug together",
+          "prompt": "Why does my average calculation fail for an empty list?",
+          "reply": "An empty list means division by zero.",
+          "summary": "Skip the calculation if the list is empty."
+        }
       ]
     },
     "manus": {
@@ -152,8 +193,18 @@
       "languages": "22 incl. Korean and English",
       "join": "Open the invite link or enter the code",
       "examples": [
-        "Compare three coworking spaces in a report.",
-        "Which products sold more than last month?"
+        {
+          "title": "Research to report",
+          "prompt": "Compare three coworking spaces in a report.",
+          "reply": "I compared prices and transit.",
+          "summary": "B · Lowest price, 3 min from station"
+        },
+        {
+          "title": "Spot sales trends",
+          "prompt": "Which products sold more than last month?",
+          "reply": "Two products saw growth.",
+          "summary": "Bags +18% · Hats +9%"
+        }
       ]
     },
     "cue": {
@@ -162,8 +213,18 @@
       "languages": "23 incl. Korean and English",
       "join": "Create a free account, sign in and enter the code",
       "examples": [
-        "I have two hours before my train. What can I do nearby?",
-        "Quiz me on yesterday’s English phrases."
+        {
+          "title": "Time between trains",
+          "prompt": "I have two hours before my train. What can I do nearby?",
+          "reply": "Take a riverside walk and stop for tea.",
+          "summary": "Walk 40 min · Café 30 min"
+        },
+        {
+          "title": "Daily practice",
+          "prompt": "Quiz me on yesterday’s English phrases.",
+          "reply": "How do you tell someone not to hurry?",
+          "summary": "Hint · Take your …"
+        }
       ]
     },
     "crack": {
@@ -172,8 +233,18 @@
       "languages": "Korean",
       "join": "Check your invite in Crack",
       "examples": [
-        "Start a story where memories are currency.",
-        "Instead of opening the gate, I ask about a secret passage."
+        {
+          "title": "Build a world",
+          "prompt": "Start a story where memories are currency.",
+          "reply": "The merchant asks, “Which memory will you pay with?”",
+          "summary": "Train fare · One summer memory"
+        },
+        {
+          "title": "Change the story",
+          "prompt": "Instead of opening the gate, I ask about a secret passage.",
+          "reply": "The guard points to the west wall.",
+          "summary": "New clue · A loose brick"
+        }
       ]
     },
     "dream": {
@@ -182,8 +253,18 @@
       "languages": "Web: Korean, English and more",
       "join": "Sign in on the official site",
       "examples": [
-        "Make a ten-second summer ad from this lemonade photo.",
-        "Zoom in on the sole of the shoe in scene two."
+        {
+          "title": "Photo to video",
+          "prompt": "Make a ten-second summer ad from this lemonade photo.",
+          "reply": "Let’s open with falling ice cubes.",
+          "summary": "0–6s Drink · 6–10s Logo"
+        },
+        {
+          "title": "Edit one scene",
+          "prompt": "Zoom in on the sole of the shoe in scene two.",
+          "reply": "I left the other shots unchanged.",
+          "summary": "Scene 2 · 150% zoom"
+        }
       ]
     },
     "aside": {
@@ -192,8 +273,18 @@
       "languages": "Check the official site",
       "join": "Install the Aside browser and follow the prompts",
       "examples": [
-        "Which of these open stores offers the fastest delivery?",
-        "Find the risotto recipe I viewed last week."
+        {
+          "title": "Compare open tabs",
+          "prompt": "Which of these open stores offers the fastest delivery?",
+          "reply": "Shop B delivers a day earlier.",
+          "summary": "B tomorrow · A in two days"
+        },
+        {
+          "title": "Find a past visit",
+          "prompt": "Find the risotto recipe I viewed last week.",
+          "reply": "Found it in Tuesday’s history.",
+          "summary": "Mushroom risotto · 30 min"
+        }
       ]
     },
     "vooy": {
@@ -202,8 +293,18 @@
       "languages": "Korean, English, Japanese",
       "join": "Check your invite in vooy",
       "examples": [
-        "Find a quiet restaurant for four for a birthday.",
-        "Plan a route to the gym, dry cleaner and grocery store."
+        {
+          "title": "Dinner for four",
+          "prompt": "Find a quiet restaurant for four for a birthday.",
+          "reply": "There’s a table in the courtyard.",
+          "summary": "Olive · 4 seats · 7 pm"
+        },
+        {
+          "title": "Plan your errands",
+          "prompt": "Plan a route to the gym, dry cleaner and grocery store.",
+          "reply": "Buy chilled groceries last.",
+          "summary": "Gym → Dry cleaner → Market"
+        }
       ]
     },
     "keyring": {
@@ -212,8 +313,18 @@
       "languages": "Korean",
       "join": "Check your invite in Keyring",
       "examples": [
-        "Call support to check the date for my return pickup.",
-        "When does my music subscription renew?"
+        {
+          "title": "Call customer support",
+          "prompt": "Call support to check the date for my return pickup.",
+          "reply": "The courier confirmed Friday.",
+          "summary": "Friday · 2–4 pm"
+        },
+        {
+          "title": "Track renewals",
+          "prompt": "When does my music subscription renew?",
+          "reply": "Your plan renews on the 15th.",
+          "summary": "Next payment · $9.99"
+        }
       ]
     },
     "pally": {
@@ -222,8 +333,18 @@
       "languages": "Check the official site",
       "join": "Start via iMessage, WhatsApp or Telegram",
       "examples": [
-        "Add the workshop from my email to my calendar.",
-        "Remind me to order flowers three days before Mom’s birthday."
+        {
+          "title": "Email to calendar",
+          "prompt": "Add the workshop from my email to my calendar.",
+          "reply": "I included the meeting link.",
+          "summary": "Design workshop · Tue 2 pm"
+        },
+        {
+          "title": "Remember birthdays",
+          "prompt": "Remind me to order flowers three days before Mom’s birthday.",
+          "reply": "I set a morning reminder.",
+          "summary": "May 7, 9 am · Order flowers"
+        }
       ]
     },
     "instinct": {
@@ -232,8 +353,18 @@
       "languages": "Check the official site",
       "join": "Sign in online, then use Signal, Telegram or another supported app",
       "examples": [
-        "Find two nights when all three of us can travel.",
-        "Compare nonstop flights arriving before 8 pm on Sunday."
+        {
+          "title": "Find shared dates",
+          "prompt": "Find two nights when all three of us can travel.",
+          "reply": "All three are free in June.",
+          "summary": "June 12–14 · 2 nights"
+        },
+        {
+          "title": "Compare flights",
+          "prompt": "Compare nonstop flights arriving before 8 pm on Sunday.",
+          "reply": "The earlier arrival costs less.",
+          "summary": "5:30 pm $180 · 7:10 pm $210"
+        }
       ]
     }
   }

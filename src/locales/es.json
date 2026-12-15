@@ -103,7 +103,8 @@
     "missing": "Escribe el nombre del servicio.",
     "tooLong": "Máximo 80 caracteres para el nombre y 500 para la descripción.",
     "duplicateRequest": "Ya sugeriste este servicio.",
-    "disclaimer": "Esta comunidad no oficial no está afiliada a los servicios de IA indicados. Los nombres y logotipos pertenecen a sus respectivos titulares."
+    "disclaimer": "Esta comunidad no oficial no está afiliada a los servicios de IA indicados. Los nombres y logotipos pertenecen a sus respectivos titulares.",
+    "messagePlaceholder": "Escribe un mensaje"
   },
   "guides": {
     "pickle": {
@@ -112,8 +113,18 @@
       "languages": "5, incluidos coreano e inglés",
       "join": "Usa el código en la app Pickle",
       "examples": [
-        "Llama a la floristería y pregunta si puedo pasar a las seis.",
-        "Añade dos bolsas de café y dime el precio antes de pagar."
+        {
+          "title": "Llamadas por ti",
+          "prompt": "Llama a la floristería y pregunta si puedo pasar a las seis.",
+          "reply": "Sí, si haces el pedido antes de las cuatro.",
+          "summary": "Recogida del ramo · 18:00"
+        },
+        {
+          "title": "Del carrito al pago",
+          "prompt": "Añade dos bolsas de café y dime el precio antes de pagar.",
+          "reply": "Ya están en el carrito. ¿Pagamos?",
+          "summary": "2 bolsas · 24 €"
+        }
       ]
     },
     "muse": {
@@ -122,8 +133,18 @@
       "languages": "46, incluidos coreano e inglés",
       "join": "Consulta la invitación en Meta Muse",
       "examples": [
-        "¿Qué correos debo responder hoy?",
-        "Busca auriculares en oferta dentro de mi presupuesto."
+        {
+          "title": "Correos prioritarios",
+          "prompt": "¿Qué correos debo responder hoy?",
+          "reply": "Empieza por la solicitud de presupuesto.",
+          "summary": "2 respuestas · Precio y fecha"
+        },
+        {
+          "title": "Ofertas a tu alcance",
+          "prompt": "Busca auriculares en oferta dentro de mi presupuesto.",
+          "reply": "Hay dos modelos que encajan.",
+          "summary": "Desde 79 € · 20 % menos"
+        }
       ]
     },
     "duet": {
@@ -132,8 +153,18 @@
       "languages": "32, incluidos coreano e inglés",
       "join": "Conecta Duet a tu cuenta de Claude",
       "examples": [
-        "¿Qué debo hacer antes de la primera reunión?",
-        "Reúne los mensajes de Slack y archivos para la reunión con el cliente."
+        {
+          "title": "Resumen de la mañana",
+          "prompt": "¿Qué debo hacer antes de la primera reunión?",
+          "reply": "Revisa primero el nuevo presupuesto.",
+          "summary": "9:30 Revisión → 10:00 Reunión"
+        },
+        {
+          "title": "Prepara tu reunión",
+          "prompt": "Reúne los mensajes de Slack y archivos para la reunión con el cliente.",
+          "reply": "He reunido los últimos cambios.",
+          "summary": "3 mensajes · 1 propuesta"
+        }
       ]
     },
     "guest": {
@@ -142,8 +173,18 @@
       "languages": "32, incluidos coreano e inglés",
       "join": "Usa el pase con tu cuenta de Claude",
       "examples": [
-        "Dale un tono más amable a este correo.",
-        "¿Por qué falla el promedio de una lista vacía?"
+        {
+          "title": "Un tono más amable",
+          "prompt": "Dale un tono más amable a este correo.",
+          "reply": "Prueba a pedirlo así.",
+          "summary": "«¿Podrías revisarlo antes del viernes?»"
+        },
+        {
+          "title": "Depura tu código",
+          "prompt": "¿Por qué falla el promedio de una lista vacía?",
+          "reply": "Si la lista está vacía, divides por cero.",
+          "summary": "Omite el cálculo si no hay datos."
+        }
       ]
     },
     "manus": {
@@ -152,8 +193,18 @@
       "languages": "22, incluidos coreano e inglés",
       "join": "Abre el enlace o introduce el código",
       "examples": [
-        "Compara tres espacios de trabajo compartido en un informe.",
-        "¿Qué productos vendieron más que el mes pasado?"
+        {
+          "title": "De la búsqueda al informe",
+          "prompt": "Compara tres espacios de trabajo compartido en un informe.",
+          "reply": "Comparé precios y transporte.",
+          "summary": "B · El más barato, a 3 min de la estación"
+        },
+        {
+          "title": "Tendencias de ventas",
+          "prompt": "¿Qué productos vendieron más que el mes pasado?",
+          "reply": "Aumentaron las ventas de dos productos.",
+          "summary": "Bolsos +18 % · Gorras +9 %"
+        }
       ]
     },
     "cue": {
@@ -162,8 +213,18 @@
       "languages": "23, incluidos coreano e inglés",
       "join": "Crea una cuenta gratis, inicia sesión e introduce el código",
       "examples": [
-        "Tengo dos horas antes del tren. ¿Qué puedo hacer cerca?",
-        "Hazme un test de las frases en inglés de ayer."
+        {
+          "title": "Antes del tren",
+          "prompt": "Tengo dos horas antes del tren. ¿Qué puedo hacer cerca?",
+          "reply": "Pasea junto al río y tómate un té.",
+          "summary": "Paseo 40 min · Café 30 min"
+        },
+        {
+          "title": "Repaso diario",
+          "prompt": "Hazme un test de las frases en inglés de ayer.",
+          "reply": "¿Cómo dirías «sin prisa» en inglés?",
+          "summary": "Pista · Take your …"
+        }
       ]
     },
     "crack": {
@@ -172,8 +233,18 @@
       "languages": "Coreano",
       "join": "Consulta la invitación en Crack",
       "examples": [
-        "Empieza una historia donde los recuerdos sean dinero.",
-        "En vez de abrir la puerta, pregunto por un pasadizo secreto."
+        {
+          "title": "Crea un mundo",
+          "prompt": "Empieza una historia donde los recuerdos sean dinero.",
+          "reply": "El vendedor pregunta: «¿Con qué recuerdo pagas?»",
+          "summary": "Un billete por un recuerdo de verano"
+        },
+        {
+          "title": "Cambia la historia",
+          "prompt": "En vez de abrir la puerta, pregunto por un pasadizo secreto.",
+          "reply": "El guardia señala el muro oeste.",
+          "summary": "Nueva pista · Un ladrillo suelto"
+        }
       ]
     },
     "dream": {
@@ -182,8 +253,18 @@
       "languages": "Web: coreano, inglés y más",
       "join": "Inicia sesión en la web oficial",
       "examples": [
-        "Crea un anuncio de verano de diez segundos con esta foto de limonada.",
-        "Acerca la cámara a la suela en la segunda escena."
+        {
+          "title": "De foto a vídeo",
+          "prompt": "Crea un anuncio de verano de diez segundos con esta foto de limonada.",
+          "reply": "Empecemos con cubitos de hielo cayendo.",
+          "summary": "0–6 s Bebida · 6–10 s Logo"
+        },
+        {
+          "title": "Edita una escena",
+          "prompt": "Acerca la cámara a la suela en la segunda escena.",
+          "reply": "Las demás escenas siguen iguales.",
+          "summary": "Escena 2 · Zoom al 150 %"
+        }
       ]
     },
     "aside": {
@@ -192,8 +273,18 @@
       "languages": "Consulta la web oficial",
       "join": "Instala el navegador Aside y sigue las instrucciones",
       "examples": [
-        "¿Qué tienda de las que tengo abiertas entrega antes?",
-        "Busca la receta de risotto que vi la semana pasada."
+        {
+          "title": "Compara pestañas",
+          "prompt": "¿Qué tienda de las que tengo abiertas entrega antes?",
+          "reply": "La tienda B entrega un día antes.",
+          "summary": "B mañana · A pasado mañana"
+        },
+        {
+          "title": "Busca en tu historial",
+          "prompt": "Busca la receta de risotto que vi la semana pasada.",
+          "reply": "Lo encontré en el historial del martes.",
+          "summary": "Risotto de setas · 30 min"
+        }
       ]
     },
     "vooy": {
@@ -202,8 +293,18 @@
       "languages": "Coreano, inglés y japonés",
       "join": "Consulta la invitación en vooy",
       "examples": [
-        "Busca un restaurante tranquilo para cuatro para un cumpleaños.",
-        "Ordena mis paradas en el gimnasio, la tintorería y el súper."
+        {
+          "title": "Cena de cumpleaños",
+          "prompt": "Busca un restaurante tranquilo para cuatro para un cumpleaños.",
+          "reply": "Hay una mesa en el patio.",
+          "summary": "Oliva · 4 personas · 19:00"
+        },
+        {
+          "title": "Organiza tus recados",
+          "prompt": "Ordena mis paradas en el gimnasio, la tintorería y el súper.",
+          "reply": "Compra los refrigerados al final.",
+          "summary": "Gimnasio → Tintorería → Súper"
+        }
       ]
     },
     "keyring": {
@@ -212,8 +313,18 @@
       "languages": "Coreano",
       "join": "Consulta la invitación en Keyring",
       "examples": [
-        "Llama a atención al cliente para confirmar la recogida de mi devolución.",
-        "¿Cuándo se renueva mi suscripción de música?"
+        {
+          "title": "Llama al servicio de atención",
+          "prompt": "Llama a atención al cliente para confirmar la recogida de mi devolución.",
+          "reply": "Han confirmado la recogida para el viernes.",
+          "summary": "Viernes · 14:00–16:00"
+        },
+        {
+          "title": "Controla tus suscripciones",
+          "prompt": "¿Cuándo se renueva mi suscripción de música?",
+          "reply": "Se renueva el día 15 de este mes.",
+          "summary": "Próximo cobro · 9,99 €"
+        }
       ]
     },
     "pally": {
@@ -222,8 +333,18 @@
       "languages": "Consulta la web oficial",
       "join": "Empieza por iMessage, WhatsApp o Telegram",
       "examples": [
-        "Añade el taller del correo a mi calendario.",
-        "Recuérdame pedir flores tres días antes del cumpleaños de mamá."
+        {
+          "title": "Del correo al calendario",
+          "prompt": "Añade el taller del correo a mi calendario.",
+          "reply": "He añadido el enlace para participar.",
+          "summary": "Taller de diseño · Martes 14:00"
+        },
+        {
+          "title": "Recuerda los cumpleaños",
+          "prompt": "Recuérdame pedir flores tres días antes del cumpleaños de mamá.",
+          "reply": "Programé un aviso para la mañana.",
+          "summary": "7 de mayo, 9:00 · Pedir flores"
+        }
       ]
     },
     "instinct": {
@@ -232,8 +353,18 @@
       "languages": "Consulta la web oficial",
       "join": "Inicia sesión en la web y usa Signal o Telegram",
       "examples": [
-        "Busca dos noches que nos vengan bien a los tres.",
-        "Compara vuelos directos que lleguen el domingo antes de las ocho de la tarde."
+        {
+          "title": "Fechas en común",
+          "prompt": "Busca dos noches que nos vengan bien a los tres.",
+          "reply": "Los tres podéis viajar en junio.",
+          "summary": "12–14 de junio · 2 noches"
+        },
+        {
+          "title": "Compara vuelos",
+          "prompt": "Compara vuelos directos que lleguen el domingo antes de las ocho de la tarde.",
+          "reply": "El que llega antes cuesta menos.",
+          "summary": "17:30 180 € · 19:10 210 €"
+        }
       ]
     }
   }
