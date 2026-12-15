@@ -1,3 +1,4 @@
+import { useLocale, LocaleProvider } from "../src/Locale";
 import { View } from "react-native";
 import { Banner } from "../src/ads";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,6 +9,14 @@ import { StatusBar } from "expo-status-bar";
 import { Provider } from "../src/store";
 import { c } from "../src/ui";
 export default function Layout() {
+  return (
+    <LocaleProvider>
+      <Navigation />
+    </LocaleProvider>
+  );
+}
+function Navigation() {
+  const { t: tr } = useLocale();
   const { bottom } = useSafeAreaInsets();
   return (
     <Provider>
@@ -17,7 +26,7 @@ export default function Layout() {
           <Tabs
             screenOptions={{
               headerShown: false,
-              tabBarLabelStyle: { fontSize: 11, lineHeight: 16 },
+              tabBarLabelStyle: { fontSize: 11, lineHeight: 16, flexShrink: 1 },
               tabBarActiveTintColor: c.blue,
               tabBarInactiveTintColor: c.muted,
               tabBarStyle: {
@@ -35,7 +44,7 @@ export default function Layout() {
                   key={icon}
                   name={["index", "add", "mine"][i]}
                   options={{
-                    title: ["초대장 받기", "초대장 등록", "내 초대장"][i],
+                    title: [tr("get"), tr("share"), tr("mine")][i],
                     tabBarIcon: ({ color }) => (
                       <Ionicons name={icon} color={color} size={22} />
                     ),

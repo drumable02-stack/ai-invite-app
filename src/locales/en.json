@@ -1,0 +1,240 @@
+{
+  "ui": {
+    "brand": "AI Invites",
+    "language": "Choose language",
+    "saveFail": "Couldn’t save language.",
+    "test": "Demo",
+    "get": "Get invite",
+    "share": "Share invite",
+    "mine": "My invites",
+    "all": "All",
+    "hot": "Popular",
+    "new": "New",
+    "available": "Available",
+    "tag": "NEW",
+    "search": "Search services",
+    "clear": "Clear search",
+    "close": "Close",
+    "placeholder": "Search for an AI assistant",
+    "empty": "No matching services.",
+    "linkHint": "Open the invite link or copy the code.",
+    "codeHint": "Copy the code to use at sign-up.",
+    "invite": "{name} invite",
+    "left": "{left} of {total} left",
+    "claim": "Watch ad to get invite",
+    "waiting": "Waiting for new invites",
+    "about": "What {name} can do",
+    "features": "Features",
+    "languages": "Languages",
+    "join": "How to join",
+    "examples": "Examples",
+    "prev": "Previous example",
+    "next": "Next example",
+    "addHeading": "Which AI invite will you share?",
+    "addTitle": "Share a {name} invite",
+    "codeLink": "Invite code or link",
+    "code": "Invite code",
+    "paste": "Paste here",
+    "format": "4–100 characters: A–Z, a–z, 0–9, _ or -",
+    "orLink": "or a {domain} link",
+    "count": "Number of uses",
+    "max": "Up to 50",
+    "post": "Watch ad to share invite",
+    "posted": "Added to My invites.",
+    "inc": "Increase limit",
+    "dec": "Decrease limit",
+    "blocked": "Suspended",
+    "paused": "Paused",
+    "done": "All claimed",
+    "sharing": "Active",
+    "used": "Claimed",
+    "ask": "Delete invite?",
+    "cancel": "Cancel",
+    "confirm": "Delete now",
+    "deleted": "Invite deleted.",
+    "stopped": "Sharing stopped after reports.",
+    "change": "Save",
+    "pause": "Pause",
+    "resume": "Resume",
+    "delete": "Delete",
+    "shared": "Shared invites",
+    "received": "Received invites",
+    "statistics": "Shared {n} · Claimed {u}/{t} · Received {m}",
+    "manageAd": "Watch an ad to edit",
+    "noShared": "No invites shared yet.",
+    "noReceived": "Your received invites will appear here.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Copy failed",
+    "open": "Open",
+    "openFail": "Unable to open link.",
+    "report": "Report",
+    "reported": "Reported",
+    "reportedOk": "Report received.",
+    "demoCode": "Demo code",
+    "demoNote": "Demo code only. Not valid for sign-up.",
+    "ad": "Ad",
+    "banner": "AI invites in one place",
+    "testAd": "Test ad",
+    "watching": "Playing ad…",
+    "loading": "Loading ad…",
+    "adFail": "Watch the full ad to continue. Try again.",
+    "changed": "Usage limit set to {n}.",
+    "claimed": "Invite received! Copy it to get started.",
+    "network": "Check your connection and try again.",
+    "invalid": "Check the invite code or link.",
+    "limit": "Choose 1 to 50 uses.",
+    "dup": "Invite already shared.",
+    "unavailable": "No new invites available.",
+    "dupReport": "Already reported.",
+    "countError": "Choose 1–50, at least the number already claimed.",
+    "denied": "Action unavailable.",
+    "suggest": "Suggest",
+    "suggestTitle": "Which AI should we add?",
+    "required": "AI service name (required)",
+    "optional": "Official link or short description (optional)",
+    "sample": "e.g. Perplexity, Genspark",
+    "what": "What does it help with?",
+    "local": "In demo mode this stays on your device.",
+    "sending": "Sending after the ad…",
+    "submit": "Watch ad to send suggestion",
+    "sent": "Thanks! We’ll review your suggestion.",
+    "sendFail": "Couldn’t send. Please retry.",
+    "missing": "Enter an AI service name.",
+    "tooLong": "Limit: 80 characters for the name, 500 for details.",
+    "duplicateRequest": "You’ve already suggested this service.",
+    "disclaimer": "This unofficial user community is not affiliated with any listed AI service. All service names and logos belong to their respective owners."
+  },
+  "guides": {
+    "pickle": {
+      "summary": "Makes calls, places orders and books tables.",
+      "features": "Calls · Shopping · Reservations",
+      "languages": "5 incl. Korean and English",
+      "join": "Use an invite code in Pickle",
+      "examples": [
+        "Call the florist and ask about pickup at six.",
+        "Add two bags of coffee and confirm the price before paying."
+      ]
+    },
+    "muse": {
+      "summary": "Sorts your inbox and helps book restaurants.",
+      "features": "Email · Dining · Budget tracking",
+      "languages": "46 incl. Korean and English",
+      "join": "Check your invite in Meta Muse",
+      "examples": [
+        "Which emails need a reply today?",
+        "Find headphones on sale within my budget."
+      ]
+    },
+    "duet": {
+      "summary": "Prepares your daily priorities and meeting notes.",
+      "features": "Morning briefing · Meeting prep",
+      "languages": "32 incl. Korean and English",
+      "join": "Connect Duet to your Claude account",
+      "examples": [
+        "What should I do before my first meeting?",
+        "Gather Slack updates and files for the client meeting."
+      ]
+    },
+    "guest": {
+      "summary": "Helps you write and solve complex problems.",
+      "features": "Writing · Research · Coding",
+      "languages": "32 incl. Korean and English",
+      "join": "Redeem a guest pass with your Claude account",
+      "examples": [
+        "Rewrite this email in a friendlier tone.",
+        "Why does my average calculation fail for an empty list?"
+      ]
+    },
+    "manus": {
+      "summary": "Turns research and data into reports.",
+      "features": "Web research · Spreadsheets · Reports",
+      "languages": "22 incl. Korean and English",
+      "join": "Open the invite link or enter the code",
+      "examples": [
+        "Compare three coworking spaces in a report.",
+        "Which products sold more than last month?"
+      ]
+    },
+    "cue": {
+      "summary": "Plans trips and schedules with connected apps.",
+      "features": "Travel · Calendar · Study support",
+      "languages": "23 incl. Korean and English",
+      "join": "Create a free account, sign in and enter the code",
+      "examples": [
+        "I have two hours before my train. What can I do nearby?",
+        "Quiz me on yesterday’s English phrases."
+      ]
+    },
+    "crack": {
+      "summary": "Create stories by chatting with characters.",
+      "features": "Character creation · Interactive stories",
+      "languages": "Korean",
+      "join": "Check your invite in Crack",
+      "examples": [
+        "Start a story where memories are currency.",
+        "Instead of opening the gate, I ask about a secret passage."
+      ]
+    },
+    "dream": {
+      "summary": "Creates product videos from scripts and photos.",
+      "features": "Video creation · Scene editing",
+      "languages": "Web: Korean, English and more",
+      "join": "Sign in on the official site",
+      "examples": [
+        "Make a ten-second summer ad from this lemonade photo.",
+        "Zoom in on the sole of the shoe in scene two."
+      ]
+    },
+    "aside": {
+      "summary": "Completes tasks across multiple websites.",
+      "features": "Browsing · Data collection · Automation",
+      "languages": "Check the official site",
+      "join": "Install the Aside browser and follow the prompts",
+      "examples": [
+        "Which of these open stores offers the fastest delivery?",
+        "Find the risotto recipe I viewed last week."
+      ]
+    },
+    "vooy": {
+      "summary": "Finds restaurants and plans routes in chat.",
+      "features": "Local recommendations · Routes",
+      "languages": "Korean, English, Japanese",
+      "join": "Check your invite in vooy",
+      "examples": [
+        "Find a quiet restaurant for four for a birthday.",
+        "Plan a route to the gym, dry cleaner and grocery store."
+      ]
+    },
+    "keyring": {
+      "summary": "Handles everyday errands you send by chat.",
+      "features": "Phone inquiries · Subscriptions · Bookings",
+      "languages": "Korean",
+      "join": "Check your invite in Keyring",
+      "examples": [
+        "Call support to check the date for my return pickup.",
+        "When does my music subscription renew?"
+      ]
+    },
+    "pally": {
+      "summary": "Manages email and calendars through messaging apps.",
+      "features": "Email · Calendar · Reminders",
+      "languages": "Check the official site",
+      "join": "Start via iMessage, WhatsApp or Telegram",
+      "examples": [
+        "Add the workshop from my email to my calendar.",
+        "Remind me to order flowers three days before Mom’s birthday."
+      ]
+    },
+    "instinct": {
+      "summary": "Books tables and helps find flights and stays.",
+      "features": "Restaurant bookings · Travel planning",
+      "languages": "Check the official site",
+      "join": "Sign in online, then use Signal, Telegram or another supported app",
+      "examples": [
+        "Find two nights when all three of us can travel.",
+        "Compare nonstop flights arriving before 8 pm on Sunday."
+      ]
+    }
+  }
+}

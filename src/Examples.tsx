@@ -1,11 +1,13 @@
+import { useLocale } from "./Locale";
 import React, { useRef, useState } from "react";
 import { Pressable, ScrollView, View, Text, Image } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { exampleImages } from "./data/exampleImages";
-import type { Service } from "./data/services";
+import { type Service, guideFor, serviceName } from "./data/services";
 import { c, st } from "./ui";
 
 export function Examples({ service }: { service: Service }) {
+  const { t: tr, language } = useLocale();
   const ref = useRef<ScrollView>(null);
   const [width, resize] = useState(0);
   const [page, setPage] = useState(0);
@@ -20,10 +22,10 @@ export function Examples({ service }: { service: Service }) {
       onLayout={(e) => resize(e.nativeEvent.layout.width)}
     >
       <View style={[st.row, { justifyContent: "space-between" }]}>
-        <Text style={st.sub}>활용 예시</Text>
+        <Text style={st.sub}>{tr("examples")}</Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={page ? "이전 예시" : "다음 예시"}
+          accessibilityLabel={page ? tr("prev") : tr("next")}
           hitSlop={8}
           style={[st.row, { gap: 4 }]}
           onPress={() =>
@@ -51,22 +53,57 @@ export function Examples({ service }: { service: Service }) {
           }
           contentContainerStyle={{ gap }}
         >
-          {cards.map(({ source, label }, i) => (
-            <Image
-              key={i}
-              source={source}
-              accessible
-              accessibilityLabel={
-                service.name + " 활용 예시 " + (i + 1) + ". " + label
-              }
-              resizeMode="contain"
-              style={{
-                width: cardWidth,
-                height: (cardWidth * 880) / 640,
-                borderRadius: 16,
-              }}
-            />
-          ))}
+          {cards.map(({ source, label }, i) =>
+            language === "ko" ? (
+              <Image
+                key={i}
+                source={source}
+                accessible
+                accessibilityLabel={
+                  serviceName(service, language) +
+                  " " +
+                  tr("examples") +
+                  " " +
+                  (i + 1) +
+                  ". " +
+                  label
+                }
+                resizeMode="contain"
+                style={{
+                  width: cardWidth,
+                  height: (cardWidth * 880) / 640,
+                  borderRadius: 16,
+                }}
+              />
+            ) : (
+              <View
+                key={i}
+                style={{
+                  width: cardWidth,
+                  borderRadius: 16,
+                  padding: 16,
+                  gap: 16,
+                  backgroundColor: i ? "#E2F7EF" : "#E9EFFF",
+                }}
+              >
+                <Text style={{ fontSize: 15, color: c.ink, fontWeight: "700" }}>
+                  {service.en} · {i + 1}
+                </Text>
+                <Text
+                  style={{
+                    backgroundColor: c.card,
+                    borderRadius: 14,
+                    padding: 14,
+                    fontSize: 15,
+                    lineHeight: 22,
+                    color: c.ink,
+                  }}
+                >
+                  “{guideFor(service, language).examples[i]}”
+                </Text>
+              </View>
+            ),
+          )}
         </ScrollView>
       )}
     </View>

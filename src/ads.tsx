@@ -1,3 +1,4 @@
+import { useLocale } from "./Locale";
 import React from "react";
 import { Platform, Text, View, Image } from "react-native";
 import Constants from "expo-constants";
@@ -15,6 +16,7 @@ const sdk: typeof import("react-native-google-mobile-ads") | null = mock
   : // eslint-disable-next-line @typescript-eslint/no-require-imports
     require("react-native-google-mobile-ads");
 export function Banner() {
+  const { t: tr } = useLocale();
   const c = preset.colors;
   return (
     <View
@@ -41,7 +43,7 @@ export function Banner() {
               borderRadius: 3,
             }}
           >
-            AD
+            {tr("ad")}
           </Text>
           <sdk.BannerAd
             unitId={process.env.EXPO_PUBLIC_BANNER || sdk.TestIds.BANNER}
@@ -64,11 +66,11 @@ export function Banner() {
             style={{ width: 44, height: 44, borderRadius: 12 }}
           />
           <View style={{ flex: 1, gap: 3 }}>
-            <Text style={{ color: c.ink, fontSize: 14, fontWeight: "600" }}>
-              AI 초대장, 한곳에서 만나요
+            <Text style={{ color: c.ink, fontSize: 12, fontWeight: "600" }}>
+              {tr("banner")}
             </Text>
-            <Text style={{ color: c.muted, fontSize: 12 }}>
-              초대장모아 · 테스트 광고
+            <Text style={{ color: c.muted, fontSize: 10 }}>
+              {tr("brand")} · {tr("testAd")}
             </Text>
           </View>
           <Text
@@ -83,7 +85,7 @@ export function Banner() {
               borderRadius: 5,
             }}
           >
-            AD
+            {tr("ad")}
           </Text>
         </View>
       )}

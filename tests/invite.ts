@@ -1,6 +1,14 @@
+import {
+  catalog,
+  languages,
+  matchLanguage,
+  errorKey,
+  translator,
+  type Key,
+} from "../src/i18n";
+import { services, serviceName, guideFor } from "../src/data/services";
 import { normalizeRequest, submitAfterAd } from "../src/request";
 import { readFileSync } from "node:fs";
-import { services } from "../src/data/services";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -246,4 +254,58 @@ test("로컬 수량 변경은 배정 수와 정지 상태를 보존하고 범위
   assert.deepEqual(resize(50), { ...t, total: 50, left: 47 });
   assert.equal(resize(1, initial).left, 1);
   assert.equal(t.total, 5);
+});
+
+test("8개 언어의 번역 키, 문장 변수, 서비스 안내와 예시가 모두 일치한다", () => {
+  const keys = Object.keys(catalog.en.ui) as Key[];
+  assert.deepEqual(languages, ["ko", "en", "ja", "zh", "es", "de", "fr", "ru"]);
+  const placeholders = (text: string) => text.match(/\{\w+\}/g)?.sort() ?? [];
+  for (const l of languages) {
+    const { ui, guides } = catalog[l];
+    assert.deepEqual(Object.keys(ui).sort(), [...keys].sort());
+    for (const k of keys) {
+      assert.ok(ui[k].trim(), l + " " + k);
+      assert.deepEqual(
+        placeholders(ui[k]),
+        placeholders(catalog.en.ui[k]),
+        l + " " + k,
+      );
+    }
+    assert.deepEqual(
+      Object.keys(guides).sort(),
+      services.map((s) => s.id).sort(),
+    );
+    for (const s of services) {
+      const g = guideFor(s, l);
+      assert.deepEqual(Object.keys(g).sort(), [
+        "examples",
+        "features",
+        "join",
+        "languages",
+        "summary",
+      ]);
+      assert.equal(g.examples.length, 2);
+      assert.ok(
+        [g.features, g.summary, g.languages, g.join, ...g.examples].every((x) =>
+          x.trim(),
+        ),
+      );
+      assert.equal(serviceName(s, l), l === "ko" ? s.name : s.en);
+    }
+    if (l !== "ko") assert.doesNotMatch(JSON.stringify(catalog[l]), /[가-힣]/);
+  }
+});
+test("지역 태그, 영어 기본값 및 서버 오류 번역", () => {
+  for (const l of languages)
+    assert.equal(matchLanguage(l.toUpperCase() + "-XX"), l);
+  assert.equal(matchLanguage("zh_Hans_CN"), "zh");
+  assert.equal(matchLanguage("pt-BR"), "en");
+  assert.equal(matchLanguage(), "en");
+  assert.equal(translator("en")("left", { left: 5, total: 8 }), "5 of 8 left");
+  assert.equal(errorKey(new Error("변경 권한 없음")), "denied");
+  assert.equal(
+    errorKey(new Error("이미 제안한 서비스예요.")),
+    "duplicateRequest",
+  );
+  assert.equal(errorKey(new Error("unknown")), "network");
 });

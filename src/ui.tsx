@@ -1,3 +1,4 @@
+import { useLocale, LanguageButton } from "./Locale";
 import { useIsFocused } from "@react-navigation/native";
 import React from "react";
 import {
@@ -76,6 +77,7 @@ export function Btn({
       disabled={disabled}
       onPress={on}
       style={({ pressed }) => ({
+        maxWidth: "100%",
         paddingHorizontal: compact ? 8 : 13,
         paddingVertical: compact ? 8 : 13,
         borderRadius: compact ? 9 : 14,
@@ -86,7 +88,7 @@ export function Btn({
       <Text
         style={{
           textAlign: "center",
-          fontSize: compact ? 13 : 15,
+          fontSize: compact ? 12 : 15,
           fontWeight: "700",
           color: disabled ? c.muted : active || danger ? c.card : c.ink,
         }}
@@ -107,6 +109,7 @@ export function Page({
   showDisclaimer?: boolean;
   children: React.ReactNode;
 }) {
+  const { t: tr, language } = useLocale();
   const { message, setMessage, busy } = useStore();
   const focused = useIsFocused();
   return (
@@ -125,11 +128,19 @@ export function Page({
         <View style={st.row}>
           <Ionicons name="mail" size={24} color={c.blue} />
           <Text
-            style={[st.title, { fontSize: 21, fontWeight: "700", flex: 1 }]}
+            style={[
+              st.title,
+              {
+                fontSize: language === "ko" ? 19 : 16,
+                fontWeight: "700",
+                flex: 1,
+              },
+            ]}
           >
-            {preset.name}
+            {tr("brand")}
           </Text>
-          {(demo || mock) && <Text style={st.badge}>테스트 모드</Text>}
+          {(demo || mock) && <Text style={st.badge}>{tr("test")}</Text>}
+          <LanguageButton />
           {headerAction}
         </View>
         {guide && (
@@ -170,7 +181,7 @@ export function Page({
               marginVertical: 20,
             }}
           >
-            본 앱은 각 AI 서비스와 제휴·관련 없는 비공식 사용자 커뮤니티이며, 표시된 서비스명·로고의 권리는 각 권리자에게 있습니다.
+            {tr("disclaimer")}
           </Text>
         )}
       </ScrollView>
@@ -203,9 +214,7 @@ export function Page({
         >
           <View style={st.card}>
             <ActivityIndicator color={c.blue} />
-            <Text style={st.text}>
-              {mock ? "잠시 광고를 보고 있어요" : "광고를 준비하고 있어요"}
-            </Text>
+            <Text style={st.text}>{mock ? tr("watching") : tr("loading")}</Text>
           </View>
         </View>
       </Modal>
@@ -220,16 +229,17 @@ export function CopyButton({
   value: string;
   compact?: boolean;
 }) {
+  const { t: tr } = useLocale();
   const { setMessage } = useStore();
   return (
     <Btn
       compact={compact}
-      title="복사"
+      title={tr("copy")}
       active={!compact}
       on={() =>
         Clipboard.setStringAsync(value)
-          .then((ok) => setMessage(ok ? "복사했어요" : "복사하지 못했어요"))
-          .catch(() => setMessage("복사하지 못했어요"))
+          .then((ok) => setMessage(ok ? tr("copied") : tr("copyFail")))
+          .catch(() => setMessage(tr("copyFail")))
       }
     />
   );
@@ -243,6 +253,7 @@ export function Receipt({
   s: Service;
   compact?: boolean;
 }) {
+  const { t: tr } = useLocale();
   const { run, setMessage } = useStore();
   const url =
     t.value.startsWith("https:") && valid(t.value, s.domains)
@@ -258,28 +269,26 @@ export function Receipt({
         </Text>
       )}
       {demo && !t.mine && !compact && (
-        <Text style={st.sub}>연습용 코드예요. 실제 가입에는 쓸 수 없어요.</Text>
+        <Text style={st.sub}>{tr("demoNote")}</Text>
       )}
       <View style={st.row}>
         {!compact && <CopyButton value={t.value} />}
         {url && (
           <Btn
             compact={compact}
-            title="바로가기"
+            title={tr("open")}
             on={() =>
-              Linking.openURL(url).catch(() =>
-                setMessage("열 수 없는 주소예요."),
-              )
+              Linking.openURL(url).catch(() => setMessage(tr("openFail")))
             }
           />
         )}
         <Btn
           compact={compact}
-          title={t.reported ? "신고 완료" : "신고"}
+          title={t.reported ? tr("reported") : tr("report")}
           disabled={t.reported}
           on={async () => {
             if (await run({ op: "report", id: t.id }))
-              setMessage("신고를 접수했어요.");
+              setMessage(tr("reportedOk"));
           }}
         />
       </View>

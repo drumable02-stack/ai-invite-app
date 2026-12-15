@@ -1,0 +1,240 @@
+{
+  "ui": {
+    "brand": "AI 邀请",
+    "language": "选择语言",
+    "saveFail": "无法保存语言设置。",
+    "test": "演示",
+    "get": "领取邀请",
+    "share": "分享邀请",
+    "mine": "我的邀请",
+    "all": "全部",
+    "hot": "热门",
+    "new": "最新",
+    "available": "可领取",
+    "tag": "新",
+    "search": "搜索服务",
+    "clear": "清空搜索",
+    "close": "关闭",
+    "placeholder": "搜索 AI 助手",
+    "empty": "没有符合条件的服务。",
+    "linkHint": "打开邀请链接或复制邀请码。",
+    "codeHint": "复制邀请码，注册时使用。",
+    "invite": "{name} 邀请",
+    "left": "剩余 {left} / {total} 张",
+    "claim": "看广告领取邀请",
+    "waiting": "等待新邀请",
+    "about": "{name} 能做什么",
+    "features": "主要功能",
+    "languages": "支持语言",
+    "join": "加入方式",
+    "examples": "使用示例",
+    "prev": "上一个示例",
+    "next": "下一个示例",
+    "addHeading": "要分享哪个 AI 的邀请？",
+    "addTitle": "分享 {name} 邀请",
+    "codeLink": "邀请码或链接",
+    "code": "邀请码",
+    "paste": "粘贴到这里",
+    "format": "4 至 100 个字符，可用英文字母、数字、_ 和 -",
+    "orLink": "或 {domain} 链接",
+    "count": "分享次数",
+    "max": "最多 50 次",
+    "post": "看广告分享邀请",
+    "posted": "已添加到我的邀请。",
+    "inc": "增加次数",
+    "dec": "减少次数",
+    "blocked": "已被举报停用",
+    "paused": "已暂停",
+    "done": "已领完",
+    "sharing": "分享中",
+    "used": "已领取",
+    "ask": "确定删除吗？",
+    "cancel": "取消",
+    "confirm": "确认删除",
+    "deleted": "已删除邀请。",
+    "stopped": "因举报已停止分享。",
+    "change": "修改",
+    "pause": "暂停",
+    "resume": "继续",
+    "delete": "删除",
+    "shared": "分享的邀请",
+    "received": "收到的邀请",
+    "statistics": "分享 {n} · 已领 {u}/{t} · 收到 {m}",
+    "manageAd": "看广告后修改",
+    "noShared": "尚未分享邀请。",
+    "noReceived": "收到的邀请会显示在这里。",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFail": "复制失败",
+    "open": "打开",
+    "openFail": "无法打开链接。",
+    "report": "举报",
+    "reported": "已举报",
+    "reportedOk": "已收到举报。",
+    "demoCode": "演示码",
+    "demoNote": "演示码不能用于实际注册。",
+    "ad": "广告",
+    "banner": "在这里找到 AI 邀请",
+    "testAd": "测试广告",
+    "watching": "正在播放广告…",
+    "loading": "正在加载广告…",
+    "adFail": "请重试并看完广告后继续。",
+    "changed": "分享次数已改为 {n} 次。",
+    "claimed": "已领取邀请！复制后即可使用。",
+    "network": "请检查网络连接后重试。",
+    "invalid": "请检查邀请码或链接。",
+    "limit": "次数须为 1 到 50。",
+    "dup": "此邀请已分享。",
+    "unavailable": "暂无新邀请。",
+    "dupReport": "已举报。",
+    "countError": "次数须为 1 至 50 且不少于已领取数。",
+    "denied": "无法执行此操作。",
+    "suggest": "推荐服务",
+    "suggestTitle": "希望添加哪个 AI 助手？",
+    "required": "AI 服务名称（必填）",
+    "optional": "官网链接或简介（选填）",
+    "sample": "例如 Perplexity、Genspark",
+    "what": "这个 AI 有什么用途？",
+    "local": "演示模式下仅保存在本机。",
+    "sending": "广告结束后提交",
+    "submit": "看广告提交建议",
+    "sent": "建议已提交，我们会尽快审核。",
+    "sendFail": "提交失败，请重试。",
+    "missing": "请输入 AI 服务名称。",
+    "tooLong": "名称最多 80 字，说明最多 500 字。",
+    "duplicateRequest": "你已推荐过此服务。",
+    "disclaimer": "本应用是非官方用户社区，与各 AI 服务无关联或合作关系。服务名称和标志的权利归各自权利人所有。"
+  },
+  "guides": {
+    "pickle": {
+      "summary": "帮你打电话、购物下单和订餐厅。",
+      "features": "代打电话、下单、预约",
+      "languages": "韩语、英语等 5 种语言",
+      "join": "在 Pickle 应用中使用邀请码",
+      "examples": [
+        "打电话问花店，六点能取花吗？",
+        "把两袋咖啡豆放进购物车，付款前告诉我价格。"
+      ]
+    },
+    "muse": {
+      "summary": "帮你整理邮件和预订餐厅。",
+      "features": "邮件管理、订餐、预算跟踪",
+      "languages": "韩语、英语等 46 种语言",
+      "join": "在 Meta Muse 应用中查看邀请",
+      "examples": [
+        "哪些邮件今天必须回复？",
+        "找找预算内正在打折的耳机。"
+      ]
+    },
+    "duet": {
+      "summary": "每天早晨整理待办事项和会议资料。",
+      "features": "晨间简报、会议准备",
+      "languages": "韩语、英语等 32 种语言",
+      "join": "用 Claude 账号连接 Duet",
+      "examples": [
+        "第一场会议前要做什么？",
+        "汇总客户会议相关的 Slack 消息和文件。"
+      ]
+    },
+    "guest": {
+      "summary": "帮你写作并解决复杂问题。",
+      "features": "写作、调研、编程",
+      "languages": "韩语、英语等 32 种语言",
+      "join": "用 Claude 账号兑换访客通行证",
+      "examples": [
+        "把这封邮件改得更亲切。",
+        "为什么空列表算平均值会报错？"
+      ]
+    },
+    "manus": {
+      "summary": "分析数据并生成报告。",
+      "features": "网络调研、表格分析、报告",
+      "languages": "韩语、英语等 22 种语言",
+      "join": "打开邀请链接或输入邀请码",
+      "examples": [
+        "写一份比较三家共享办公空间的报告。",
+        "表格里哪些产品比上个月卖得多？"
+      ]
+    },
+    "cue": {
+      "summary": "通过已连接的应用规划行程和日程。",
+      "features": "旅行规划、日程管理、学习",
+      "languages": "韩语、英语等 23 种语言",
+      "join": "注册免费账号，登录后输入邀请码",
+      "examples": [
+        "离发车还有两小时，车站附近可以玩什么？",
+        "用昨天学的英语短语考考我。"
+      ]
+    },
+    "crack": {
+      "summary": "和角色对话，创作自己的故事。",
+      "features": "角色创建、互动故事",
+      "languages": "韩语",
+      "join": "在 Crack 应用中查看邀请",
+      "examples": [
+        "写一个用记忆当货币的故事。",
+        "我不开门，先问守卫有没有密道。"
+      ]
+    },
+    "dream": {
+      "summary": "用脚本和照片制作产品视频。",
+      "features": "视频制作、场景编辑",
+      "languages": "网页：韩语、英语等",
+      "join": "在官网登录",
+      "examples": [
+        "用这张柠檬水照片做一条十秒的夏日广告。",
+        "把第二个镜头改成鞋底特写。"
+      ]
+    },
+    "aside": {
+      "summary": "跨多个网站处理任务。",
+      "features": "网页浏览、信息收集、自动化",
+      "languages": "请查看官网",
+      "join": "安装 Aside 浏览器后按提示操作",
+      "examples": [
+        "打开的几家店中哪家送货最快？",
+        "找一下上周看过的意大利烩饭食谱。"
+      ]
+    },
+    "vooy": {
+      "summary": "通过聊天推荐餐厅并规划路线。",
+      "features": "地点推荐、路线规划",
+      "languages": "韩语、英语、日语",
+      "join": "在 vooy 应用中查看邀请",
+      "examples": [
+        "找一家适合四人过生日的安静餐厅。",
+        "规划一下去健身房、干洗店和超市的顺序。"
+      ]
+    },
+    "keyring": {
+      "summary": "帮你处理聊天中交代的日常事务。",
+      "features": "电话咨询、订阅管理、预约",
+      "languages": "韩语",
+      "join": "在 Keyring 应用中查看邀请",
+      "examples": [
+        "给客服打电话确认退货取件日期。",
+        "我的音乐订阅何时续费？"
+      ]
+    },
+    "pally": {
+      "summary": "在聊天应用中管理邮件和日程。",
+      "features": "邮件、日历、提醒",
+      "languages": "请查看官网",
+      "join": "通过 iMessage、WhatsApp 或 Telegram 开始",
+      "examples": [
+        "把邮件里的研讨会添加到日历。",
+        "妈妈生日前三天提醒我订花。"
+      ]
+    },
+    "instinct": {
+      "summary": "帮你预订餐厅、查找航班和住宿。",
+      "features": "餐厅预订、旅行规划",
+      "languages": "请查看官网",
+      "join": "网页登录后使用 Signal 或 Telegram 等应用",
+      "examples": [
+        "找出我们三个人都能出行的两个晚上。",
+        "比较周日晚上八点前到达的直飞航班。"
+      ]
+    }
+  }
+}

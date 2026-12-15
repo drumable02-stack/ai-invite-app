@@ -1,3 +1,4 @@
+import { useLocale } from "./Locale";
 import { Suggestion } from "./Suggestion";
 import React from "react";
 import {
@@ -9,7 +10,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { logos } from "./logos";
-import { services, Service } from "./data/services";
+import { services, Service, serviceName } from "./data/services";
 import { preset } from "./config/appPreset";
 const c = preset.colors;
 export function ServiceGrid({
@@ -23,6 +24,7 @@ export function ServiceGrid({
   onSelect: (s: Service) => void;
   active?: (s: Service) => boolean;
 }) {
+  const { t: tr, language } = useLocale();
   const [open, show] = React.useState(false);
   const { width } = useWindowDimensions();
   return (
@@ -30,12 +32,12 @@ export function ServiceGrid({
       {items.map((s) => {
         const chosen = s.id === selected?.id;
         const fresh = s.status === "NEW";
-        const name = s.id === "guest" ? "게스트패스" : s.name;
+        const name = serviceName(s, language);
         return (
           <View key={s.id} style={styles.cell}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={s.name}
+              accessibilityLabel={name}
               accessibilityState={{ selected: chosen }}
               onPress={() => onSelect(s)}
               style={({ pressed }) => [
@@ -50,16 +52,12 @@ export function ServiceGrid({
                 style={styles.logo}
               />
               <Text
-                numberOfLines={1}
+                numberOfLines={2}
                 adjustsFontSizeToFit
                 style={{
-                  fontSize: Math.min(
-                    12,
-                    (Math.min(width, 560) - 52) /
-                      5 /
-                      (name.replace(" ", "").length +
-                        (name.includes(" ") ? 0.5 : 0.15)),
-                  ),
+                  fontSize: width < 350 ? 10 : 11,
+                  textAlign: "center",
+                  lineHeight: 13,
                   fontWeight: chosen ? "700" : "500",
                   color: chosen ? "#155CC3" : c.ink,
                 }}
@@ -67,7 +65,7 @@ export function ServiceGrid({
                 {name}
               </Text>
               {fresh ? (
-                <Text style={styles.fresh}>NEW</Text>
+                <Text style={styles.fresh}>{tr("tag")}</Text>
               ) : (
                 <View
                   style={[
@@ -84,7 +82,7 @@ export function ServiceGrid({
       <View style={styles.cell}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="서비스 제안"
+          accessibilityLabel={tr("suggest")}
           onPress={() => show(true)}
           style={({ pressed }) => [
             styles.tile,
@@ -110,14 +108,15 @@ export function ServiceGrid({
             ?
           </Text>
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={{
-              fontSize: width < 350 ? 10 : 11,
+              fontSize: width < 350 ? 9 : 10,
+              textAlign: "center",
               color: "#475569",
               fontWeight: "600",
             }}
           >
-            서비스 제안
+            {tr("suggest")}
           </Text>
         </Pressable>
       </View>
@@ -129,9 +128,10 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -2 },
   cell: { width: "20%", padding: 2 },
   tile: {
-    height: 76,
+    height: 88,
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
+    paddingTop: 14,
     paddingBottom: 6,
     gap: 5,
     borderRadius: 14,
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#EFF6FF",
     borderColor: c.blue,
     borderWidth: 2,
-    paddingBottom: 5,
+    paddingTop: 13,
   },
   logo: {
     width: 36,

@@ -1,3 +1,4 @@
+import { useLocale } from "../src/Locale";
 import React, { useState } from "react";
 import {
   Image,
@@ -8,19 +9,18 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { Page, Btn, CodeLine, Receipt, c, st } from "../src/ui";
-import { services, Service } from "../src/data/services";
+import { services, Service, serviceName } from "../src/data/services";
 import { logos } from "../src/logos";
 import { demo } from "../src/ads";
 import { Ticket } from "../src/model";
 import { useStore } from "../src/store";
 
 function Identity({ s, children }: { s: Service; children?: React.ReactNode }) {
+  const { language } = useLocale();
   return (
     <View style={styles.row}>
       <Image source={logos[s.id]} style={styles.icon} />
-      <Text numberOfLines={1} style={styles.name}>
-        {s.name}
-      </Text>
+      <Text style={styles.name}>{serviceName(s, language)}</Text>
       {children}
     </View>
   );
@@ -34,10 +34,11 @@ function Step({
   disabled: boolean;
   onPress: () => void;
 }) {
+  const { t: tr } = useLocale();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={increase ? "수량 늘리기" : "수량 줄이기"}
+      accessibilityLabel={increase ? tr("inc") : tr("dec")}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -56,6 +57,7 @@ function Step({
   );
 }
 function Registered({ t }: { t: Ticket }) {
+  const { t: tr, language } = useLocale();
   const { run, setMessage } = useStore();
   const [draft, set] = useState<number>(),
     [confirm, ask] = useState(false);
@@ -66,12 +68,12 @@ function Registered({ t }: { t: Ticket }) {
   const percent = Math.round((used * 100) / total);
   const blocked = t.reports >= 3;
   const [status, color, backgroundColor] = blocked
-    ? ["신고 정지", c.red, "#FFF0F1"]
+    ? [tr("blocked"), c.red, "#FFF0F1"]
     : paused
-      ? ["일시정지", "#8B5500", "#FFF4D9"]
+      ? [tr("paused"), "#8B5500", "#FFF4D9"]
       : left === 0
-        ? ["배정 완료", "#185DB8", c.tint]
-        : ["공유 중", "#007A50", "#DFF9ED"];
+        ? [tr("done"), "#185DB8", c.tint]
+        : [tr("sharing"), "#007A50", "#DFF9ED"];
   const s = services.find((x) => x.id === t.service)!;
   return (
     <View style={styles.card}>
@@ -81,7 +83,7 @@ function Registered({ t }: { t: Ticket }) {
       <CodeLine value={t.value} />
       <View style={styles.row}>
         <Text style={styles.small}>
-          배정 {used}/{total}
+          {tr("used")} {used}/{total}
         </Text>
         <View
           accessibilityRole="progressbar"
@@ -98,27 +100,33 @@ function Registered({ t }: { t: Ticket }) {
           />
         </View>
         <Text style={[styles.small, { fontWeight: "700", color: c.ink }]}>
-          {percent}%
+          {new Intl.NumberFormat(language, { style: "percent" }).format(
+            percent / 100,
+          )}
         </Text>
       </View>
       {confirm ? (
         <View style={styles.row}>
-          <Text style={[styles.small, { flex: 1 }]}>삭제할까요?</Text>
-          <Btn compact title="취소" on={() => ask(false)} />
+          <Text style={[styles.small, { flex: 1 }]}>{tr("ask")}</Text>
+          <Btn compact title={tr("cancel")} on={() => ask(false)} />
           <Btn
             compact
             danger
-            title="정말 지우기"
+            title={tr("confirm")}
             on={async () => {
-              if (await run({ op: "delete", id }))
-                setMessage("초대장을 지웠어요.");
+              if (await run({ op: "delete", id })) setMessage(tr("deleted"));
             }}
           />
         </View>
       ) : (
-        <View style={[styles.row, { gap: 4, justifyContent: "space-between" }]}>
+        <View
+          style={[
+            styles.row,
+            { gap: 4, flexWrap: "wrap", justifyContent: "space-between" },
+          ]}
+        >
           {blocked ? (
-            <Text style={styles.small}>신고로 공유가 정지됐어요.</Text>
+            <Text style={styles.small}>{tr("stopped")}</Text>
           ) : (
             <>
               <View style={styles.stepper}>
@@ -146,7 +154,7 @@ function Registered({ t }: { t: Ticket }) {
               </View>
               <Btn
                 compact
-                title="수량 변경"
+                title={tr("change")}
                 active={count !== total}
                 disabled={count === total}
                 on={async () => {
@@ -155,18 +163,19 @@ function Registered({ t }: { t: Ticket }) {
               />
               <Btn
                 compact
-                title={paused ? "재개" : "일시정지"}
+                title={paused ? tr("resume") : tr("pause")}
                 on={() => run({ op: "toggle", id })}
               />
             </>
           )}
-          <Btn compact title="삭제" on={() => ask(true)} />
+          <Btn compact title={tr("delete")} on={() => ask(true)} />
         </View>
       )}
     </View>
   );
 }
 export default function Mine() {
+  const { t: tr } = useLocale();
   const { rows } = useStore();
   const { width } = useWindowDimensions();
   const mine = rows.filter((t) => t.mine),
@@ -179,39 +188,37 @@ export default function Mine() {
         style={[styles.card, { paddingHorizontal: 7, paddingVertical: 13 }]}
       >
         <Text
-          numberOfLines={1}
-          adjustsFontSizeToFit
           style={{
             textAlign: "center",
             fontSize: width < 360 ? 10.5 : 12,
             color: "#465369",
           }}
         >
-          등록한 초대장 <Text style={styles.metric}>{mine.length}개</Text> ·
-          진행/배정{" "}
-          <Text style={styles.metric}>
-            {used}/{total}건
-          </Text>{" "}
-          · 받은 초대장 <Text style={styles.metric}>{received.length}개</Text>
+          {tr("statistics", {
+            n: mine.length,
+            u: used,
+            t: total,
+            m: received.length,
+          })}
         </Text>
       </View>
       <View style={styles.row}>
-        <Text style={styles.section}>등록한 초대장</Text>
-        <Text style={styles.small}>광고 시청 후 변경돼요</Text>
+        <Text style={styles.section}>{tr("shared")}</Text>
+        <Text style={[styles.small, { maxWidth: "46%" }]}>
+          {tr("manageAd")}
+        </Text>
       </View>
-      {!mine.length && <Text style={st.sub}>아직 등록한 초대장이 없어요.</Text>}
+      {!mine.length && <Text style={st.sub}>{tr("noShared")}</Text>}
       {mine.map((t) => (
         <Registered key={t.id} t={t} />
       ))}
       <View style={styles.row}>
-        <Text style={styles.section}>받은 초대장</Text>
+        <Text style={styles.section}>{tr("received")}</Text>
         {demo && !!received.length && (
-          <Text style={styles.small}>연습용 코드예요</Text>
+          <Text style={styles.small}>{tr("demoCode")}</Text>
         )}
       </View>
-      {!received.length && (
-        <Text style={st.sub}>받은 초대장은 여기에서 다시 볼 수 있어요.</Text>
-      )}
+      {!received.length && <Text style={st.sub}>{tr("noReceived")}</Text>}
       {received.map((t) => {
         const s = services.find((x) => x.id === t.service)!;
         return (
@@ -257,7 +264,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   small: { fontSize: 12, color: c.muted, fontVariant: ["tabular-nums"] },
-  metric: { color: "#185DB8", fontWeight: "700" },
   track: { flex: 1, backgroundColor: c.bg, borderRadius: 4, height: 5 },
   stepper: {
     backgroundColor: c.bg,

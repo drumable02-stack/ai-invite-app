@@ -1,3 +1,5 @@
+import { errorKey } from "./i18n";
+import { useLocale } from "./Locale";
 import { normalizeRequest, submitAfterAd } from "./request";
 import { localTickets } from "./seed";
 import "react-native-url-polyfill/auto";
@@ -55,6 +57,7 @@ async function sync(a: Action) {
   return data as Ticket[];
 }
 function useStateStore() {
+  const { t: tr } = useLocale();
   const [rows, setRows] = useState<Ticket[]>([]),
     [message, setText] = useState(""),
     [busy, setBusy] = useState(false);
@@ -79,32 +82,27 @@ function useStateStore() {
           setBusy(true);
           const done = await showAd().catch(() => false);
           setBusy(false);
-          if (!done)
-            throw Error(
-              "광고를 끝까지 봐야 진행할 수 있어요. 다시 시도해 주세요.",
-            );
+          if (!done) {
+            setMessage(tr("adFail"));
+            return;
+          }
         }
         const next = await sync(a);
         setRows(next);
-        if (a.op === "set_count")
-          setMessage("공유 수량을 " + a.count + "회로 변경했어요.");
-        if (a.op === "claim")
-          setMessage("초대장을 받았어요! 복사해서 바로 쓰세요");
+        if (a.op === "set_count") setMessage(tr("changed", { n: a.count! }));
+        if (a.op === "claim") setMessage(tr("claimed"));
         return next;
       } catch (e) {
-        setMessage(
-          e instanceof Error && /^[가-힣]/.test(e.message)
-            ? e.message
-            : "연결을 확인한 뒤 다시 시도해 주세요.",
-        );
+        setMessage(tr(errorKey(e)));
       } finally {
         lock.current = false;
         setBusy(false);
       }
     },
-    [setMessage],
+    [setMessage, tr],
   );
   useEffect(() => {
+    setMessage("");
     void run({ op: "list", id: "" });
     const refresh = () => void run({ op: "list", id: "" });
     const channel = db
@@ -121,7 +119,7 @@ function useStateStore() {
       clearInterval(timer);
       if (channel) void channel.unsubscribe();
     };
-  }, [run]);
+  }, [run, setMessage]);
   return { rows, run, message, setMessage, busy };
 }
 const Context = createContext<ReturnType<typeof useStateStore> | null>(null);

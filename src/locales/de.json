@@ -1,0 +1,240 @@
+{
+  "ui": {
+    "brand": "KI-Einladungen",
+    "language": "Sprache wählen",
+    "saveFail": "Sprache nicht gespeichert.",
+    "test": "Demo",
+    "get": "Erhalten",
+    "share": "Teilen",
+    "mine": "Meine Codes",
+    "all": "Alle",
+    "hot": "Beliebt",
+    "new": "Neu",
+    "available": "Verfügbar",
+    "tag": "NEU",
+    "search": "Dienste suchen",
+    "clear": "Suche löschen",
+    "close": "Schließen",
+    "placeholder": "KI-Assistent suchen",
+    "empty": "Keine passenden Dienste.",
+    "linkHint": "Öffne den Link oder kopiere den Code.",
+    "codeHint": "Kopiere den Code für die Anmeldung.",
+    "invite": "Einladung für {name}",
+    "left": "Noch {left} von {total}",
+    "claim": "Werbung ansehen und Code erhalten",
+    "waiting": "Warten auf neue Codes",
+    "about": "Was {name} kann",
+    "features": "Funktionen",
+    "languages": "Sprachen",
+    "join": "Anmeldung",
+    "examples": "Beispiele",
+    "prev": "Vorheriges Beispiel",
+    "next": "Nächstes Beispiel",
+    "addHeading": "Welche Einladung möchtest du teilen?",
+    "addTitle": "Einladung für {name} teilen",
+    "codeLink": "Code oder Link",
+    "code": "Einladungscode",
+    "paste": "Hier einfügen",
+    "format": "4–100 Zeichen: A–Z, a–z, 0–9, _ oder -",
+    "orLink": "oder ein Link von {domain}",
+    "count": "Nutzungen",
+    "max": "Bis zu 50",
+    "post": "Werbung ansehen und teilen",
+    "posted": "Unter „Meine Codes“ gespeichert.",
+    "inc": "Anzahl erhöhen",
+    "dec": "Anzahl verringern",
+    "blocked": "Gesperrt",
+    "paused": "Pausiert",
+    "done": "Vergeben",
+    "sharing": "Aktiv",
+    "used": "Vergeben",
+    "ask": "Löschen?",
+    "cancel": "Abbrechen",
+    "confirm": "Ja, löschen",
+    "deleted": "Einladung gelöscht.",
+    "stopped": "Nach Meldungen gesperrt.",
+    "change": "Ändern",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "delete": "Löschen",
+    "shared": "Geteilte Codes",
+    "received": "Erhaltene Codes",
+    "statistics": "Geteilt {n} · Vergeben {u}/{t} · Erhalten {m}",
+    "manageAd": "Ändern nach Werbung",
+    "noShared": "Noch keine Einladungen geteilt.",
+    "noReceived": "Hier erscheinen deine erhaltenen Einladungen.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFail": "Kopieren fehlgeschlagen",
+    "open": "Öffnen",
+    "openFail": "Link lässt sich nicht öffnen.",
+    "report": "Melden",
+    "reported": "Gemeldet",
+    "reportedOk": "Meldung erhalten.",
+    "demoCode": "Testcode",
+    "demoNote": "Dieser Testcode gilt nicht für die Anmeldung.",
+    "ad": "Anzeige",
+    "banner": "KI-Einladungen an einem Ort",
+    "testAd": "Testanzeige",
+    "watching": "Werbung läuft…",
+    "loading": "Werbung wird geladen…",
+    "adFail": "Bitte erneut versuchen und die Werbung bis zum Ende ansehen.",
+    "changed": "Neues Nutzungslimit: {n}.",
+    "claimed": "Einladung erhalten! Jetzt kopieren und nutzen.",
+    "network": "Prüfe die Verbindung und versuche es erneut.",
+    "invalid": "Prüfe den Code oder Link.",
+    "limit": "Wähle 1 bis 50 Nutzungen.",
+    "dup": "Diese Einladung wurde bereits geteilt.",
+    "unavailable": "Keine neuen Einladungen.",
+    "dupReport": "Bereits gemeldet.",
+    "countError": "Wähle 1–50, mindestens so viele wie schon vergeben.",
+    "denied": "Aktion nicht möglich.",
+    "suggest": "Vorschlag",
+    "suggestTitle": "Welche KI sollen wir hinzufügen?",
+    "required": "KI-Dienst (Pflichtfeld)",
+    "optional": "Offizieller Link oder Kurzbeschreibung (optional)",
+    "sample": "Z. B. Perplexity, Genspark",
+    "what": "Was kann diese KI?",
+    "local": "Im Demo-Modus nur auf diesem Gerät gespeichert.",
+    "sending": "Versand nach der Werbung…",
+    "submit": "Werbung ansehen und vorschlagen",
+    "sent": "Danke! Wir prüfen deinen Vorschlag.",
+    "sendFail": "Senden fehlgeschlagen. Bitte erneut versuchen.",
+    "missing": "Gib einen KI-Dienst ein.",
+    "tooLong": "Maximal 80 Zeichen für den Namen und 500 für die Beschreibung.",
+    "duplicateRequest": "Diesen Dienst hast du schon vorgeschlagen.",
+    "disclaimer": "Diese inoffizielle Community ist mit keinem der genannten KI-Dienste verbunden. Namen und Logos gehören den jeweiligen Rechteinhabern."
+  },
+  "guides": {
+    "pickle": {
+      "summary": "Erledigt Anrufe, Bestellungen und Tischreservierungen.",
+      "features": "Anrufe · Einkäufe · Reservierungen",
+      "languages": "5, darunter Koreanisch und Englisch",
+      "join": "Code in der Pickle-App eingeben",
+      "examples": [
+        "Ruf im Blumenladen an. Kann ich den Strauß um sechs abholen?",
+        "Lege zwei Packungen Kaffee in den Warenkorb und nenne mir vor dem Bezahlen den Preis."
+      ]
+    },
+    "muse": {
+      "summary": "Sortiert E-Mails und hilft bei der Tischreservierung.",
+      "features": "Postfach · Reservierungen · Budget",
+      "languages": "46, darunter Koreanisch und Englisch",
+      "join": "Einladung in Meta Muse prüfen",
+      "examples": [
+        "Welche E-Mails muss ich heute beantworten?",
+        "Finde reduzierte Kopfhörer in meinem Budget."
+      ]
+    },
+    "duet": {
+      "summary": "Bereitet morgens Aufgaben und Besprechungen vor.",
+      "features": "Tagesüberblick · Meetingvorbereitung",
+      "languages": "32, darunter Koreanisch und Englisch",
+      "join": "Duet mit Claude-Konto verbinden",
+      "examples": [
+        "Was steht vor meinem ersten Termin an?",
+        "Sammle Slack-Nachrichten und Unterlagen für das Kundengespräch."
+      ]
+    },
+    "guest": {
+      "summary": "Hilft beim Schreiben und Lösen komplexer Probleme.",
+      "features": "Texte · Recherche · Programmieren",
+      "languages": "32, darunter Koreanisch und Englisch",
+      "join": "Gastzugang mit Claude-Konto nutzen",
+      "examples": [
+        "Formuliere diese E-Mail freundlicher.",
+        "Warum schlägt der Mittelwert bei einer leeren Liste fehl?"
+      ]
+    },
+    "manus": {
+      "summary": "Analysiert Daten und erstellt Berichte.",
+      "features": "Webrecherche · Tabellenanalyse · Berichte",
+      "languages": "22, darunter Koreanisch und Englisch",
+      "join": "Link öffnen oder Code eingeben",
+      "examples": [
+        "Vergleiche drei Coworking-Spaces in einem Bericht.",
+        "Welche Produkte verkauften sich besser als im Vormonat?"
+      ]
+    },
+    "cue": {
+      "summary": "Plant Reisen und Termine mit verknüpften Apps.",
+      "features": "Reisen · Kalender · Lernhilfe",
+      "languages": "23, darunter Koreanisch und Englisch",
+      "join": "Kostenlos registrieren, anmelden und Code eingeben",
+      "examples": [
+        "Mein Zug fährt in zwei Stunden. Was kann ich hier machen?",
+        "Frag mich die englischen Ausdrücke von gestern ab."
+      ]
+    },
+    "crack": {
+      "summary": "Entwickle Geschichten im Chat mit Figuren.",
+      "features": "Figuren entwerfen · Interaktive Geschichten",
+      "languages": "Koreanisch",
+      "join": "Einladung in Crack prüfen",
+      "examples": [
+        "Beginne eine Geschichte, in der Erinnerungen als Geld dienen.",
+        "Statt das Tor zu öffnen, frage ich nach einem Geheimgang."
+      ]
+    },
+    "dream": {
+      "summary": "Erstellt Produktvideos aus Skripten und Fotos.",
+      "features": "Videoproduktion · Szenenbearbeitung",
+      "languages": "Web: Koreanisch, Englisch u. a.",
+      "join": "Auf der offiziellen Website anmelden",
+      "examples": [
+        "Mach aus diesem Limonadenfoto einen zehnsekündigen Sommerspot.",
+        "Zeige in Szene zwei die Schuhsohle in Nahaufnahme."
+      ]
+    },
+    "aside": {
+      "summary": "Erledigt Aufgaben auf mehreren Websites.",
+      "features": "Surfen · Daten sammeln · Automatisieren",
+      "languages": "Siehe offizielle Website",
+      "join": "Aside-Browser installieren und Anleitung folgen",
+      "examples": [
+        "Welcher der geöffneten Shops liefert am schnellsten?",
+        "Finde das Risottorezept von letzter Woche im Verlauf."
+      ]
+    },
+    "vooy": {
+      "summary": "Findet per Chat Restaurants und plant Wege.",
+      "features": "Ortstipps · Routenplanung",
+      "languages": "Koreanisch, Englisch, Japanisch",
+      "join": "Einladung in vooy prüfen",
+      "examples": [
+        "Finde ein ruhiges Restaurant für vier zum Geburtstag.",
+        "Plane meinen Weg zu Fitnessstudio, Reinigung und Supermarkt."
+      ]
+    },
+    "keyring": {
+      "summary": "Übernimmt per Chat beauftragte Erledigungen.",
+      "features": "Anrufe · Abos verwalten · Termine",
+      "languages": "Koreanisch",
+      "join": "Einladung in Keyring prüfen",
+      "examples": [
+        "Frag telefonisch nach, wann die Retoure abgeholt wird.",
+        "Wann verlängert sich mein Musikabo?"
+      ]
+    },
+    "pally": {
+      "summary": "Verwaltet E-Mails und Termine per Messenger.",
+      "features": "E-Mail · Kalender · Erinnerungen",
+      "languages": "Siehe offizielle Website",
+      "join": "Über iMessage, WhatsApp oder Telegram starten",
+      "examples": [
+        "Trage den Workshop aus der E-Mail in den Kalender ein.",
+        "Erinnere mich drei Tage vor Mamas Geburtstag daran, Blumen zu bestellen."
+      ]
+    },
+    "instinct": {
+      "summary": "Reserviert Tische und sucht Flüge und Unterkünfte.",
+      "features": "Tischreservierung · Reiseplanung",
+      "languages": "Siehe offizielle Website",
+      "join": "Online anmelden und Signal oder Telegram nutzen",
+      "examples": [
+        "Finde zwei Nächte, an denen wir alle drei verreisen können.",
+        "Vergleiche Direktflüge mit Ankunft am Sonntag vor 20 Uhr."
+      ]
+    }
+  }
+}

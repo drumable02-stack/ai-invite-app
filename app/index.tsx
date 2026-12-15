@@ -1,15 +1,17 @@
+import { useLocale } from "../src/Locale";
 import { Examples } from "../src/Examples";
 import React, { useState } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Page, Btn, c, st, Receipt } from "../src/ui";
 import { preset, Filter } from "../src/config/appPreset";
-import { services, guides } from "../src/data/services";
+import { services, guideFor, serviceName } from "../src/data/services";
 import { ServiceGrid } from "../src/ServiceGrid";
 import { available, matches } from "../src/model";
 import { useStore } from "../src/store";
 
 export default function Find() {
+  const { t: tr, language } = useLocale();
   const { rows, run } = useStore();
   const [selected, select] = useState(services[0]),
     [searching, toggle] = useState(false),
@@ -36,17 +38,15 @@ export default function Find() {
           matches(filter, s.status, left)),
     );
   const current = list.find((x) => x.s === selected) ?? list[0];
-  const info = current && guides[current.s.id];
-  const name = current?.s.name ?? "";
-  const particle =
-    (name.charCodeAt(name.length - 1) - 0xac00) % 28 ? "은" : "는";
+  const info = current && guideFor(current.s, language);
+  const name = current ? serviceName(current.s, language) : "";
   return (
     <Page
       showDisclaimer
       headerAction={
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={searching ? "검색 닫기" : "서비스 검색"}
+          accessibilityLabel={searching ? tr("close") : tr("search")}
           hitSlop={9}
           onPress={() => {
             toggle(!searching);
@@ -87,7 +87,7 @@ export default function Find() {
                   height: 42,
                 },
               ]}
-              placeholder="어떤 AI를 찾으세요?"
+              placeholder={tr("placeholder")}
               placeholderTextColor={c.muted}
               value={q}
               onChangeText={search}
@@ -95,7 +95,7 @@ export default function Find() {
             {!!q && (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="검색어 지우기"
+                accessibilityLabel={tr("clear")}
                 onPress={() => search("")}
               >
                 <Ionicons name="close-circle" size={21} color={c.muted} />
@@ -122,7 +122,7 @@ export default function Find() {
                     color: key === filter ? c.card : c.muted,
                   }}
                 >
-                  {preset.categories[key]}
+                  {tr(key)}
                 </Text>
               </Pressable>
             ))}
@@ -136,7 +136,7 @@ export default function Find() {
         active={(s) => list.some((x) => x.s === s && x.left > 0)}
       />
       {!current ? (
-        <Text style={st.sub}>조건에 맞는 AI가 없어요.</Text>
+        <Text style={st.sub}>{tr("empty")}</Text>
       ) : (
         <>
           <View
@@ -150,20 +150,17 @@ export default function Find() {
             <Text style={{ fontSize: 13, lineHeight: 20, color: "#424F60" }}>
               {info.summary}
               {"\n"}
-              {current.s.domains
-                ? "초대 링크를 열거나 코드를 복사하세요."
-                : "초대 코드를 복사해 가입할 때 사용하세요."}
+              {current.s.domains ? tr("linkHint") : tr("codeHint")}
             </Text>
           </View>
           <View style={[st.card, { padding: 16, gap: 12 }]}>
             <View style={[st.row, { justifyContent: "space-between" }]}>
               <Text style={{ fontSize: 16, fontWeight: "700", color: c.ink }}>
-                {name} 초대장
+                {tr("invite", { name })}
               </Text>
               <Text style={st.sub}>
-                {current.total ? current.total + "장 중 " : ""}
                 <Text style={{ color: "#1669D4", fontWeight: "700" }}>
-                  {current.left}장 남음
+                  {tr("left", { total: current.total, left: current.left })}
                 </Text>
               </Text>
             </View>
@@ -180,11 +177,7 @@ export default function Find() {
             <Btn
               active={!!current.left}
               disabled={!current.left}
-              title={
-                current.left
-                  ? "광고 보고 초대장 받기"
-                  : "새 초대장을 기다리고 있어요"
-              }
+              title={current.left ? tr("claim") : tr("waiting")}
               on={async () => {
                 if (await run({ op: "claim", id: current.s.id })) {
                   select(current.s);
@@ -201,14 +194,13 @@ export default function Find() {
           </View>
           <View style={[st.card, { padding: 16, gap: 10 }]}>
             <Text style={{ fontSize: 17, color: c.ink, fontWeight: "700" }}>
-              {name}
-              {particle} 이런 일을 대신해요
+              {tr("about", { name })}
             </Text>
             <Examples key={current.s.id} service={current.s} />
             {Object.entries({
-              "주요 기능": info.features,
-              "지원 언어": info.languages,
-              "가입 방식": info.join,
+              [tr("features")]: info.features,
+              [tr("languages")]: info.languages,
+              [tr("join")]: info.join,
             }).map(([label, value]) => (
               <View
                 key={label}
@@ -217,7 +209,7 @@ export default function Find() {
                   { borderTopColor: c.line, borderTopWidth: 1, paddingTop: 10 },
                 ]}
               >
-                <Text style={[st.sub, { width: 70 }]}>{label}</Text>
+                <Text style={[st.sub, { width: "32%" }]}>{label}</Text>
                 <Text
                   style={{
                     flex: 1,
