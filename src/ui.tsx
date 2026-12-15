@@ -1,7 +1,6 @@
 import { useIsFocused } from "@react-navigation/native";
 import React from "react";
 import {
-  Image,
   View,
   Text,
   Pressable,
@@ -19,7 +18,7 @@ import { preset } from "./config/appPreset";
 import { Service } from "./data/services";
 import { Ticket, valid } from "./model";
 import { mock, demo } from "./ads";
-import { logos } from "./logos";
+
 export const c = preset.colors;
 export const st = StyleSheet.create({
   row: {
@@ -61,12 +60,14 @@ export function Btn({
   active = false,
   disabled = false,
   danger = false,
+  compact = false,
 }: {
   title: string;
   on: () => void;
   active?: boolean;
   disabled?: boolean;
   danger?: boolean;
+  compact?: boolean;
 }) {
   return (
     <Pressable
@@ -75,9 +76,9 @@ export function Btn({
       disabled={disabled}
       onPress={on}
       style={({ pressed }) => ({
-        paddingHorizontal: 13,
-        paddingVertical: 13,
-        borderRadius: 14,
+        paddingHorizontal: compact ? 8 : 13,
+        paddingVertical: compact ? 8 : 13,
+        borderRadius: compact ? 9 : 14,
         backgroundColor: danger ? c.red : active ? c.blue : c.bg,
         opacity: pressed ? 0.7 : 1,
       })}
@@ -85,7 +86,7 @@ export function Btn({
       <Text
         style={{
           textAlign: "center",
-          fontSize: 15,
+          fontSize: compact ? 13 : 15,
           fontWeight: "700",
           color: disabled ? c.muted : active || danger ? c.card : c.ink,
         }}
@@ -197,131 +198,58 @@ export function Page({
   );
 }
 
-export function Brand({
-  s,
-
-  badge,
+export function CopyButton({
+  value,
+  compact = false,
 }: {
-  s: Service;
-
-  badge?: React.ReactNode;
+  value: string;
+  compact?: boolean;
 }) {
+  const { setMessage } = useStore();
   return (
-    <>
-      <Image
-        source={logos[s.id]}
-        resizeMode="contain"
-        style={{
-          width: 44,
-          height: 44,
-          borderRadius: 12,
-          borderWidth: 1,
-          borderColor: c.line,
-          backgroundColor: c.card,
-        }}
-      />
-      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <View style={[st.row, { gap: 5 }]}>
-          <Text style={{ fontSize: 16, fontWeight: "600", color: c.ink }}>
-            {s.name}
-          </Text>
-          {badge}
-        </View>
-        <Text style={{ fontSize: 12, color: c.muted }}>{s.en}</Text>
-      </View>
-    </>
+    <Btn
+      compact={compact}
+      title="복사"
+      active={!compact}
+      on={() =>
+        Clipboard.setStringAsync(value)
+          .then((ok) => setMessage(ok ? "복사했어요" : "복사하지 못했어요"))
+          .catch(() => setMessage("복사하지 못했어요"))
+      }
+    />
   );
 }
-export function Heading({
+export function Receipt({
+  t,
   s,
-  left,
-  total,
-  action,
+  compact = false,
 }: {
+  t: Ticket;
   s: Service;
-  left: number;
-  total: number;
-  action?: React.ReactNode;
+  compact?: boolean;
 }) {
-  const hot = s.status === "HOT";
-  const badge =
-    left > 0 ? (
-      <Text
-        style={{
-          fontSize: 11,
-          fontWeight: "600",
-          color: hot ? "#C64030" : "#00804D",
-          backgroundColor: hot ? "#FFF0EC" : "#E2FAF0",
-          paddingHorizontal: 6,
-          paddingVertical: 2,
-          borderRadius: 6,
-        }}
-      >
-        {hot ? "인기" : "신규"}
-      </Text>
-    ) : null;
-  return (
-    <>
-      <View style={[st.row, { flexWrap: "nowrap" }]}>
-        <Brand s={s} badge={badge} />
-        {action}
-      </View>
-      <View style={st.row}>
-        <View
-          style={{ flex: 1, height: 4, borderRadius: 4, backgroundColor: c.bg }}
-        >
-          <View
-            style={{
-              width: `${total ? (100 * left) / total : 0}%`,
-              height: 4,
-              borderRadius: 4,
-              backgroundColor: c.mint,
-            }}
-          />
-        </View>
-        <Text
-          style={{
-            fontSize: 12,
-            color: c.muted,
-            fontVariant: ["tabular-nums"],
-          }}
-        >
-          {action
-            ? left
-              ? left + "장 남음"
-              : "잔여 없음"
-            : `${total}장 중 ${left}장 남음`}
-        </Text>
-      </View>
-    </>
-  );
-}
-export function Receipt({ t, s }: { t: Ticket; s: Service }) {
   const { run, setMessage } = useStore();
   const url =
     t.value.startsWith("https:") && valid(t.value, s.domains)
       ? t.value
       : s.home;
   return (
-    <View style={{ gap: 10 }}>
-      <Text selectable style={[st.input, { fontWeight: "700" }]}>
-        {t.value}
-      </Text>
-      {demo && !t.mine && (
+    <View style={{ gap: compact ? 5 : 10 }}>
+      {compact ? (
+        <CodeLine value={t.value} />
+      ) : (
+        <Text selectable style={[st.input, { fontWeight: "700" }]}>
+          {t.value}
+        </Text>
+      )}
+      {demo && !t.mine && !compact && (
         <Text style={st.sub}>연습용 코드예요. 실제 가입에는 쓸 수 없어요.</Text>
       )}
       <View style={st.row}>
-        <Btn
-          title="복사"
-          active
-          on={() =>
-            Clipboard.setStringAsync(t.value)
-              .then((ok) => setMessage(ok ? "복사했어요" : "복사하지 못했어요"))
-              .catch(() => setMessage("복사하지 못했어요"))
-          }
-        />
+        {!compact && <CopyButton value={t.value} />}
         {url && (
           <Btn
+            compact={compact}
             title="바로가기"
             on={() =>
               Linking.openURL(url).catch(() =>
@@ -331,6 +259,7 @@ export function Receipt({ t, s }: { t: Ticket; s: Service }) {
           />
         )}
         <Btn
+          compact={compact}
           title={t.reported ? "신고 완료" : "신고"}
           disabled={t.reported}
           on={async () => {
@@ -339,6 +268,32 @@ export function Receipt({ t, s }: { t: Ticket; s: Service }) {
           }}
         />
       </View>
+    </View>
+  );
+}
+
+export function CodeLine({ value }: { value: string }) {
+  return (
+    <View
+      style={[
+        st.row,
+        {
+          flexWrap: "nowrap",
+          backgroundColor: c.bg,
+          borderRadius: 9,
+          paddingLeft: 10,
+        },
+      ]}
+    >
+      <Text
+        numberOfLines={1}
+        ellipsizeMode="tail"
+        selectable
+        style={{ flex: 1, minWidth: 0, fontSize: 13, color: c.ink }}
+      >
+        {value}
+      </Text>
+      <CopyButton compact value={value} />
     </View>
   );
 }

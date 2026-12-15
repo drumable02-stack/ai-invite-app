@@ -93,7 +93,32 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
     await assert.rejects(call(6, "claim", "cue"));
     await call(1, "toggle", single.id);
     await call(6, "claim", "cue");
+    const resize = (count: unknown) =>
+      call(1, "set_count", single.id, { count });
+    const revision = async () =>
+      Number(
+        (
+          await db.query<{ revision: number }>(
+            "select revision from public.inventory_clock where singleton",
+          )
+        ).rows[0].revision,
+      );
+    const before = await revision();
+    await assert.rejects(call(2, "set_count", single.id, { count: 3 }));
+    for (const invalid of [undefined, null, 0, 1, 51, 3.5, "4"])
+      await assert.rejects(resize(invalid));
+    assert.equal(await revision(), before);
+    const expanded = (await resize(50))[1];
+    assert.deepEqual([expanded.total, expanded.left], [50, 48]);
+    assert.equal(await revision(), before + 1);
+    await call(1, "toggle", single.id);
+    const reduced = (await resize(2))[1];
+    assert.deepEqual(
+      [reduced.total, reduced.left, reduced.paused],
+      [2, 0, true],
+    );
     await call(1, "delete", single.id);
+    await assert.rejects(resize(4));
     for (const i of [2, 3, 4]) {
       assert.equal((await call(i, "claim", "manus"))[0].value, a.value);
       await assert.rejects(call(i, "claim", "manus"));
@@ -103,6 +128,7 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
       await assert.rejects(call(i, "report", id));
     }
     await assert.rejects(call(5, "claim", "manus"));
+    await assert.rejects(call(1, "set_count", id, { count: 5 }));
     await assert.rejects(call(1, "toggle", id));
     await call(1, "delete", id);
     assert.equal((await call(2, "list", ""))[0].value, a.value);
@@ -117,7 +143,14 @@ test("필터 키와 광고 대상", () => {
   assert.ok(!matches("new", "HOT", 1));
   assert.ok(!matches("available", "NEW", 0));
   assert.ok(matches("available", "HOT", 1));
-  for (const op of ["claim", "add", "toggle", "more", "delete"] as const)
+  for (const op of [
+    "claim",
+    "add",
+    "toggle",
+    "set_count",
+    "more",
+    "delete",
+  ] as const)
     assert.ok(needsAd(op));
   assert.ok(!needsAd("list") && !needsAd("report"));
 });
@@ -195,4 +228,22 @@ test("서비스별 640×880 예시 PNG 두 장씩 확인", () => {
       assert.equal(image.readUInt32BE(20), 880, path);
     }
   }
+});
+
+test("로컬 수량 변경은 배정 수와 정지 상태를 보존하고 범위와 소유권을 검사한다", () => {
+  const [initial] = change(
+    [],
+    { op: "add", id: "cue", value: "ABCD", count: 5 },
+    "mine",
+  );
+  const t = { ...initial, left: 2, paused: true };
+  const resize = (count: number, row = t) =>
+    change([row], { op: "set_count", id: t.id, count }, "")[0];
+  for (const n of [0, 2, 3.5, 51, NaN]) assert.throws(() => resize(n));
+  assert.throws(() => resize(8, { ...t, mine: false }));
+  assert.throws(() => resize(8, { ...t, reports: 3 }));
+  assert.deepEqual(resize(3), { ...t, total: 3, left: 0 });
+  assert.deepEqual(resize(50), { ...t, total: 50, left: 47 });
+  assert.equal(resize(1, initial).left, 1);
+  assert.equal(t.total, 5);
 });

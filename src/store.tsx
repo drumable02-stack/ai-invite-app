@@ -86,6 +86,8 @@ function useStateStore() {
         }
         const next = await sync(a);
         setRows(next);
+        if (a.op === "set_count")
+          setMessage("공유 수량을 " + a.count + "회로 변경했어요.");
         if (a.op === "claim")
           setMessage("초대장을 받았어요! 복사해서 바로 쓰세요");
         return next;

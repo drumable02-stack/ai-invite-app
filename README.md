@@ -46,13 +46,13 @@ npx eas-cli build -p android --profile production
 preview는 APK, production은 AAB입니다. 동적 설정 사용 시 EAS에서 제공하는 projectId를 app.config.ts의 extra.eas.projectId에 반영하세요. EAS 프로젝트에도 공개 환경변수를 설정합니다.
 
 - app.json의 react-native-google-mobile-ads.androidAppId에는 실제 앱 ID(ca-app-pub-5616694974936244~4466180301)가 들어 있습니다. src/ads.tsx는 .env의 EXPO_PUBLIC_BANNER, EXPO_PUBLIC_REWARD를 읽고, 미지정 시에만 Google 테스트 광고를 사용합니다. 네이티브 설정 변경 후 재빌드하세요. 웹, Expo Go, 로컬 환경에서는 1.2초 모의 광고를 사용합니다.
-- 하단 배너와 보상형 광고를 사용합니다. 수령, 등록, 일시정지, 재개, 1회 추가, 삭제 확정, 서비스 제안은 광고 완료 후에만 실행합니다. 조회, 복사, 신고, 삭제 취소는 광고 없이 실행합니다.
+- 하단 배너와 보상형 광고를 사용합니다. 수령, 등록, 일시정지, 재개, 수량 변경, 삭제 확정, 서비스 제안은 광고 완료 후에만 실행합니다. 조회, 복사, 신고, 삭제 취소는 광고 없이 실행합니다.
 - Android에서 광고가 로드되지 않거나 사용자가 완료 전에 닫으면 작업은 실행되지 않습니다. 서버는 광고 완료를 독립 검증하지 않습니다. 출시 전 서버 측 보상 검증, 광고 동의, 개인정보 처리방침, 광고를 거절할 경우 기본 기능 접근을 제한하는 방식이 AdMob 정책에 부합하는지 검토하세요.
 - 서비스 로고는 assets/logos의 256×256 PNG를 사용합니다. [파일별 출처 및 사용 유의사항](assets/logos/SOURCES.md)을 확인하세요.
 
 ## 기존 Supabase 업데이트
 
-기존 데이터가 있는 경우 초기화 SQL 전체를 다시 실행하지 마세요. 아래의 `create or replace function public.invite`부터 `grant execute`까지 실행해 개인별 신고 상태와 등록순 배정을 적용하세요. 이전 우선순위 열은 읽거나 쓰지 않습니다. 새 프로젝트에서는 아래 전체를 한 번 실행하세요.
+기존 데이터가 있는 경우 초기화 SQL 전체를 다시 실행하지 마세요. 아래의 `create or replace function public.invite`부터 `grant execute`까지 실행해 수량 변경(set_count), 개인별 신고 상태와 등록순 배정을 적용하세요. 수량은 1~50회이며 이미 배정된 수 이상이어야 합니다. 저장 시 현재 배정 건수를 유지하고 잔여량만 다시 계산합니다. 이전 우선순위 열은 읽거나 쓰지 않습니다. 새 프로젝트에서는 아래 전체를 한 번 실행하세요.
 
 ## 서비스 제안과 활용 예시
 
@@ -87,7 +87,7 @@ create or replace function public.invite(a jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
  u uuid:=auth.uid(); k text:=a->>'id'; op text:=a->>'op';
- v text:=a->>'value'; n int:=(a->>'count')::int; target uuid;
+ v text:=a->>'value'; n int:=(a->>'count')::int; target uuid; assigned int;
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
  if op='add' then
@@ -112,17 +112,26 @@ begin
   if (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    update public.tickets set paused=true where id=k::uuid;
   end if;
- elsif op in ('delete','more','toggle') then
-  perform from public.tickets where id=k::uuid and owner=u and not deleted for update;
+ elsif op in ('delete','more','toggle','set_count') then
+  select total - remaining into assigned from public.tickets
+   where id=k::uuid and owner=u and not deleted for update;
   if not found then raise exception '변경 권한 없음'; end if;
   if op<>'delete' and (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    raise exception '신고로 정지된 초대장'; end if;
-  update public.tickets set deleted=op='delete',
-   paused=case when op='toggle' then not paused else paused end,
-   total=total+(op='more')::int,remaining=remaining+(op='more')::int
-   where id=k::uuid;
+  if op='set_count' then
+   if jsonb_typeof(a->'count') is distinct from 'number' or n not between 1 and 50 or n < assigned then
+    raise exception '수량은 1~50회이며 이미 배정된 횟수보다 적을 수 없어요.';
+   end if;
+   update public.tickets set total=n, remaining=n-assigned where id=k::uuid;
+  else
+   update public.tickets set deleted=op='delete',
+    paused=case when op='toggle' then not paused else paused end,
+    total=total+(op='more')::int,remaining=remaining+(op='more')::int
+    where id=k::uuid;
+  end if;
  elsif op<>'list' then raise exception '지원하지 않는 요청'; end if;
- if op<>'list' then update public.inventory_clock set revision=revision+1; end if;
+ -- Supabase's safeupdate guard blocks UPDATE without WHERE, so keep the clause.
+ if op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
  return (select coalesce(jsonb_agg(jsonb_build_object(
  'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null,
  'value',case when owner=u or r.ticket is not null then val else '' end,

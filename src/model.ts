@@ -11,7 +11,15 @@ export type Ticket = {
   received: boolean;
 };
 export type Action = {
-  op: "list" | "add" | "claim" | "report" | "toggle" | "more" | "delete";
+  op:
+    | "list"
+    | "add"
+    | "claim"
+    | "report"
+    | "toggle"
+    | "set_count"
+    | "more"
+    | "delete";
   id: string;
   value?: string;
   count?: number;
@@ -71,6 +79,13 @@ export function change(
     t.reports++;
   } else if (t?.mine && (t.reports < 3 || op === "delete")) {
     if (op === "toggle") t.paused = !t.paused;
+    if (op === "set_count") {
+      const used = t.total - t.left;
+      if (!Number.isInteger(count) || count < Math.max(1, used) || count > 50)
+        throw Error("수량은 1~50회이며 이미 배정된 횟수보다 적을 수 없어요.");
+      t.total = count;
+      t.left = count - used;
+    }
     if (op === "more" && t.total < 50) {
       t.left++;
       t.total++;

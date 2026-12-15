@@ -21,7 +21,7 @@ create or replace function public.invite(a jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
  u uuid:=auth.uid(); k text:=a->>'id'; op text:=a->>'op';
- v text:=a->>'value'; n int:=(a->>'count')::int; target uuid;
+ v text:=a->>'value'; n int:=(a->>'count')::int; target uuid; assigned int;
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
  if op='add' then
@@ -46,15 +46,23 @@ begin
   if (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    update public.tickets set paused=true where id=k::uuid;
   end if;
- elsif op in ('delete','more','toggle') then
-  perform from public.tickets where id=k::uuid and owner=u and not deleted for update;
+ elsif op in ('delete','more','toggle','set_count') then
+  select total - remaining into assigned from public.tickets
+   where id=k::uuid and owner=u and not deleted for update;
   if not found then raise exception '변경 권한 없음'; end if;
   if op<>'delete' and (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    raise exception '신고로 정지된 초대장'; end if;
-  update public.tickets set deleted=op='delete',
-   paused=case when op='toggle' then not paused else paused end,
-   total=total+(op='more')::int,remaining=remaining+(op='more')::int
-   where id=k::uuid;
+  if op='set_count' then
+   if jsonb_typeof(a->'count') is distinct from 'number' or n not between 1 and 50 or n < assigned then
+    raise exception '수량은 1~50회이며 이미 배정된 횟수보다 적을 수 없어요.';
+   end if;
+   update public.tickets set total=n, remaining=n-assigned where id=k::uuid;
+  else
+   update public.tickets set deleted=op='delete',
+    paused=case when op='toggle' then not paused else paused end,
+    total=total+(op='more')::int,remaining=remaining+(op='more')::int
+    where id=k::uuid;
+  end if;
  elsif op<>'list' then raise exception '지원하지 않는 요청'; end if;
  -- Supabase's safeupdate guard blocks UPDATE without WHERE, so keep the clause.
  if op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
