@@ -42,6 +42,7 @@ export default function Find() {
     (name.charCodeAt(name.length - 1) - 0xac00) % 28 ? "은" : "는";
   return (
     <Page
+      showDisclaimer
       headerAction={
         <Pressable
           accessibilityRole="button"

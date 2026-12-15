@@ -28,7 +28,7 @@ export default function Add() {
     }
   }
   return (
-    <Page>
+    <Page showDisclaimer>
       <Text style={st.title}>어떤 AI 초대장을 등록할까요?</Text>
       <ServiceGrid
         selected={s}

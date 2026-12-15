@@ -99,10 +99,12 @@ export function Btn({
 export function Page({
   guide,
   headerAction,
+  showDisclaimer = false,
   children,
 }: {
   guide?: string;
   headerAction?: React.ReactNode;
+  showDisclaimer?: boolean;
   children: React.ReactNode;
 }) {
   const { message, setMessage, busy } = useStore();
@@ -158,6 +160,19 @@ export function Page({
           </View>
         )}
         {children}
+        {showDisclaimer && (
+          <Text
+            style={{
+              fontSize: 11,
+              lineHeight: 17,
+              color: "#8B95A1",
+              textAlign: "center",
+              marginVertical: 20,
+            }}
+          >
+            본 앱은 각 AI 서비스와 제휴·관련 없는 비공식 사용자 커뮤니티이며, 표시된 서비스명·로고의 권리는 각 권리자에게 있습니다.
+          </Text>
+        )}
       </ScrollView>
       {focused && !!message && (
         <Pressable
