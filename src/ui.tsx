@@ -18,7 +18,7 @@ import { useStore } from "./store";
 import { preset } from "./config/appPreset";
 import { Service } from "./data/services";
 import { Ticket, valid } from "./model";
-import { Banner, mock, demo } from "./ads";
+import { mock, demo } from "./ads";
 import { logos } from "./logos";
 export const c = preset.colors;
 export const st = StyleSheet.create({
@@ -164,7 +164,7 @@ export function Page({
           onPress={() => setMessage("")}
           style={{
             position: "absolute",
-            bottom: 72,
+            bottom: 16,
             alignSelf: "center",
             backgroundColor: c.ink,
             padding: 15,
@@ -176,9 +176,6 @@ export function Page({
           <Text style={{ color: c.card, fontSize: 14 }}>{message}</Text>
         </Pressable>
       )}
-      <View style={{ alignItems: "center", backgroundColor: c.card }}>
-        {focused && <Banner />}
-      </View>
       <Modal transparent visible={focused && busy}>
         <View
           style={{
