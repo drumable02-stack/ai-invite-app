@@ -31,6 +31,7 @@ npx expo export -p web -p android
 - src/data/services.ts에서 고유 ID, 한영 이름, 상태, 데모 잔량, 홈페이지, 허용 호스트를 설정합니다. 마누스만 예시 호스트를 지정했습니다. 나머지는 공식 주소 확인 전 코드 전용입니다. 링크는 HTTPS와 호스트 일치 여부를 검사합니다. 발급처에 유효기간이나 실제 사용 가능 여부를 조회하지 않습니다.
 - Supabase Auth의 Anonymous Sign-Ins를 켜고 새 프로젝트 SQL Editor에서 아래 SQL을 한 번 실행합니다. 목록 변경 시 npm run --silent sql 로 재생성하고 기존 DB에는 providers 변경만 별도 적용하세요. 실제 초대장은 직접 등록합니다.
 - .env에 EXPO_PUBLIC_SUPABASE_URL과 EXPO_PUBLIC_SUPABASE_ANON_KEY를 설정하고 서버를 재시작합니다. 서비스 역할 키를 앱에 넣지 마세요. 원격에서는 auth.uid()를 소유자로 사용합니다. 설정 후 연결 실패 시 오류를 표시합니다.
+- 현재 연결된 무료 프로젝트는 `ai-invite`(리전 ap-northeast-2 서울, ref `omafbpklpwfoprhwwupz`)입니다. 연결 점검은 `npm run verify:db`(익명 로그인·invite 등록/수령/신고·제안)와 `npm run verify:realtime`(Realtime 수신)으로 하고, 두 스크립트 모두 실제 테이블을 잠깐 건드려 확인용 티켓을 만들고 일부를 수령 처리하므로, 점검 뒤에는 SQL Editor에서 해당 티켓을 직접 지우세요.
 - 배정은 등록 순으로 행 잠금을 사용합니다. 기기별 동일 티켓 수령은 한 번이며 서로 다른 수령자 3명이 신고하면 정지됩니다. 삭제 후 기존 수령 기록은 유지됩니다. Realtime 변경 알림과 15초 주기 조회를 병행합니다.
 
 ## Android 빌드와 수익화
@@ -44,7 +45,7 @@ npx eas-cli build -p android --profile production
 
 preview는 APK, production은 AAB입니다. 동적 설정 사용 시 EAS에서 제공하는 projectId를 app.config.ts의 extra.eas.projectId에 반영하세요. EAS 프로젝트에도 공개 환경변수를 설정합니다.
 
-- app.json의 react-native-google-mobile-ads.androidAppId는 Google 테스트 ID입니다. src/ads.tsx에서 EXPO_PUBLIC_REWARD, EXPO_PUBLIC_BANNER 미지정 시 테스트 광고를 사용합니다. 네이티브 설정 변경 후 재빌드하세요. 웹, Expo Go, 로컬 환경에서는 1.2초 모의 광고를 사용합니다.
+- app.json의 react-native-google-mobile-ads.androidAppId에는 실제 앱 ID(ca-app-pub-5616694974936244~4466180301)가 들어 있습니다. src/ads.tsx는 .env의 EXPO_PUBLIC_BANNER, EXPO_PUBLIC_REWARD를 읽고, 미지정 시에만 Google 테스트 광고를 사용합니다. 네이티브 설정 변경 후 재빌드하세요. 웹, Expo Go, 로컬 환경에서는 1.2초 모의 광고를 사용합니다.
 - 하단 배너와 보상형 광고를 사용합니다. 수령, 등록, 일시정지, 재개, 1회 추가, 삭제 확정, 서비스 제안은 광고 완료 후에만 실행합니다. 조회, 복사, 신고, 삭제 취소는 광고 없이 실행합니다.
 - Android에서 광고가 로드되지 않거나 사용자가 완료 전에 닫으면 작업은 실행되지 않습니다. 서버는 광고 완료를 독립 검증하지 않습니다. 출시 전 서버 측 보상 검증, 광고 동의, 개인정보 처리방침, 광고를 거절할 경우 기본 기능 접근을 제한하는 방식이 AdMob 정책에 부합하는지 검토하세요.
 - 서비스 로고는 assets/logos의 256×256 PNG를 사용합니다. [파일별 출처 및 사용 유의사항](assets/logos/SOURCES.md)을 확인하세요.

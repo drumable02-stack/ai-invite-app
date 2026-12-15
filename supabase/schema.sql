@@ -56,7 +56,8 @@ begin
    total=total+(op='more')::int,remaining=remaining+(op='more')::int
    where id=k::uuid;
  elsif op<>'list' then raise exception '지원하지 않는 요청'; end if;
- if op<>'list' then update public.inventory_clock set revision=revision+1; end if;
+ -- Supabase's safeupdate guard blocks UPDATE without WHERE, so keep the clause.
+ if op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
  return (select coalesce(jsonb_agg(jsonb_build_object(
  'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null,
  'value',case when owner=u or r.ticket is not null then val else '' end,

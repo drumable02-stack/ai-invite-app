@@ -10,6 +10,8 @@
     "lint": "eslint app src tests",
     "typecheck": "tsc --noEmit",
     "sql": "node --import tsx -e \"console.log(require('./scripts/sql.ts').sql)\"",
+    "verify:db": "node scripts/verify-supabase.mjs",
+    "verify:realtime": "node scripts/verify-realtime.mjs",
     "android": "expo run:android",
     "ios": "expo run:ios"
   },
