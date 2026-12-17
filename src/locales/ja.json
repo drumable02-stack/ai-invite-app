@@ -19,6 +19,8 @@
     "empty": "該当するサービスはありません。",
     "linkHint": "招待リンクを開くかコードをコピーしてください。",
     "invite": "{name} の招待",
+    "availableNow": "今すぐ受け取れます",
+    "outOfInvites": "現在、招待状はありません",
     "left": "残り {left} / {total} 枚",
     "claim": "広告を見て招待を受け取る",
     "waiting": "新しい招待を待っています",

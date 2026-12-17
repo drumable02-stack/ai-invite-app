@@ -81,6 +81,7 @@ function Registered({ t }: { t: Ticket }) {
         <Text style={[styles.badge, { color, backgroundColor }]}>{status}</Text>
       </Identity>
       <CodeLine value={t.value} />
+      <Text style={styles.small}>{tr("left", { total, left })}</Text>
       <View style={styles.row}>
         <Text style={styles.small}>
           {tr("used")} {used}/{total}

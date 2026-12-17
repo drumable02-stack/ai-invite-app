@@ -27,7 +27,6 @@ export default function Find() {
       return {
         s,
         left,
-        total: all.reduce((n, t) => n + t.total, 0),
         received: all.filter((t) => t.received),
       };
     })
@@ -38,6 +37,7 @@ export default function Find() {
           matches(filter, s.status, left)),
     );
   const current = list.find((x) => x.s === selected) ?? list[0];
+  const canClaim = !!current && current.left > 0;
   const info = current && guideFor(current.s, language);
   const name = current ? serviceName(current.s, language) : "";
   return (
@@ -154,30 +154,18 @@ export default function Find() {
             </Text>
           </View>
           <View style={[st.card, { padding: 16, gap: 12 }]}>
-            <View style={[st.row, { justifyContent: "space-between" }]}>
+            <View style={{ gap: 4 }}>
               <Text style={{ fontSize: 16, fontWeight: "700", color: c.ink }}>
                 {tr("invite", { name })}
               </Text>
-              <Text style={st.sub}>
-                <Text style={{ color: "#1669D4", fontWeight: "700" }}>
-                  {tr("left", { total: current.total, left: current.left })}
-                </Text>
+              <Text style={[st.sub, { color: canClaim ? "#1669D4" : c.muted }]}>
+                {tr(canClaim ? "availableNow" : "outOfInvites")}
               </Text>
             </View>
-            <View style={{ height: 6, borderRadius: 6, backgroundColor: c.bg }}>
-              <View
-                style={{
-                  width: `${(100 * current.left) / (current.total || 1)}%`,
-                  backgroundColor: c.mint,
-                  height: 6,
-                  borderRadius: 6,
-                }}
-              />
-            </View>
             <Btn
-              active={!!current.left}
-              disabled={!current.left}
-              title={current.left ? tr("claim") : tr("waiting")}
+              active={canClaim}
+              disabled={!canClaim}
+              title={canClaim ? tr("claim") : tr("waiting")}
               on={async () => {
                 if (await run({ op: "claim", id: current.s.id })) {
                   select(current.s);

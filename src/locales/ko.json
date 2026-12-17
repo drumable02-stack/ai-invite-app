@@ -19,6 +19,8 @@
     "empty": "조건에 맞는 AI가 없어요.",
     "linkHint": "초대 링크를 열거나 코드를 복사하세요.",
     "invite": "{name} 초대장",
+    "availableNow": "바로 받을 수 있어요",
+    "outOfInvites": "현재 남은 초대장이 없어요",
     "left": "{total}장 중 {left}장 남음",
     "claim": "광고 보고 초대장 받기",
     "waiting": "새 초대장을 기다리고 있어요",

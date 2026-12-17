@@ -19,6 +19,8 @@
     "empty": "Keine passenden Dienste.",
     "linkHint": "Öffne den Link oder kopiere den Code.",
     "invite": "Einladung für {name}",
+    "availableNow": "Jetzt verfügbar",
+    "outOfInvites": "Derzeit sind keine Einladungen verfügbar",
     "left": "Noch {left} von {total}",
     "claim": "Werbung ansehen und Code erhalten",
     "waiting": "Warten auf neue Codes",

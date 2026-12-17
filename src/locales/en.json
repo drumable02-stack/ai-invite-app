@@ -19,6 +19,8 @@
     "empty": "No matching services.",
     "linkHint": "Open the invite link or copy the code.",
     "invite": "{name} invite",
+    "availableNow": "Available now",
+    "outOfInvites": "Currently out of invites",
     "left": "{left} of {total} left",
     "claim": "Watch ad to get invite",
     "waiting": "Waiting for new invites",

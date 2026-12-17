@@ -19,6 +19,8 @@
     "empty": "No hay coincidencias.",
     "linkHint": "Abre el enlace o copia el código.",
     "invite": "Invitación a {name}",
+    "availableNow": "Disponible ahora",
+    "outOfInvites": "No hay invitaciones disponibles por ahora",
     "left": "Quedan {left} de {total}",
     "claim": "Ver anuncio y recibir invitación",
     "waiting": "Esperando invitaciones",

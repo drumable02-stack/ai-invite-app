@@ -19,6 +19,8 @@
     "empty": "没有符合条件的服务。",
     "linkHint": "打开邀请链接或复制邀请码。",
     "invite": "{name} 邀请",
+    "availableNow": "现在可以领取",
+    "outOfInvites": "暂无可领取的邀请",
     "left": "剩余 {left} / {total} 张",
     "claim": "看广告领取邀请",
     "waiting": "等待新邀请",

@@ -19,6 +19,8 @@
     "empty": "Aucun résultat.",
     "linkHint": "Ouvrez le lien ou copiez le code.",
     "invite": "Invitation à {name}",
+    "availableNow": "Disponible maintenant",
+    "outOfInvites": "Aucune invitation disponible pour le moment",
     "left": "Reste : {left} sur {total}",
     "claim": "Voir la pub et recevoir le code",
     "waiting": "En attente de nouveaux codes",
