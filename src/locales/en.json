@@ -79,7 +79,7 @@
     "loading": "Loading ad…",
     "adFail": "Watch the full ad to continue. Try again.",
     "changed": "Usage limit set to {n}.",
-    "claimed": "Invite received! Copy it to get started.",
+    "claimed": "Invite received and copied to the clipboard.",
     "network": "Check your connection and try again.",
     "invalid": "Check the invite code or link.",
     "limit": "Choose 1 to 50 uses.",

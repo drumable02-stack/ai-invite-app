@@ -17,7 +17,8 @@ import * as Clipboard from "expo-clipboard";
 import { useStore } from "./store";
 import { preset } from "./config/appPreset";
 import { Service } from "./data/services";
-import { Ticket, valid } from "./model";
+import { Ticket } from "./model";
+import { inviteUrl } from "./claim";
 import { mock, demo } from "./ads";
 
 export const c = preset.colors;
@@ -255,10 +256,7 @@ export function Receipt({
 }) {
   const { t: tr } = useLocale();
   const { run, setMessage } = useStore();
-  const url =
-    t.value.startsWith("https:") && valid(t.value, s.domains)
-      ? t.value
-      : s.home;
+  const url = inviteUrl(t.value, s);
   return (
     <View style={{ gap: compact ? 5 : 10 }}>
       {compact ? (

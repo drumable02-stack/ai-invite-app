@@ -1,3 +1,4 @@
+import { openNewClaim, inviteUrl } from "../src/claim";
 import {
   catalog,
   languages,
@@ -391,4 +392,61 @@ test("지역 태그, 영어 기본값 및 서버 오류 번역", () => {
     "duplicateRequest",
   );
   assert.equal(errorKey(new Error("unknown")), "network");
+});
+
+test("새 수령 건만 복사 완료 후 열고, 기존 수령 기록은 다시 열지 않는다", async () => {
+  const { localTickets } = await import("../src/seed");
+  const service = services.find((s) => s.id === "pickle")!;
+  const [a, b] = localTickets().filter((t) => t.service === service.id);
+  const old = { ...a, received: true };
+  const fresh = { ...b, received: true, value: "https://pickle.com/i/Ab12" };
+  const other = { ...fresh, id: "other", service: "cue" };
+  const calls: string[] = [];
+  const copy = async (value: string) => {
+    await Promise.resolve();
+    calls.push("copy " + value);
+    return true;
+  };
+  const open = async (url: string) => {
+    calls.push("open " + url);
+  };
+  const previous = [old, b];
+  assert.equal(
+    await openNewClaim(service, previous, [old, other, b], copy, open),
+    undefined,
+  );
+  assert.deepEqual(calls, []);
+  assert.equal(
+    await openNewClaim(service, previous, [other, fresh, old], copy, open),
+    "claimed",
+  );
+  assert.deepEqual(calls, ["copy " + fresh.value, "open " + fresh.value]);
+  calls.length = 0;
+  const code = { ...fresh, value: "HELLO-1" };
+  assert.equal(await openNewClaim(service, [], [code], copy, open), "claimed");
+  assert.deepEqual(calls, ["copy HELLO-1", "open " + service.home]);
+  assert.equal(
+    inviteUrl("https://pickle.com.evil.test/i/x", service),
+    service.home,
+  );
+  calls.length = 0;
+  assert.equal(
+    await openNewClaim(
+      service,
+      [],
+      [code],
+      async () => {
+        throw new Error("denied");
+      },
+      open,
+    ),
+    "copyFail",
+  );
+  assert.deepEqual(calls, ["open " + service.home]);
+  assert.equal(
+    await openNewClaim(service, [], [code], copy, async () => {
+      throw new Error("blocked");
+    }),
+    "openFail",
+  );
 });

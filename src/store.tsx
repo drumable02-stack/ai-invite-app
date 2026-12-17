@@ -90,7 +90,6 @@ function useStateStore() {
         const next = await sync(a);
         setRows(next);
         if (a.op === "set_count") setMessage(tr("changed", { n: a.count! }));
-        if (a.op === "claim") setMessage(tr("claimed"));
         return next;
       } catch (e) {
         setMessage(tr(errorKey(e)));

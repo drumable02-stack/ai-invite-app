@@ -79,7 +79,7 @@
     "loading": "Chargement de la pub…",
     "adFail": "Réessayez et regardez la publicité en entier.",
     "changed": "Nouvelle limite : {n}.",
-    "claimed": "Invitation reçue ! Copiez-la pour commencer.",
+    "claimed": "Invitation reçue et copiée dans le presse-papiers.",
     "network": "Vérifiez la connexion et réessayez.",
     "invalid": "Vérifiez le code ou le lien.",
     "limit": "Choisissez entre 1 et 50 utilisations.",

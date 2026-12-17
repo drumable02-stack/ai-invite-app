@@ -79,7 +79,7 @@
     "loading": "Cargando anuncio…",
     "adFail": "Vuelve a intentarlo y mira el anuncio completo.",
     "changed": "Límite de usos: {n}.",
-    "claimed": "¡Invitación recibida! Cópiala para usarla.",
+    "claimed": "Invitación recibida y copiada al portapapeles.",
     "network": "Comprueba la conexión e inténtalo de nuevo.",
     "invalid": "Revisa el código o enlace.",
     "limit": "Elige entre 1 y 50 usos.",

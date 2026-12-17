@@ -1,7 +1,9 @@
 import { useLocale } from "../src/Locale";
 import { Examples } from "../src/Examples";
 import React, { useState } from "react";
-import { View, Text, TextInput, Pressable } from "react-native";
+import * as Clipboard from "expo-clipboard";
+import { openNewClaim } from "../src/claim";
+import { Linking, View, Text, TextInput, Pressable } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Page, Btn, c, st, Receipt } from "../src/ui";
 import { preset, Filter } from "../src/config/appPreset";
@@ -12,7 +14,7 @@ import { useStore } from "../src/store";
 
 export default function Find() {
   const { t: tr, language } = useLocale();
-  const { rows, run } = useStore();
+  const { rows, run, setMessage } = useStore();
   const [selected, select] = useState(services[0]),
     [searching, toggle] = useState(false),
     [q, search] = useState(""),
@@ -167,10 +169,18 @@ export default function Find() {
               disabled={!canClaim}
               title={canClaim ? tr("claim") : tr("waiting")}
               on={async () => {
-                if (await run({ op: "claim", id: current.s.id })) {
-                  select(current.s);
-                  if (filter === "available") set("all");
-                }
+                const next = await run({ op: "claim", id: current.s.id });
+                if (!next) return;
+                select(current.s);
+                if (filter === "available") set("all");
+                const message = await openNewClaim(
+                  current.s,
+                  rows,
+                  next,
+                  Clipboard.setStringAsync,
+                  (url) => Linking.openURL(url),
+                );
+                if (message) setMessage(tr(message));
               }}
             />
             {current.received
