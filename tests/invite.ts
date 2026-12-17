@@ -9,10 +9,18 @@ import {
 import { services, serviceName, guideFor } from "../src/data/services";
 import { normalizeRequest, submitAfterAd } from "../src/request";
 
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
-import { matches, needsAd, valid, change, Ticket } from "../src/model";
+import {
+  matches,
+  needsAd,
+  normalizeInvite,
+  valid,
+  change,
+  Ticket,
+} from "../src/model";
 import { sql } from "../scripts/sql";
 test("허용 도메인 및 코드 검증", () => {
   for (const value of [
@@ -24,6 +32,52 @@ test("허용 도메인 및 코드 검증", () => {
   ])
     assert.equal(valid(value, ["manus.im"]), false);
   assert.ok(valid("https://manus.im/test", ["manus.im"]));
+});
+test("공유 문구에서 HTTPS 링크를 추출하고 코드와 링크의 대소문자를 보존한다", () => {
+  assert.equal(normalizeInvite(" \r\n Ab_cd-12 \t"), "Ab_cd-12");
+  assert.equal(
+    normalizeInvite(
+      "초대합니다!\n(HTTPS://Pickle.COM/i/ABC?token=X%2By&x=3#Go).\n지금 가입하세요",
+    ),
+    "https://pickle.com/i/ABC?token=X%2By&x=3#Go",
+  );
+  for (const length of [3, 4, 100, 101])
+    assert.equal(valid("A".repeat(length)), length === 4 || length === 100);
+  for (const { home, domains } of services) {
+    const host = new URL(home).hostname;
+    assert.ok(valid("https://" + host + "/i/ABC", domains));
+    assert.ok(valid("https://invite." + host + "/i/ABC", domains));
+    for (const bad of [
+      "evil" + host.split(".").slice(-2).join("."),
+      host + ".evil.test",
+      host + "@evil.test",
+      host + "\\.evil.test",
+    ])
+      assert.ok(!valid("https://" + bad + "/i/ABC", domains));
+  }
+});
+const inviteLinks = [
+  ["pickle", "https://pickle.com/i/Ab12"],
+  ["duet", "https://claude.ai/referral/XYZ?via=invite"],
+  ["guest", "https://share.claude.ai/referral/test"],
+  ["cue", "https://cue.im?invite=Ab12"],
+] as const;
+test("피클과 클로드 공유 문구를 등록하면 URL만 저장하고 중복을 막는다", () => {
+  for (const [id, url] of inviteLinks) {
+    const domains = services.find((s) => s.id === id)!.domains;
+    const a = {
+      id,
+      op: "add",
+      value: "초대 링크입니다.\n" + url + "\n가입하기",
+      count: 1,
+    } as const;
+    const rows = change([], a, "1", domains);
+    assert.equal(rows[0].value, url);
+    assert.throws(
+      () => change(rows, { ...a, value: url }, "2", domains),
+      /이미 등록/,
+    );
+  }
 });
 test("로컬 수량과 중복, 소유권, 등록 순서", () => {
   const a = { op: "add", value: "abcd", count: 1, id: "cue" } as const;
@@ -140,6 +194,30 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
     await assert.rejects(call(1, "toggle", id));
     await call(1, "delete", id);
     assert.equal((await call(2, "list", ""))[0].value, a.value);
+    await db.exec("update public.providers set domains='{}' where id='pickle'");
+    await db.exec(
+      readFileSync("supabase/migrations/202612150001_invite_links.sql", "utf8"),
+    );
+    for (const [service, value] of inviteLinks) {
+      const registered = await call(1, "add", service, { value, count: 1 });
+      assert.ok(
+        registered.some((t) => t.service === service && t.value === value),
+      );
+    }
+    for (const host of [
+      "pickle.com.evil.test",
+      "fakepickle.com",
+      "pickle.com@evil.test",
+      "claude.ai",
+    ]) {
+      await assert.rejects(
+        call(1, "add", "pickle", {
+          value: "https://" + host + "/i/123",
+          count: 1,
+        }),
+        /잘못된 링크/,
+      );
+    }
   } finally {
     await db.close();
   }

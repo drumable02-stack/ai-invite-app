@@ -1,6 +1,6 @@
 # 초대장모아 - AI비서 초대코드
 
-Expo SDK 54 · Android com.foreston.aiinvite · 1.0.0
+Expo SDK 54 · Android com.foreston.aiinvite · 1.0.1 (versionCode 2)
 
 ## 시작
 
@@ -28,8 +28,8 @@ npx expo export -p web -p android
 ## 설정과 운영
 
 - src/config/appPreset.ts에서 앱 이름, 색상, 필터 이름을 변경합니다. 필터는 all, hot, new, available 키로 구분합니다.
-- src/data/services.ts에서 고유 ID, 한영 이름, 상태, 데모 잔량, 홈페이지, 허용 호스트를 설정합니다. 마누스만 예시 호스트를 지정했습니다. 나머지는 공식 주소 확인 전 코드 전용입니다. 링크는 HTTPS와 호스트 일치 여부를 검사합니다. 발급처에 유효기간이나 실제 사용 가능 여부를 조회하지 않습니다.
-- Supabase Auth의 Anonymous Sign-Ins를 켜고 새 프로젝트 SQL Editor에서 아래 SQL을 한 번 실행합니다. 목록 변경 시 npm run --silent sql 로 재생성하고 기존 DB에는 providers 변경만 별도 적용하세요. 실제 초대장은 직접 등록합니다.
+- src/data/services.ts에서 고유 ID, 한영 이름, 상태, 데모 잔량, 홈페이지, 허용 호스트를 설정합니다. 공유 문구에서 첫 HTTPS 링크를 추출합니다. 13개 서비스의 허용 도메인과 하위 도메인을 검사하며, 영문·숫자·밑줄·붙임표로 된 4~100자 코드도 받습니다. 발급처에 유효기간이나 실제 사용 가능 여부를 조회하지 않습니다.
+- Supabase Auth의 Anonymous Sign-Ins를 켜고 새 프로젝트 SQL Editor에서 아래 SQL을 한 번 실행합니다. 목록 변경 시 npm run --silent sql 로 재생성하고 기존 DB를 v1.0.1로 올릴 때는 SQL Editor에서 `supabase/migrations/202612150001_invite_links.sql`을 실행해 허용 목록과 invite 함수를 함께 갱신하세요. 실제 초대장은 직접 등록합니다.
 - .env에 EXPO_PUBLIC_SUPABASE_URL과 EXPO_PUBLIC_SUPABASE_ANON_KEY를 설정하고 서버를 재시작합니다. 서비스 역할 키를 앱에 넣지 마세요. 원격에서는 auth.uid()를 소유자로 사용합니다. 설정 후 연결 실패 시 오류를 표시합니다.
 - 현재 연결된 무료 프로젝트는 `ai-invite`(리전 ap-northeast-2 서울, ref `omafbpklpwfoprhwwupz`)입니다. 연결 점검은 `npm run verify:db`(익명 로그인·invite 등록/수령/신고·제안)와 `npm run verify:realtime`(Realtime 수신)으로 하고, 두 스크립트 모두 실제 테이블을 잠깐 건드려 확인용 티켓을 만들고 일부를 수령 처리하므로, 점검 뒤에는 SQL Editor에서 해당 티켓을 직접 지우세요.
 - 배정은 등록 순으로 행 잠금을 사용합니다. 기기별 동일 티켓 수령은 한 번이며 서로 다른 수령자 3명이 신고하면 정지됩니다. 삭제 후 기존 수령 기록은 유지됩니다. Realtime 변경 알림과 15초 주기 조회를 병행합니다.
@@ -91,9 +91,12 @@ declare
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
  if op='add' then
-  if not (v ~ '^[a-zA-Z0-9_-]{4,100}$' or
-    (v ~ '^https://[a-z0-9.-]+/[^[:space:]\\]+$' and exists(
-     select from public.providers where id=k and split_part(v,'/',3)=any(domains))))
+  if v is null or not (v ~ '^[a-zA-Z0-9_-]{4,100}$' or
+    (v ~ '^https://[a-z0-9-]+([.][a-z0-9-]+)*[/?#][^[:space:]\\]+$' and exists(
+      select 1 from public.providers p cross join lateral unnest(p.domains) as allowed(domain_name)
+      where p.id=k and (
+        substring(v from '^https://([^/?#]+)')=domain_name or
+        right(substring(v from '^https://([^/?#]+)'),length(domain_name)+1)='.'||domain_name))))
     then raise exception '잘못된 링크 또는 코드'; end if;
   insert into public.tickets(owner,service,val,total,remaining)
     values(u,k,v,n,n);
@@ -196,19 +199,19 @@ revoke all on function public.submit_service_request(text,text,boolean) from pub
 grant execute on function public.submit_service_request(text,text,boolean) to authenticated;
 
 insert into public.providers values
-('pickle','{}'),
-('muse','{}'),
-('duet','{}'),
-('guest','{}'),
+('pickle','{pickle.com}'),
+('muse','{muse.ai,meta.com,ai.meta.com,muse.meta.com}'),
+('duet','{claude.ai}'),
+('guest','{claude.ai}'),
 ('manus','{manus.im}'),
-('cue','{}'),
-('crack','{}'),
-('dream','{}'),
-('aside','{}'),
-('vooy','{}'),
-('keyring','{}'),
-('pally','{}'),
-('instinct','{}');
+('cue','{cue.im}'),
+('crack','{crack.wrtn.ai,wrtn.ai}'),
+('dream','{dreamrender.com}'),
+('aside','{aside.com}'),
+('vooy','{vooy.com}'),
+('keyring','{agentic.shopport.ai}'),
+('pally','{pally.com}'),
+('instinct','{instinct.com}');
 ```
 
 홈 화면 이름은 app.config.ts의 locales 설정에 따라 기기 언어로 표시됩니다. 기본값은 AI Invite이며 변경 후에는 앱을 다시 빌드하세요. 앱 안에서 선택한 언어는 예시 카드에도 적용됩니다.

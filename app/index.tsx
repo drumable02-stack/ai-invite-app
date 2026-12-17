@@ -150,7 +150,7 @@ export default function Find() {
             <Text style={{ fontSize: 13, lineHeight: 20, color: "#424F60" }}>
               {info.summary}
               {"\n"}
-              {current.s.domains ? tr("linkHint") : tr("codeHint")}
+              {tr("linkHint")}
             </Text>
           </View>
           <View style={[st.card, { padding: 16, gap: 12 }]}>

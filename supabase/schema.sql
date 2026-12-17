@@ -25,9 +25,12 @@ declare
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
  if op='add' then
-  if not (v ~ '^[a-zA-Z0-9_-]{4,100}$' or
-    (v ~ '^https://[a-z0-9.-]+/[^[:space:]\\]+$' and exists(
-     select from public.providers where id=k and split_part(v,'/',3)=any(domains))))
+  if v is null or not (v ~ '^[a-zA-Z0-9_-]{4,100}$' or
+    (v ~ '^https://[a-z0-9-]+([.][a-z0-9-]+)*[/?#][^[:space:]\\]+$' and exists(
+      select 1 from public.providers p cross join lateral unnest(p.domains) as allowed(domain_name)
+      where p.id=k and (
+        substring(v from '^https://([^/?#]+)')=domain_name or
+        right(substring(v from '^https://([^/?#]+)'),length(domain_name)+1)='.'||domain_name))))
     then raise exception '잘못된 링크 또는 코드'; end if;
   insert into public.tickets(owner,service,val,total,remaining)
     values(u,k,v,n,n);

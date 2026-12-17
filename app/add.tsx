@@ -5,7 +5,7 @@ import { ServiceGrid } from "../src/ServiceGrid";
 import { services, Service, serviceName } from "../src/data/services";
 import { Page, Btn, c, st } from "../src/ui";
 import { useStore } from "../src/store";
-import { valid } from "../src/model";
+import { valid, normalizeInvite } from "../src/model";
 export default function Add() {
   const { t: tr, language } = useLocale();
   const [s, select] = useState<Service>(services[0]),
@@ -15,7 +15,7 @@ export default function Add() {
 
   async function save() {
     Keyboard.dismiss();
-    const value = input.trim();
+    const value = normalizeInvite(input);
 
     if (!valid(value, s.domains)) return setMessage(tr("invalid"));
     if (!/^([1-9]|[1-4][0-9]|50)$/.test(n)) return setMessage(tr("limit"));
@@ -42,9 +42,10 @@ export default function Add() {
           {tr("addTitle", { name: serviceName(s, language) })}
         </Text>
         <View style={{ gap: 8 }}>
-          <Text style={st.text}>{s.domains ? tr("codeLink") : tr("code")}</Text>
+          <Text style={st.text}>{tr("codeLink")}</Text>
           <TextInput
-            style={st.input}
+            multiline
+            style={[st.input, { maxHeight: 120 }]}
             placeholder={tr("paste")}
             placeholderTextColor={c.muted}
             value={input}
@@ -52,12 +53,7 @@ export default function Add() {
             autoCapitalize="none"
             autoCorrect={false}
           />
-          <Text style={st.sub}>
-            {tr("format")}
-            {s.domains
-              ? " " + tr("orLink", { domain: s.domains.join(", ") })
-              : ""}
-          </Text>
+          <Text style={st.sub}>{tr("format")}</Text>
         </View>
         <View style={st.row}>
           <View style={{ flex: 1 }}>

@@ -24,11 +24,21 @@ export type Action = {
   value?: string;
   count?: number;
 };
+// Keep path, query, fragment and code case intact, including signed parameters.
+export function normalizeInvite(input: string) {
+  const text = input.trim();
+  const link = text.match(/https:\/\/[^\s<>"“”‘’「」【】]+/i)?.[0];
+  if (!link) return text;
+  return link
+    .replace(/[.,!;:。！、，）)\]}'’]+$/u, "")
+    .replace(/^https:\/\/[^/?#]+/i, (host) => host.toLowerCase());
+}
 export function valid(value: string, domains?: string[]) {
-  const match = /^https:\/\/([a-z0-9.-]+)\/[^\s\\]+$/.exec(value);
-  return match
-    ? !!domains?.includes(match[1])
-    : /^[A-Za-z0-9_-]{4,100}$/.test(value);
+  if (/^[A-Za-z0-9_-]{4,100}$/.test(value)) return true;
+  const host = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)*)(?:[/?#][^\s\\]+)$/i
+    .exec(value)?.[1]
+    .toLowerCase();
+  return !!host && !!domains?.some((d) => host === d || host.endsWith("." + d));
 }
 export const available = (t: Ticket) =>
   !t.paused && t.reports < 3 && t.left > 0;
@@ -39,9 +49,10 @@ export function change(
   domains?: string[],
 ) {
   const rows = data.map((t) => ({ ...t }));
-  const { id, op, count = 0, value = "" } = a;
+  const { id, op, count = 0 } = a;
   if (op === "list") return rows;
   if (op === "add") {
+    const value = normalizeInvite(a.value ?? "");
     if (
       !valid(value, domains) ||
       !Number.isInteger(count) ||
