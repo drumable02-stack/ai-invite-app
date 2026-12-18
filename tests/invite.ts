@@ -186,19 +186,87 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
       assert.equal((await call(i, "claim", "manus"))[0].value, a.value);
       await assert.rejects(call(i, "claim", "manus"));
       assert.equal((await call(i, "list", ""))[0].reported, false);
-      await call(i, "report", id);
+      await call(i, "report", id, { reason: "invalid" });
       assert.equal((await call(i, "list", ""))[0].reported, true);
-      await assert.rejects(call(i, "report", id));
+      await assert.rejects(call(i, "report", id, { reason: "invalid" }));
     }
     await assert.rejects(call(5, "claim", "manus"));
     await assert.rejects(call(1, "set_count", id, { count: 5 }));
     await assert.rejects(call(1, "toggle", id));
     await call(1, "delete", id);
-    assert.equal((await call(2, "list", ""))[0].value, a.value);
+    assert.equal((await call(2, "list", ""))[0].value, "");
     await db.exec("update public.providers set domains='{}' where id='pickle'");
     await db.exec(
       readFileSync("supabase/migrations/202612150001_invite_links.sql", "utf8"),
     );
+    // Simulate upgrading a v1.0.1 installation with existing receipts.
+    await db.exec(
+      "alter table public.receipts drop column reason, drop column report_result; delete from public.providers where id in ('momo','bird','click')",
+    );
+    const upgrade = readFileSync(
+      "supabase/migrations/202612180001_report_replace.sql",
+      "utf8",
+    );
+    await db.exec(upgrade);
+    await db.exec(upgrade);
+    assert.equal(
+      (await call(2, "list", "")).find((t) => t.id === id)?.received,
+      false,
+    );
+    for (const service of ["bird", "click", "momo"]) {
+      await call(2, "add", service, { value: "MINE" + service, count: 1 });
+      for (let i = 0; i < (service === "momo" ? 1 : 5); i++)
+        await call(1, "add", service, {
+          value: "CODE" + service + i,
+          count: 3,
+        });
+      const initial = await call(2, "claim", service);
+      let current = initial.find((t) => t.service === service && t.received)!;
+      assert.ok(!current.mine);
+      await assert.rejects(
+        call(3, "report", current.id, { reason: "invalid" }),
+      );
+      await assert.rejects(call(2, "report", current.id, { reason: "bogus" }));
+      for (const reason of ["exhausted", "invalid", "connection", "phishing"]) {
+        const next = await call(2, "report", current.id, { reason });
+        const removed = next.find((t) => t.id === current.id)!;
+        assert.equal(removed.value, "");
+        assert.ok(removed.reported && !removed.received);
+        const receipt = await db.query<{ reason: string }>(
+          "select reason from public.receipts where ticket=$1",
+          [current.id],
+        );
+        assert.equal(receipt.rows[0].reason, reason);
+        await assert.rejects(call(2, "report", current.id, { reason }));
+        const incoming = next.filter(
+          (t) => t.service === service && t.received,
+        );
+        const expected =
+          service === "momo"
+            ? "noStock"
+            : reason === "phishing"
+              ? "limit"
+              : "replaced";
+        assert.equal(removed.reportResult, expected);
+        if (expected !== "replaced") {
+          assert.equal(incoming.length, 0);
+          if (service === "momo")
+            await assert.rejects(call(2, "claim", service));
+          else
+            assert.ok(
+              next.some(
+                (t) =>
+                  t.service === service && !t.mine && !t.reported && t.left > 0,
+              ),
+            );
+          break;
+        }
+        assert.equal(incoming.length, 1);
+        current = incoming[0];
+        assert.equal(current.left, 2);
+        assert.ok(!current.mine);
+      }
+    }
     for (const [service, value] of inviteLinks) {
       const registered = await call(1, "add", service, { value, count: 1 });
       assert.ok(
@@ -258,7 +326,11 @@ test("서비스별 연습 코드 재고와 이전 수령 기록 유지", async (
     assert.ok(
       next.some((t) => t.service === s.id && !t.received && t.left > 0),
     );
-    const reported = change(next, { op: "report", id: s.id }, "");
+    const reported = change(
+      next,
+      { op: "report", id: s.id, reason: "phishing" },
+      "",
+    );
     assert.deepEqual(localTickets(reported), reported);
   }
   const mine = change(
@@ -268,7 +340,7 @@ test("서비스별 연습 코드 재고와 이전 수령 기록 유지", async (
   );
   const old = { ...rows[0], received: true, total: 10, reports: 1 };
   const migrated = localTickets([old, ...mine]);
-  assert.ok(migrated[0].reported && migrated[0].received);
+  assert.ok(migrated[0].reported && !migrated[0].received);
   assert.deepEqual(
     migrated.filter((t) => t.mine),
     mine,
@@ -300,9 +372,9 @@ test("제안 검증 및 광고 미완료 시 저장 방지", async () => {
   );
   assert.deepEqual(calls, ["check", "check", "ad", "save"]);
 });
-test("8개 언어에 각각 13종 × 2장의 폰 예시가 모두 있다", () => {
+test("8개 언어에 각각 16종 × 2장의 폰 예시가 모두 있다", () => {
   assert.equal(languages.length, 8);
-  assert.equal(services.length, 13);
+  assert.equal(services.length, 16);
   for (const l of languages) {
     const titles = new Set<string>();
     for (const service of services) {
@@ -320,7 +392,7 @@ test("8개 언어에 각각 13종 × 2장의 폰 예시가 모두 있다", () =>
         titles.add(card.title);
       }
     }
-    assert.equal(titles.size, 26, l);
+    assert.equal(titles.size, 32, l);
   }
 });
 
@@ -449,4 +521,29 @@ test("새 수령 건만 복사 완료 후 열고, 기존 수령 기록은 다시
     }),
     "openFail",
   );
+});
+
+test("로컬 신고는 재고 부족 시에도 저장하고 실제 교체만 한도에 포함한다", async () => {
+  const { localTickets } = await import("../src/seed");
+  const first = { ...localTickets()[0], received: true };
+  const report = (rows: Ticket[], id: string) =>
+    change(rows, { op: "report", id, reason: "exhausted" }, "");
+  let rows = report([first], first.id);
+  assert.equal(rows[0].reportResult, "noStock");
+  assert.throws(() => change(rows, { op: "claim", id: first.service }, ""));
+  rows.push(
+    ...Array.from({ length: 5 }, (_, i) => ({
+      ...first,
+      id: "new" + i,
+      received: false,
+    })),
+  );
+  rows = change(rows, { op: "claim", id: first.service }, "");
+  for (let i = 0; i < 4; i++) {
+    rows = report(rows, "new" + i);
+    assert.equal(rows[i + 1].reportResult, i === 3 ? "limit" : "replaced");
+    assert.throws(() => report(rows, "new" + i));
+  }
+  assert.ok(!rows.some((t) => t.received));
+  assert.equal(rows[5].left, first.left);
 });

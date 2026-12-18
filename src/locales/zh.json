@@ -103,7 +103,18 @@
     "tooLong": "名称最多 80 字，说明最多 500 字。",
     "duplicateRequest": "你已推荐过此服务。",
     "disclaimer": "本应用是非官方用户社区，与各 AI 服务无关联或合作关系。服务名称和标志的权利归各自权利人所有。",
-    "messagePlaceholder": "输入消息"
+    "messagePlaceholder": "输入消息",
+    "reportTitle": "遇到了什么问题？",
+    "reasonExhausted": "已用完或过期",
+    "reasonInvalid": "链接或邀请码无效",
+    "reasonConnection": "连接问题",
+    "reasonPhishing": "疑似钓鱼或恶意内容",
+    "reportNotice": "原邀请将消失。每项服务最多可更换3次。没有剩余邀请时无法领取新邀请。",
+    "reportReplace": "举报并更换",
+    "reportReplaced": "已收到举报，新的邀请已发放。",
+    "reportEmpty": "已收到举报，暂无剩余邀请。",
+    "reportLimit": "已收到举报，该服务的3次更换机会已用完。",
+    "androidOnly": "仅限 Android · 不支持 iOS"
   },
   "guides": {
     "pickle": {
@@ -363,6 +374,66 @@
           "prompt": "比较周日晚上八点前到达的直飞航班。",
           "reply": "早到的航班更便宜。",
           "summary": "17:30 980元 · 19:10 1180元"
+        }
+      ]
+    },
+    "momo": {
+      "summary": "由 Channel Talk 团队 Channel Corporation 开发的 AI 助手。",
+      "features": "安排任务和起草消息",
+      "languages": "请查看官方服务",
+      "join": "通过一次性邀请链接注册，无需排队",
+      "examples": [
+        {
+          "title": "规划一天",
+          "prompt": "先回邮件还是写报告？",
+          "reply": "报告更早到期，先写报告吧。",
+          "summary": "上午写报告 · 下午回邮件"
+        },
+        {
+          "title": "起草回复",
+          "prompt": "帮我把会议改到明天。",
+          "reply": "可以这样问。",
+          "summary": "“明天下午开会方便吗？”"
+        }
+      ]
+    },
+    "bird": {
+      "summary": "NAVER 的 AI 智能体，仅限年满19岁的用户。",
+      "features": "查找信息和规划出行",
+      "languages": "请查看官方服务",
+      "join": "须年满19岁，使用一次性邀请链接或邀请码（BIRD-XXXXXXXX）注册",
+      "examples": [
+        {
+          "title": "周末散步",
+          "prompt": "在首尔哪里适合散步一小时？",
+          "reply": "试试首尔林吧。",
+          "summary": "散步40分钟 · 休息20分钟"
+        },
+        {
+          "title": "旅行准备",
+          "prompt": "去下雨的济州岛要带什么？",
+          "reply": "也要注意防风。",
+          "summary": "雨衣 · 防水鞋"
+        }
+      ]
+    },
+    "click": {
+      "summary": "Memory Labs 开发的 AI 助手。",
+      "features": "总结笔记和整理任务",
+      "languages": "请查看官方服务",
+      "join": "使用一次性邀请链接注册 · 仅限 Android · 不支持 iOS",
+      "examples": [
+        {
+          "title": "笔记速览",
+          "prompt": "提取会议记录里的决定。",
+          "reply": "已确定两个日期。",
+          "summary": "周三交初稿 · 周五汇报"
+        },
+        {
+          "title": "整理购物清单",
+          "prompt": "列出做意面的材料。",
+          "reply": "这是番茄意面的食材。",
+          "summary": "意面 · 番茄 · 大蒜"
         }
       ]
     }

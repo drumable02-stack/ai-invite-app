@@ -1,6 +1,6 @@
 # 초대장모아 - AI비서 초대코드
 
-Expo SDK 54 · Android com.foreston.aiinvite · 1.0.1 (versionCode 2)
+Expo SDK 54 · Android com.foreston.aiinvite · 1.0.2 (versionCode 3)
 
 ## 시작
 
@@ -17,18 +17,18 @@ npm test
 npx expo export -p web -p android
 ```
 
-환경변수가 없으면 AsyncStorage에 UUID와 13개 데모 서비스를 저장합니다. 연습용 코드는 실제 이용권이 아닙니다. 로컬 등록은 해당 기기에서만 보이고 자기 초대장은 수령할 수 없습니다. 브라우저 사이트 데이터를 지우면 로컬 기록과 익명 세션이 사라집니다.
+환경변수가 없으면 AsyncStorage에 UUID와 16개 데모 서비스를 저장합니다. 연습용 코드는 실제 이용권이 아닙니다. 로컬 등록은 해당 기기에서만 보이고 자기 초대장은 수령할 수 없습니다. 브라우저 사이트 데이터를 지우면 로컬 기록과 익명 세션이 사라집니다.
 
 ## 서비스 선택과 안내
 
 받기와 등록 탭은 같은 5열 그리드를 사용합니다. 받기 탭의 돋보기를 누르면 검색과 필터가 열립니다. 그리드에서 게스트패스는 짧은 이름으로 표시하고 선택하면 전체 이름을 보여 줍니다.
 
-서비스별 설명은 `src/data/services.ts`의 `guides`에서 관리합니다. 앱 9종의 기능과 화면 언어는 [출처 목록](assets/logos/SOURCES.md)의 App Store 식별자로 조회한 한국 스토어 메타데이터를 참고했습니다. 나머지 서비스는 [Dream Render](https://dreamrender.com), [Aside](https://aside.com), [Pally](https://pally.com), [Instinct](https://instinct.com)의 소개를 참고했습니다. 언어는 앱 또는 사이트 표시 기준이며 AI 응답 언어와 다를 수 있습니다. 가입 안내는 초대장 사용 경로를 요약한 것으로, 실제 가입 조건과 코드 사용 가능 여부는 발급처에서 확인해야 합니다.
+서비스별 설명은 `src/locales/*.json`의 `guides`에서 관리합니다. 모모 AI, 네이버 버드, 클릭은 제공된 로고와 가입 안내를 사용합니다. 버드는 만 19세 이상이며 클릭은 Android 전용입니다. 앱 9종의 기능과 화면 언어는 [출처 목록](assets/logos/SOURCES.md)의 App Store 식별자로 조회한 한국 스토어 메타데이터를 참고했습니다. 나머지 서비스는 [Dream Render](https://dreamrender.com), [Aside](https://aside.com), [Pally](https://pally.com), [Instinct](https://instinct.com)의 소개를 참고했습니다. 언어는 앱 또는 사이트 표시 기준이며 AI 응답 언어와 다를 수 있습니다. 가입 안내는 초대장 사용 경로를 요약한 것으로, 실제 가입 조건과 코드 사용 가능 여부는 발급처에서 확인해야 합니다.
 
 ## 설정과 운영
 
 - src/config/appPreset.ts에서 앱 이름, 색상, 필터 이름을 변경합니다. 필터는 all, hot, new, available 키로 구분합니다.
-- src/data/services.ts에서 고유 ID, 한영 이름, 상태, 데모 잔량, 홈페이지, 허용 호스트를 설정합니다. 공유 문구에서 첫 HTTPS 링크를 추출합니다. 13개 서비스의 허용 도메인과 하위 도메인을 검사하며, 영문·숫자·밑줄·붙임표로 된 4~100자 코드도 받습니다. 발급처에 유효기간이나 실제 사용 가능 여부를 조회하지 않습니다.
+- src/data/services.ts에서 고유 ID, 한영 이름, 상태, 데모 잔량, 홈페이지, 허용 호스트를 설정합니다. 공유 문구에서 첫 HTTPS 링크를 추출합니다. 16개 서비스의 허용 도메인과 하위 도메인을 검사하며, 영문·숫자·밑줄·붙임표로 된 4~100자 코드도 받습니다. 발급처에 유효기간이나 실제 사용 가능 여부를 조회하지 않습니다.
 - Supabase Auth의 Anonymous Sign-Ins를 켜고 새 프로젝트 SQL Editor에서 아래 SQL을 한 번 실행합니다. 목록 변경 시 npm run --silent sql 로 재생성하고 기존 DB를 v1.0.1로 올릴 때는 SQL Editor에서 `supabase/migrations/202612150001_invite_links.sql`을 실행해 허용 목록과 invite 함수를 함께 갱신하세요. 실제 초대장은 직접 등록합니다.
 - .env에 EXPO_PUBLIC_SUPABASE_URL과 EXPO_PUBLIC_SUPABASE_ANON_KEY를 설정하고 서버를 재시작합니다. 서비스 역할 키를 앱에 넣지 마세요. 원격에서는 auth.uid()를 소유자로 사용합니다. 설정 후 연결 실패 시 오류를 표시합니다.
 - 현재 연결된 무료 프로젝트는 `ai-invite`(리전 ap-northeast-2 서울, ref `omafbpklpwfoprhwwupz`)입니다. 연결 점검은 `npm run verify:db`(익명 로그인·invite 등록/수령/신고·제안)와 `npm run verify:realtime`(Realtime 수신)으로 하고, 두 스크립트 모두 실제 테이블을 잠깐 건드려 확인용 티켓을 만들고 일부를 수령 처리하므로, 점검 뒤에는 SQL Editor에서 해당 티켓을 직접 지우세요.
@@ -52,7 +52,9 @@ preview는 APK, production은 AAB입니다. 동적 설정 사용 시 EAS에서 �
 
 ## 기존 Supabase 업데이트
 
-기존 데이터가 있는 경우 초기화 SQL 전체를 다시 실행하지 마세요. 아래의 `create or replace function public.invite`부터 `grant execute`까지 실행해 수량 변경(set_count), 개인별 신고 상태와 등록순 배정을 적용하세요. 수량은 1~50회이며 이미 배정된 수 이상이어야 합니다. 저장 시 현재 배정 건수를 유지하고 잔여량만 다시 계산합니다. 이전 우선순위 열은 읽거나 쓰지 않습니다. 새 프로젝트에서는 아래 전체를 한 번 실행하세요.
+기존 DB에서는 초기화 SQL을 다시 실행하지 마세요. v1.0.1에서 업그레이드할 때는 SQL Editor에서 [신고 및 교체 마이그레이션](supabase/migrations/202612180001_report_replace.sql)을 실행한 후 앱을 배포하세요. 그 이전 버전은 먼저 [초대 링크 마이그레이션](supabase/migrations/202612150001_invite_links.sql)을 적용하세요. 새 프로젝트는 아래 초기화 SQL만 실행합니다.
+
+신고는 사유를 선택한 뒤 제출합니다. 신고 티켓은 수령 목록에서 숨기며 다시 배정하지 않습니다. 사용자별로 같은 서비스에서 성공한 교체만 3회까지 집계합니다. 재고가 없거나 한도를 소진해도 신고는 접수됩니다. 신고 건의 `reportResult`는 `replaced`, `noStock`, `limit` 중 하나입니다. 교체된 티켓은 받은 목록에서 직접 열 수 있습니다.
 
 ## 서비스 제안과 활용 예시
 
@@ -76,6 +78,8 @@ create table public.tickets(
 create unique index active_code on public.tickets(service,val) where not deleted;
 create table public.receipts(
  ticket uuid references public.tickets, recipient uuid, reported boolean default false,
+ reason text check (reason in ('exhausted','invalid','connection','phishing')),
+ report_result text check (report_result in ('replaced','noStock','limit')),
  primary key(ticket,recipient)
 );
 alter table public.providers enable row level security;
@@ -88,6 +92,7 @@ language plpgsql security definer set search_path='' as $$
 declare
  u uuid:=auth.uid(); k text:=a->>'id'; op text:=a->>'op';
  v text:=a->>'value'; n int:=(a->>'count')::int; target uuid; assigned int;
+ original uuid; why text:=a->>'reason'; outcome text;
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
  if op='add' then
@@ -100,20 +105,46 @@ begin
     then raise exception '잘못된 링크 또는 코드'; end if;
   insert into public.tickets(owner,service,val,total,remaining)
     values(u,k,v,n,n);
- elsif op='claim' then
-  select id into target from public.tickets t
-   where service=k and owner<>u and remaining>0 and not paused and not deleted
-   and not exists(select from public.receipts where ticket=t.id and recipient=u)
-   order by created,id limit 1 for update skip locked;
-  if target is null then raise exception '받을 초대장이 없어요.'; end if;
-  insert into public.receipts(ticket,recipient) values(target,u);
-  update public.tickets set remaining=remaining-1 where id=target;
- elsif op='report' then
-  perform from public.tickets where id=k::uuid for update;
-  update public.receipts set reported=true where recipient=u and ticket=k::uuid and not reported;
-  if not found then raise exception '신고 불가 또는 중복 신고'; end if;
-  if (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
-   update public.tickets set paused=true where id=k::uuid;
+ elsif op in ('claim','report') then
+  if op='report' then
+   if why is null or why not in ('exhausted','invalid','connection','phishing') then
+    raise exception '신고 불가 또는 중복 신고';
+   end if;
+   -- Serialize replacement counts for this recipient, even across different tickets.
+   perform pg_advisory_xact_lock(hashtextextended(u::text, 0));
+   original:=k::uuid;
+   select t.service into k from public.tickets t
+    join public.receipts r on r.ticket=t.id
+    where t.id=original and r.recipient=u and not r.reported for update of t;
+   if not found then raise exception '신고 불가 또는 중복 신고'; end if;
+   update public.receipts set reported=true, reason=why
+    where recipient=u and ticket=original and not reported;
+   if not found then raise exception '신고 불가 또는 중복 신고'; end if;
+   if (select count(*) from public.receipts where ticket=original and reported)>=3 then
+    update public.tickets set paused=true where id=original;
+   end if;
+   if (select count(*) from public.receipts r join public.tickets t on t.id=r.ticket
+       where r.recipient=u and t.service=k and r.report_result='replaced')>=3 then
+    outcome:='limit';
+   end if;
+  end if;
+  if outcome is null then
+   select id into target from public.tickets t
+    where service=k and owner<>u and remaining>0 and not paused and not deleted
+    and not exists(select from public.receipts where ticket=t.id and recipient=u)
+    order by created,id limit 1 for update skip locked;
+   if target is not null then
+    insert into public.receipts(ticket,recipient) values(target,u);
+    update public.tickets set remaining=remaining-1 where id=target;
+    outcome:='replaced';
+   elsif op='claim' then
+    raise exception '받을 초대장이 없어요.';
+   else
+    outcome:='noStock';
+   end if;
+  end if;
+  if op='report' then
+   update public.receipts set report_result=outcome where recipient=u and ticket=original;
   end if;
  elsif op in ('delete','more','toggle','set_count') then
   select total - remaining into assigned from public.tickets
@@ -136,8 +167,9 @@ begin
  -- Supabase's safeupdate guard blocks UPDATE without WHERE, so keep the clause.
  if op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
  return (select coalesce(jsonb_agg(jsonb_build_object(
- 'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null,
- 'value',case when owner=u or r.ticket is not null then val else '' end,
+ 'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null and not r.reported,
+ 'reportResult',r.report_result,
+ 'value',case when owner=u or (r.ticket is not null and not r.reported) then val else '' end,
  'left',remaining,'total',total,'paused',paused or deleted,'reported',coalesce(r.reported,false),
  'reports',(select count(*) from public.receipts where ticket=t.id and reported)
  ) order by created,id),'[]'::jsonb)
@@ -211,7 +243,10 @@ insert into public.providers values
 ('vooy','{vooy.com}'),
 ('keyring','{agentic.shopport.ai}'),
 ('pally','{pally.com}'),
-('instinct','{instinct.com}');
+('instinct','{instinct.com}'),
+('momo','{usemomo.ai}'),
+('bird','{bird.naver.com,naver.com}'),
+('click','{app.clickapp.io,clickapp.io}');
 ```
 
 홈 화면 이름은 app.config.ts의 locales 설정에 따라 기기 언어로 표시됩니다. 기본값은 AI Invite이며 변경 후에는 앱을 다시 빌드하세요. 앱 안에서 선택한 언어는 예시 카드에도 적용됩니다.

@@ -41,6 +41,9 @@ export default function Add() {
         <Text style={st.title}>
           {tr("addTitle", { name: serviceName(s, language) })}
         </Text>
+        {s.id === "click" && (
+          <Text style={[st.sub, { color: c.red }]}>{tr("androidOnly")}</Text>
+        )}
         <View style={{ gap: 8 }}>
           <Text style={st.text}>{tr("codeLink")}</Text>
           <TextInput

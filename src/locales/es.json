@@ -103,7 +103,18 @@
     "tooLong": "Máximo 80 caracteres para el nombre y 500 para la descripción.",
     "duplicateRequest": "Ya sugeriste este servicio.",
     "disclaimer": "Esta comunidad no oficial no está afiliada a los servicios de IA indicados. Los nombres y logotipos pertenecen a sus respectivos titulares.",
-    "messagePlaceholder": "Escribe un mensaje"
+    "messagePlaceholder": "Escribe un mensaje",
+    "reportTitle": "¿Qué problema hubo?",
+    "reasonExhausted": "Agotada o caducada",
+    "reasonInvalid": "Enlace o código no válido",
+    "reasonConnection": "Problema de conexión",
+    "reasonPhishing": "Posible fraude o contenido malicioso",
+    "reportNotice": "La invitación actual desaparecerá. Puedes obtener hasta 3 reemplazos por servicio si quedan invitaciones.",
+    "reportReplace": "Reportar y reemplazar",
+    "reportReplaced": "Reporte recibido. Ya tienes una invitación nueva.",
+    "reportEmpty": "Reporte recibido. No quedan invitaciones por ahora.",
+    "reportLimit": "Reporte recibido. Ya usaste los 3 reemplazos de este servicio.",
+    "androidOnly": "Solo Android · No compatible con iOS"
   },
   "guides": {
     "pickle": {
@@ -363,6 +374,66 @@
           "prompt": "Compara vuelos directos que lleguen el domingo antes de las ocho de la tarde.",
           "reply": "El que llega antes cuesta menos.",
           "summary": "17:30 180 € · 19:10 210 €"
+        }
+      ]
+    },
+    "momo": {
+      "summary": "Asistente de IA de Channel Corporation, el equipo de Channel Talk.",
+      "features": "Organizar tareas y redactar mensajes",
+      "languages": "Consulta el servicio oficial",
+      "join": "Accede sin lista de espera con un enlace de invitación de un solo uso.",
+      "examples": [
+        {
+          "title": "Planifica el día",
+          "prompt": "¿Primero los correos o el informe?",
+          "reply": "Empieza por el informe. Vence antes.",
+          "summary": "Informe por la mañana · Correos por la tarde"
+        },
+        {
+          "title": "Prepara una respuesta",
+          "prompt": "Pide aplazar la reunión hasta mañana.",
+          "reply": "Prueba con este mensaje.",
+          "summary": "«¿Podemos reunirnos mañana por la tarde?»"
+        }
+      ]
+    },
+    "bird": {
+      "summary": "Agente de IA de NAVER para personas de 19 años o más.",
+      "features": "Buscar información y planear salidas",
+      "languages": "Consulta el servicio oficial",
+      "join": "Desde los 19 años con un enlace o código de un solo uso (BIRD-XXXXXXXX)",
+      "examples": [
+        {
+          "title": "Paseo de fin de semana",
+          "prompt": "¿Dónde puedo pasear una hora en Seúl?",
+          "reply": "Prueba el Bosque de Seúl.",
+          "summary": "Paseo 40 min · Descanso 20 min"
+        },
+        {
+          "title": "Prepara la maleta",
+          "prompt": "¿Qué llevo a Jeju si llueve?",
+          "reply": "Prepárate también para el viento.",
+          "summary": "Impermeable · Calzado resistente al agua"
+        }
+      ]
+    },
+    "click": {
+      "summary": "Asistente de IA de Memory Labs.",
+      "features": "Resumir notas y organizar tareas",
+      "languages": "Consulta el servicio oficial",
+      "join": "Regístrate con un enlace de invitación de un solo uso. · Solo Android · No compatible con iOS",
+      "examples": [
+        {
+          "title": "Notas de un vistazo",
+          "prompt": "Extrae los acuerdos de la reunión.",
+          "reply": "Se confirmaron dos fechas.",
+          "summary": "Borrador el miércoles · Presentación el viernes"
+        },
+        {
+          "title": "Lista de compras",
+          "prompt": "Haz una lista de ingredientes para pasta.",
+          "reply": "Para una pasta con tomate necesitas lo siguiente.",
+          "summary": "Pasta · Tomates · Ajo"
         }
       ]
     }

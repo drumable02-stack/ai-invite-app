@@ -96,6 +96,33 @@ export const services: Service[] = (
       "https://instinct.com",
       ["instinct.com"],
     ],
+    [
+      "momo",
+      "모모 AI",
+      "Momo AI",
+      "NEW",
+      5,
+      "https://usemomo.ai/kr",
+      ["usemomo.ai"],
+    ],
+    [
+      "bird",
+      "네이버 버드",
+      "NAVER Bird",
+      "NEW",
+      6,
+      "https://bird.naver.com",
+      ["bird.naver.com", "naver.com"],
+    ],
+    [
+      "click",
+      "클릭",
+      "Click",
+      "NEW",
+      4,
+      "https://clickapp.io",
+      ["app.clickapp.io", "clickapp.io"],
+    ],
   ] as const
 ).map(([id, name, en, status, stock, home, domains]) => ({
   id,

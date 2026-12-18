@@ -27,6 +27,8 @@ export function localTickets(saved: Ticket[] = []) {
   return [
     ...seed.map((t) => {
       const old = byId.get(t.id);
+      if (old?.reported || (old?.received && old.reports > 0))
+        return { ...old, received: false, reported: true, value: "" };
       if (!old?.received) return t;
       return {
         ...t,

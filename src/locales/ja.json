@@ -103,7 +103,18 @@
     "tooLong": "名前は80文字、説明は500文字までです。",
     "duplicateRequest": "このサービスは提案済みです。",
     "disclaimer": "本アプリは各AIサービスと提携・関係のない非公式ユーザーコミュニティです。サービス名とロゴの権利は各権利者に帰属します。",
-    "messagePlaceholder": "メッセージを入力"
+    "messagePlaceholder": "メッセージを入力",
+    "reportTitle": "どのような問題がありましたか？",
+    "reasonExhausted": "使用済み・期限切れ",
+    "reasonInvalid": "リンク・コードが無効",
+    "reasonConnection": "接続できない",
+    "reasonPhishing": "フィッシング・不正の疑い",
+    "reportNotice": "現在の招待は消えます。交換はサービスごとに3回までです。残りがない場合は新しい招待を受け取れません。",
+    "reportReplace": "報告して交換",
+    "reportReplaced": "報告を受け付け、新しい招待に交換しました。",
+    "reportEmpty": "報告を受け付けました。現在、招待の残りがありません。",
+    "reportLimit": "報告を受け付けました。このサービスの交換上限3回に達しています。",
+    "androidOnly": "Android専用・iOS非対応"
   },
   "guides": {
     "pickle": {
@@ -363,6 +374,66 @@
           "prompt": "日曜の20時前に着く直行便を比較して。",
           "reply": "早く着く便のほうが安いです。",
           "summary": "17:30 18,000円 · 19:10 21,000円"
+        }
+      ]
+    },
+    "momo": {
+      "summary": "チャネルトークを開発したChannel CorporationのAIアシスタントです。",
+      "features": "タスク整理と返信の下書き",
+      "languages": "公式サービスで確認",
+      "join": "使い切りの招待リンクで順番待ちなしで登録",
+      "examples": [
+        {
+          "title": "一日の予定を立てる",
+          "prompt": "メールと報告書、どっちが先？",
+          "reply": "締切の早い報告書から始めましょう。",
+          "summary": "午前は報告書・午後はメール"
+        },
+        {
+          "title": "返信の下書き",
+          "prompt": "会議を明日に延期したいと伝えて。",
+          "reply": "こんな提案はいかがですか。",
+          "summary": "「明日の午後に変更できますか？」"
+        }
+      ]
+    },
+    "bird": {
+      "summary": "NAVERのAIエージェントです。対象は満19歳以上です。",
+      "features": "情報検索とお出かけの計画",
+      "languages": "公式サービスで確認",
+      "join": "満19歳以上・1回限りの招待リンクまたはコード（BIRD-XXXXXXXX）",
+      "examples": [
+        {
+          "title": "週末の散歩",
+          "prompt": "ソウルで1時間散歩するなら？",
+          "reply": "ソウルの森はどうですか？",
+          "summary": "散歩40分・休憩20分"
+        },
+        {
+          "title": "旅の持ち物",
+          "prompt": "雨の済州島に何を持っていく？",
+          "reply": "風にも備えましょう。",
+          "summary": "レインコート・防水靴"
+        }
+      ]
+    },
+    "click": {
+      "summary": "Memory LabsのAIアシスタントです。",
+      "features": "メモの要約とタスク整理",
+      "languages": "公式サービスで確認",
+      "join": "1回限りの招待リンクで登録 · Android専用・iOS非対応",
+      "examples": [
+        {
+          "title": "メモをひと目で",
+          "prompt": "議事録から決定事項を抜き出して。",
+          "reply": "日程が2つ決まりました。",
+          "summary": "水曜に初稿・金曜に発表"
+        },
+        {
+          "title": "買い物リスト",
+          "prompt": "パスタの材料をリストにして。",
+          "reply": "トマトパスタの材料です。",
+          "summary": "パスタ・トマト・ニンニク"
         }
       ]
     }

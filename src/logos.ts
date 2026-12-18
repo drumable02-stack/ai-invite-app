@@ -15,4 +15,7 @@ export const logos: Record<Service["id"], ImageSourcePropType> = {
   keyring: require("../assets/logos/keyring.png"),
   pally: require("../assets/logos/pally.png"),
   instinct: require("../assets/logos/instinct.png"),
+  momo: require("../assets/logos/momo.png"),
+  bird: require("../assets/logos/bird.png"),
+  click: require("../assets/logos/click.png"),
 };

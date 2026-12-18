@@ -29,7 +29,7 @@ export default function Find() {
       return {
         s,
         left,
-        received: all.filter((t) => t.received),
+        received: all.filter((t) => t.received && !t.reported),
       };
     })
     .filter(
@@ -150,6 +150,12 @@ export default function Find() {
             }}
           >
             <Text style={{ fontSize: 13, lineHeight: 20, color: "#424F60" }}>
+              {current.s.id === "click" && (
+                <Text style={{ color: c.red, fontWeight: "700" }}>
+                  {tr("androidOnly")}
+                  {"\n"}
+                </Text>
+              )}
               {info.summary}
               {"\n"}
               {tr("linkHint")}

@@ -103,7 +103,18 @@
     "tooLong": "Maximal 80 Zeichen für den Namen und 500 für die Beschreibung.",
     "duplicateRequest": "Diesen Dienst hast du schon vorgeschlagen.",
     "disclaimer": "Diese inoffizielle Community ist mit keinem der genannten KI-Dienste verbunden. Namen und Logos gehören den jeweiligen Rechteinhabern.",
-    "messagePlaceholder": "Nachricht schreiben"
+    "messagePlaceholder": "Nachricht schreiben",
+    "reportTitle": "Was ist passiert?",
+    "reasonExhausted": "Aufgebraucht oder abgelaufen",
+    "reasonInvalid": "Ungültiger Link oder Code",
+    "reasonConnection": "Verbindungsproblem",
+    "reasonPhishing": "Verdacht auf Phishing oder Schadsoftware",
+    "reportNotice": "Die bisherige Einladung verschwindet. Pro Dienst ist bis zu 3-mal Ersatz möglich, sofern Einladungen verfügbar sind.",
+    "reportReplace": "Melden und ersetzen",
+    "reportReplaced": "Meldung erhalten. Deine neue Einladung ist da.",
+    "reportEmpty": "Meldung erhalten. Derzeit ist keine Einladung verfügbar.",
+    "reportLimit": "Meldung erhalten. Du hast für diesen Dienst bereits 3-mal Ersatz bekommen.",
+    "androidOnly": "Nur Android · iOS wird nicht unterstützt"
   },
   "guides": {
     "pickle": {
@@ -363,6 +374,66 @@
           "prompt": "Vergleiche Direktflüge mit Ankunft am Sonntag vor 20 Uhr.",
           "reply": "Der frühere Flug ist günstiger.",
           "summary": "17:30 180 € · 19:10 210 €"
+        }
+      ]
+    },
+    "momo": {
+      "summary": "KI-Assistent von Channel Corporation, dem Team hinter Channel Talk.",
+      "features": "Aufgaben planen und Nachrichten entwerfen",
+      "languages": "Beim Anbieter nachsehen",
+      "join": "Mit einem einmaligen Einladungslink ohne Warteliste anmelden",
+      "examples": [
+        {
+          "title": "Den Tag planen",
+          "prompt": "Erst E-Mails oder den Bericht?",
+          "reply": "Der Bericht ist früher fällig. Fang damit an.",
+          "summary": "Vormittags Bericht · Nachmittags E-Mails"
+        },
+        {
+          "title": "Antwort entwerfen",
+          "prompt": "Bitte um einen Termin morgen statt heute.",
+          "reply": "Wie wäre es damit?",
+          "summary": "„Können wir uns morgen Nachmittag treffen?“"
+        }
+      ]
+    },
+    "bird": {
+      "summary": "KI-Agent von NAVER für Personen ab 19 Jahren.",
+      "features": "Informationen suchen und Ausflüge planen",
+      "languages": "Beim Anbieter nachsehen",
+      "join": "Ab 19 Jahren mit einmaligem Einladungslink oder Code (BIRD-XXXXXXXX)",
+      "examples": [
+        {
+          "title": "Am Wochenende spazieren",
+          "prompt": "Wo kann ich in Seoul eine Stunde spazieren?",
+          "reply": "Wie wäre es mit dem Seoul Forest?",
+          "summary": "40 Min. Spaziergang · 20 Min. Pause"
+        },
+        {
+          "title": "Für die Reise packen",
+          "prompt": "Was brauche ich bei Regen auf Jeju?",
+          "reply": "Denk auch an den Wind.",
+          "summary": "Regenmantel · Wasserdichte Schuhe"
+        }
+      ]
+    },
+    "click": {
+      "summary": "KI-Assistent von Memory Labs.",
+      "features": "Notizen zusammenfassen und Aufgaben ordnen",
+      "languages": "Beim Anbieter nachsehen",
+      "join": "Mit einmaligem Einladungslink anmelden · Nur Android · iOS wird nicht unterstützt",
+      "examples": [
+        {
+          "title": "Notizen im Überblick",
+          "prompt": "Was wurde laut Protokoll beschlossen?",
+          "reply": "Zwei Termine stehen fest.",
+          "summary": "Mittwoch Entwurf · Freitag Präsentation"
+        },
+        {
+          "title": "Einkaufsliste",
+          "prompt": "Was brauche ich für Pasta?",
+          "reply": "Für Nudeln mit Tomatensoße brauchst du diese Zutaten.",
+          "summary": "Nudeln · Tomaten · Knoblauch"
         }
       ]
     }

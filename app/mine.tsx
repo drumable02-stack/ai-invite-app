@@ -180,7 +180,7 @@ export default function Mine() {
   const { rows } = useStore();
   const { width } = useWindowDimensions();
   const mine = rows.filter((t) => t.mine),
-    received = rows.filter((t) => t.received);
+    received = rows.filter((t) => t.received && !t.reported);
   const total = mine.reduce((sum, t) => sum + t.total, 0);
   const used = total - mine.reduce((sum, t) => sum + t.left, 0);
   return (

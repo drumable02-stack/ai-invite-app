@@ -50,7 +50,7 @@ try {
   await call(A.c, { id: tid, op: "more" });
   out.more_total = (await call(A.c, { op: "list" })).find((r) => r.id === tid)?.total;
 
-  const reported = await call(B.c, { id: tid, op: "report" });
+  const reported = await call(B.c, { id: tid, op: "report", reason: "exhausted" });
   out.report = reported.find((r) => r.id === tid)?.reported;
 
   const { error: srErr } = await B.c.rpc("submit_service_request", {

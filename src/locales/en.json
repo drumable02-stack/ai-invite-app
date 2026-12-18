@@ -103,7 +103,18 @@
     "tooLong": "Limit: 80 characters for the name, 500 for details.",
     "duplicateRequest": "You’ve already suggested this service.",
     "disclaimer": "This unofficial user community is not affiliated with any listed AI service. All service names and logos belong to their respective owners.",
-    "messagePlaceholder": "Message"
+    "messagePlaceholder": "Message",
+    "reportTitle": "What went wrong?",
+    "reasonExhausted": "Used up or expired",
+    "reasonInvalid": "Invalid link or code",
+    "reasonConnection": "Connection problem",
+    "reasonPhishing": "Suspected phishing or malware",
+    "reportNotice": "Your current invite will disappear. You can get up to 3 replacements per service, subject to availability.",
+    "reportReplace": "Report and replace",
+    "reportReplaced": "Report received. Your new invite is ready.",
+    "reportEmpty": "Report received. No invites are available right now.",
+    "reportLimit": "Report received. You’ve used all 3 replacements for this service.",
+    "androidOnly": "Android only · iOS not supported"
   },
   "guides": {
     "pickle": {
@@ -363,6 +374,66 @@
           "prompt": "Compare nonstop flights arriving before 8 pm on Sunday.",
           "reply": "The earlier arrival costs less.",
           "summary": "5:30 pm $180 · 7:10 pm $210"
+        }
+      ]
+    },
+    "momo": {
+      "summary": "An AI assistant from Channel Corporation, the team behind Channel Talk.",
+      "features": "Task planning and message drafts",
+      "languages": "Check the official service",
+      "join": "Skip the waitlist with a single-use invite link.",
+      "examples": [
+        {
+          "title": "Plan your day",
+          "prompt": "Emails or the report first?",
+          "reply": "The report is due sooner. Start there.",
+          "summary": "Morning report · Afternoon emails"
+        },
+        {
+          "title": "Draft a reply",
+          "prompt": "Ask to move the meeting to tomorrow.",
+          "reply": "Try this suggestion.",
+          "summary": "“Could we meet tomorrow afternoon?”"
+        }
+      ]
+    },
+    "bird": {
+      "summary": "NAVER’s AI agent for users aged 19 and over.",
+      "features": "Finding information and planning outings",
+      "languages": "Check the official service",
+      "join": "Age 19+ · Single-use invite link or code (BIRD-XXXXXXXX)",
+      "examples": [
+        {
+          "title": "Weekend walk",
+          "prompt": "Where can I walk for an hour in Seoul?",
+          "reply": "Try Seoul Forest.",
+          "summary": "40 min walk · 20 min break"
+        },
+        {
+          "title": "Pack for a trip",
+          "prompt": "What should I pack for rain on Jeju?",
+          "reply": "Prepare for wind, too.",
+          "summary": "Raincoat · Waterproof shoes"
+        }
+      ]
+    },
+    "click": {
+      "summary": "An AI assistant from Memory Labs.",
+      "features": "Summarizing notes and organizing tasks",
+      "languages": "Check the official service",
+      "join": "Join with a single-use invite link. · Android only · iOS not supported",
+      "examples": [
+        {
+          "title": "Notes at a glance",
+          "prompt": "Extract decisions from our meeting notes.",
+          "reply": "Two dates are confirmed.",
+          "summary": "Draft Wednesday · Presentation Friday"
+        },
+        {
+          "title": "Shopping list",
+          "prompt": "List the ingredients for pasta.",
+          "reply": "Here’s what you need for tomato pasta.",
+          "summary": "Pasta · Tomatoes · Garlic"
         }
       ]
     }

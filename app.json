@@ -3,12 +3,12 @@
     "name": "AI Invite",
     "slug": "ai-invite",
     "scheme": "aiinvite",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "android": {
       "package": "com.foreston.aiinvite",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
         "backgroundColor": "#F2F4F6"

@@ -1,3 +1,11 @@
+export const reportReasons = [
+  "exhausted",
+  "invalid",
+  "connection",
+  "phishing",
+] as const;
+export type ReportReason = (typeof reportReasons)[number];
+export type ReportResult = "replaced" | "noStock" | "limit";
 export type Ticket = {
   id: string;
   service: string;
@@ -6,6 +14,8 @@ export type Ticket = {
   left: number;
   paused: boolean;
   reported: boolean;
+  reason?: ReportReason;
+  reportResult?: ReportResult;
   reports: number;
   mine: boolean;
   received: boolean;
@@ -23,6 +33,7 @@ export type Action = {
   id: string;
   value?: string;
   count?: number;
+  reason?: ReportReason;
 };
 // Keep path, query, fragment and code case intact, including signed parameters.
 export function normalizeInvite(input: string) {
@@ -41,7 +52,7 @@ export function valid(value: string, domains?: string[]) {
   return !!host && !!domains?.some((d) => host === d || host.endsWith("." + d));
 }
 export const available = (t: Ticket) =>
-  !t.paused && t.reports < 3 && t.left > 0;
+  !t.reported && !t.paused && t.reports < 3 && t.left > 0;
 export function change(
   data: Ticket[],
   a: Action,
@@ -77,17 +88,43 @@ export function change(
     return rows;
   }
   const t = rows.find((t) => t.id === id);
-  if (op === "claim") {
+  if (op === "claim" || op === "report") {
+    let original: Ticket | undefined;
+    if (op === "report") {
+      if (
+        !t?.received ||
+        t.reported ||
+        !a.reason ||
+        !reportReasons.includes(a.reason)
+      )
+        throw Error("신고 불가 또는 중복 신고");
+      original = t;
+      t.reported = true;
+      t.reason = a.reason;
+      t.received = false;
+      t.value = "";
+      if (++t.reports >= 3) t.paused = true;
+      if (
+        rows.filter(
+          (x) => x.service === t.service && x.reportResult === "replaced",
+        ).length >= 3
+      ) {
+        t.reportResult = "limit";
+        return rows;
+      }
+    }
+    const service = original?.service ?? id;
     const next = rows.find(
-      (x) => x.service === id && available(x) && !x.mine && !x.received,
+      (x) => x.service === service && available(x) && !x.mine && !x.received,
     );
-    if (!next) throw Error("새로 받을 초대장이 없어요.");
+    if (!next) {
+      if (!original) throw Error("새로 받을 초대장이 없어요.");
+      original.reportResult = "noStock";
+      return rows;
+    }
     next.left--;
     next.received = true;
-  } else if (op === "report" && t?.received) {
-    if (t.reported) throw Error("이미 신고했어요.");
-    t.reported = true;
-    t.reports++;
+    if (original) original.reportResult = "replaced";
   } else if (t?.mine && (t.reports < 3 || op === "delete")) {
     if (op === "toggle") t.paused = !t.paused;
     if (op === "set_count") {

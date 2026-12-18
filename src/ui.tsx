@@ -17,7 +17,7 @@ import * as Clipboard from "expo-clipboard";
 import { useStore } from "./store";
 import { preset } from "./config/appPreset";
 import { Service } from "./data/services";
-import { Ticket } from "./model";
+import { Ticket, reportReasons, type ReportReason } from "./model";
 import { inviteUrl } from "./claim";
 import { mock, demo } from "./ads";
 
@@ -245,6 +245,120 @@ export function CopyButton({
     />
   );
 }
+const reasonKeys = {
+  exhausted: "reasonExhausted",
+  invalid: "reasonInvalid",
+  connection: "reasonConnection",
+  phishing: "reasonPhishing",
+} as const;
+const resultKeys = {
+  replaced: "reportReplaced",
+  limit: "reportLimit",
+  noStock: "reportEmpty",
+} as const;
+
+function ReportButton({ id, compact }: { id: string; compact: boolean }) {
+  const { t: tr } = useLocale();
+  const { run, setMessage } = useStore();
+  const [visible, show] = React.useState(false);
+  const [reason, choose] = React.useState<ReportReason>();
+  const close = () => show(false);
+  async function submit() {
+    if (!reason) return;
+    close();
+    const next = await run({ op: "report", id, reason });
+    if (!next) return;
+    const outcome = next.find((row) => row.id === id)?.reportResult;
+    setMessage(tr(outcome ? resultKeys[outcome] : "reportedOk"));
+  }
+  return (
+    <>
+      <Btn
+        title={tr("report")}
+        compact={compact}
+        on={() => {
+          choose(undefined);
+          show(true);
+        }}
+      />
+      {visible && (
+        <Modal transparent animationType="fade" onRequestClose={close}>
+          <SafeAreaView
+            style={{
+              flex: 1,
+              backgroundColor: "rgba(15,23,42,0.45)",
+              justifyContent: "flex-end",
+            }}
+          >
+            <View
+              style={{
+                width: "100%",
+                maxWidth: 520,
+                maxHeight: "95%",
+                alignSelf: "center",
+                backgroundColor: c.card,
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+              }}
+            >
+              <ScrollView contentContainerStyle={{ padding: 20, gap: 14 }}>
+                <Text accessibilityRole="header" style={st.title}>
+                  {tr("reportTitle")}
+                </Text>
+                <View accessibilityRole="radiogroup" style={{ gap: 6 }}>
+                  {reportReasons.map((item) => {
+                    const checked = reason === item;
+                    return (
+                      <Pressable
+                        key={item}
+                        accessibilityRole="radio"
+                        accessibilityState={{ checked }}
+                        onPress={() => choose(item)}
+                        style={{
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: 10,
+                          padding: 13,
+                          borderRadius: 12,
+                          backgroundColor: checked ? c.tint : c.bg,
+                        }}
+                      >
+                        <Ionicons
+                          name={
+                            checked ? "radio-button-on" : "radio-button-off"
+                          }
+                          color={checked ? c.blue : c.muted}
+                          size={20}
+                        />
+                        <Text style={[st.text, { flex: 1 }]}>
+                          {tr(reasonKeys[item])}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                <Text style={st.sub}>{tr("reportNotice")}</Text>
+                <View
+                  style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+                >
+                  <Btn title={tr("cancel")} on={close} />
+                  <View style={{ flex: 1 }}>
+                    <Btn
+                      title={tr("reportReplace")}
+                      active={!!reason}
+                      disabled={!reason}
+                      on={submit}
+                    />
+                  </View>
+                </View>
+              </ScrollView>
+            </View>
+          </SafeAreaView>
+        </Modal>
+      )}
+    </>
+  );
+}
 export function Receipt({
   t,
   s,
@@ -255,7 +369,7 @@ export function Receipt({
   compact?: boolean;
 }) {
   const { t: tr } = useLocale();
-  const { run, setMessage } = useStore();
+  const { setMessage } = useStore();
   const url = inviteUrl(t.value, s);
   return (
     <View style={{ gap: compact ? 5 : 10 }}>
@@ -280,15 +394,7 @@ export function Receipt({
             }
           />
         )}
-        <Btn
-          compact={compact}
-          title={t.reported ? tr("reported") : tr("report")}
-          disabled={t.reported}
-          on={async () => {
-            if (await run({ op: "report", id: t.id }))
-              setMessage(tr("reportedOk"));
-          }}
-        />
+        <ReportButton id={t.id} compact={compact} />
       </View>
     </View>
   );
