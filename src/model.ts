@@ -14,6 +14,7 @@ export type Ticket = {
   left: number;
   paused: boolean;
   reported: boolean;
+  localCreatedAt?: number;
   reason?: ReportReason;
   reportResult?: ReportResult;
   reports: number;
@@ -76,6 +77,7 @@ export function change(
     rows.push({
       id: uuid,
       service: id,
+      ...(id === "muse" ? { localCreatedAt: Date.now() } : {}),
       value,
       total: count,
       left: count,

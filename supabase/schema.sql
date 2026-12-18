@@ -8,6 +8,8 @@ create table public.tickets(
  created timestamptz default now()
 );
 create unique index active_code on public.tickets(service,val) where not deleted;
+create index if not exists muse_active_created on public.tickets(created)
+ where service='muse' and not deleted;
 create table public.receipts(
  ticket uuid references public.tickets, recipient uuid, reported boolean default false,
  reason text check (reason in ('exhausted','invalid','connection','phishing')),
@@ -24,9 +26,12 @@ language plpgsql security definer set search_path='' as $$
 declare
  u uuid:=auth.uid(); k text:=a->>'id'; op text:=a->>'op';
  v text:=a->>'value'; n int:=(a->>'count')::int; target uuid; assigned int;
- original uuid; why text:=a->>'reason'; outcome text;
+ original uuid; why text:=a->>'reason'; outcome text; expired boolean;
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
+ update public.tickets set deleted=true
+ where not deleted and service='muse' and created <= now() - interval '48 hours';
+ expired:=found;
  if op='add' then
   if v is null or not (v ~ '^[a-zA-Z0-9_-]{4,100}$' or
     (v ~ '^https://[a-z0-9-]+([.][a-z0-9-]+)*[/?#][^[:space:]\\]+$' and exists(
@@ -47,7 +52,8 @@ begin
    original:=k::uuid;
    select t.service into k from public.tickets t
     join public.receipts r on r.ticket=t.id
-    where t.id=original and r.recipient=u and not r.reported for update of t;
+    where t.id=original and r.recipient=u and not r.reported
+    and (t.service <> 'muse' or t.created > now() - interval '48 hours') for update of t;
    if not found then raise exception '신고 불가 또는 중복 신고'; end if;
    update public.receipts set reported=true, reason=why
     where recipient=u and ticket=original and not reported;
@@ -63,6 +69,7 @@ begin
   if outcome is null then
    select id into target from public.tickets t
     where service=k and owner<>u and remaining>0 and not paused and not deleted
+    and (t.service <> 'muse' or t.created > now() - interval '48 hours')
     and not exists(select from public.receipts where ticket=t.id and recipient=u)
     order by created,id limit 1 for update skip locked;
    if target is not null then
@@ -80,7 +87,8 @@ begin
   end if;
  elsif op in ('delete','more','toggle','set_count') then
   select total - remaining into assigned from public.tickets
-   where id=k::uuid and owner=u and not deleted for update;
+   where id=k::uuid and owner=u and not deleted
+   and (service <> 'muse' or created > now() - interval '48 hours') for update;
   if not found then raise exception '변경 권한 없음'; end if;
   if op<>'delete' and (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    raise exception '신고로 정지된 초대장'; end if;
@@ -97,7 +105,7 @@ begin
   end if;
  elsif op<>'list' then raise exception '지원하지 않는 요청'; end if;
  -- Supabase's safeupdate guard blocks UPDATE without WHERE, so keep the clause.
- if op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
+ if expired or op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
  return (select coalesce(jsonb_agg(jsonb_build_object(
  'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null and not r.reported,
  'reportResult',r.report_result,
@@ -106,7 +114,8 @@ begin
  'reports',(select count(*) from public.receipts where ticket=t.id and reported)
  ) order by created,id),'[]'::jsonb)
  from public.tickets t left join public.receipts r on r.ticket=t.id and r.recipient=u
- where not deleted or r.ticket is not null);
+ where (not deleted or r.ticket is not null)
+ and (t.service <> 'muse' or t.created > now() - interval '48 hours'));
 exception when unique_violation then raise exception '이미 등록했거나 받은 초대장이에요.';
 end $$;
 revoke all on function public.invite(jsonb) from public,anon;

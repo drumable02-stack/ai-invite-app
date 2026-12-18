@@ -35,6 +35,7 @@
     "addTitle": "Einladung für {name} teilen",
     "codeLink": "Code oder Link",
     "paste": "Hier einfügen",
+    "museExpiry": "Einladungscodes für Meta Muse verfallen 48 Stunden nach der Veröffentlichung und werden automatisch gelöscht.",
     "format": "Einladungslink (https://…) oder Einladungscode (4–100 Zeichen)",
     "count": "Nutzungen",
     "max": "Bis zu 50",

@@ -35,6 +35,7 @@
     "addTitle": "Compartir invitación a {name}",
     "codeLink": "Código o enlace",
     "paste": "Pega aquí",
+    "museExpiry": "Los códigos de invitación de Meta Muse caducan y se eliminan automáticamente 48 horas después de publicarlos.",
     "format": "Enlace de invitación (https://…) o código de invitación (4–100 caracteres)",
     "count": "Número de usos",
     "max": "Máximo 50",

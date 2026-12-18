@@ -35,6 +35,7 @@
     "addTitle": "Share a {name} invite",
     "codeLink": "Invite code or link",
     "paste": "Paste here",
+    "museExpiry": "Meta Muse invite codes expire and are automatically deleted 48 hours after you post them.",
     "format": "Invite link (https://…) or invite code (4–100 characters)",
     "count": "Number of uses",
     "max": "Up to 50",

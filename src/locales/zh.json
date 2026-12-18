@@ -35,6 +35,7 @@
     "addTitle": "分享 {name} 邀请",
     "codeLink": "邀请码或链接",
     "paste": "粘贴到这里",
+    "museExpiry": "Meta Muse 邀请码将在发布 48 小时后自动失效并删除。",
     "format": "邀请链接（https://…）或邀请码（4至100个字符）",
     "count": "分享次数",
     "max": "最多 50 次",

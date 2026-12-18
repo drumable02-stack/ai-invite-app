@@ -57,6 +57,9 @@ export default function Add() {
             autoCorrect={false}
           />
           <Text style={st.sub}>{tr("format")}</Text>
+          {s.id === "muse" && (
+            <Text style={[st.sub, { fontSize: 12 }]}>{tr("museExpiry")}</Text>
+          )}
         </View>
         <View style={st.row}>
           <View style={{ flex: 1 }}>

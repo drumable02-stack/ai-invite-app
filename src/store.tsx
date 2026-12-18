@@ -42,13 +42,15 @@ async function sync(a: Action) {
   const s = services.find((s) => s.id === a.id);
   if (!db) {
     const name = "local:" + uuid;
+    const saved = await AsyncStorage.getItem(name);
     const rows = change(
-      localTickets(JSON.parse((await AsyncStorage.getItem(name)) ?? "[]")),
+      localTickets(JSON.parse(saved ?? "[]")),
       a,
       randomUUID(),
       s?.domains,
     );
-    if (a.op !== "list") await AsyncStorage.setItem(name, JSON.stringify(rows));
+    const serialized = JSON.stringify(rows);
+    if (saved !== serialized) await AsyncStorage.setItem(name, serialized);
     return rows;
   }
   await ensureSession();

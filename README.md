@@ -52,7 +52,16 @@ preview는 APK, production은 AAB입니다. 동적 설정 사용 시 EAS에서 �
 
 ## 기존 Supabase 업데이트
 
-기존 DB에서는 초기화 SQL을 다시 실행하지 마세요. v1.0.1에서 업그레이드할 때는 SQL Editor에서 [신고 및 교체 마이그레이션](supabase/migrations/202612180001_report_replace.sql)을 실행한 후 앱을 배포하세요. 그 이전 버전은 먼저 [초대 링크 마이그레이션](supabase/migrations/202612150001_invite_links.sql)을 적용하세요. 새 프로젝트는 아래 초기화 SQL만 실행합니다.
+기존 DB에서는 초기화 SQL을 다시 실행하지 마세요. SQL Editor에서 아직 적용하지 않은 마이그레이션을 아래 순서대로 실행합니다. 새 프로젝트는 아래 초기화 SQL만 실행합니다.
+
+1. [초대 링크](supabase/migrations/202612150001_invite_links.sql)
+2. [신고 및 교체](supabase/migrations/202612180001_report_replace.sql)
+3. [Meta Muse 48시간 만료](supabase/migrations/202612180002_muse_48h_expiry.sql)
+
+Meta Muse는 등록 시각부터 48시간이 되면 목록과 배정에서 제외됩니다. 마이그레이션 실행 시와 이후 `public.invite` 호출이 성공할 때 만료 건을 `deleted=true`로 표시합니다. 수령 이력은 보존하며 만료된 값은 수령자에게도 반환하지 않습니다. 별도 예약 작업은 없습니다. 로컬 데모에서 등록 시각이 없는 기존 뮤즈 등록 건은 업데이트 후 최초 조회 시점을 기준으로 합니다.
+
+등록 안내는 앱에서 지원하는 8개 언어로 표시합니다. 향후 포르투갈어 추가 시 사용할 `museExpiry` 번역은 “Os códigos de convite do Meta Muse expiram e são excluídos automaticamente 48 horas após a publicação.”입니다.
+
 
 신고는 사유를 선택한 뒤 제출합니다. 신고 티켓은 수령 목록에서 숨기며 다시 배정하지 않습니다. 사용자별로 같은 서비스에서 성공한 교체만 3회까지 집계합니다. 재고가 없거나 한도를 소진해도 신고는 접수됩니다. 신고 건의 `reportResult`는 `replaced`, `noStock`, `limit` 중 하나입니다. 교체된 티켓은 받은 목록에서 직접 열 수 있습니다.
 
@@ -76,6 +85,8 @@ create table public.tickets(
  created timestamptz default now()
 );
 create unique index active_code on public.tickets(service,val) where not deleted;
+create index if not exists muse_active_created on public.tickets(created)
+ where service='muse' and not deleted;
 create table public.receipts(
  ticket uuid references public.tickets, recipient uuid, reported boolean default false,
  reason text check (reason in ('exhausted','invalid','connection','phishing')),
@@ -92,9 +103,12 @@ language plpgsql security definer set search_path='' as $$
 declare
  u uuid:=auth.uid(); k text:=a->>'id'; op text:=a->>'op';
  v text:=a->>'value'; n int:=(a->>'count')::int; target uuid; assigned int;
- original uuid; why text:=a->>'reason'; outcome text;
+ original uuid; why text:=a->>'reason'; outcome text; expired boolean;
 begin
  if u is null then raise exception '로그인이 필요합니다'; end if;
+ update public.tickets set deleted=true
+ where not deleted and service='muse' and created <= now() - interval '48 hours';
+ expired:=found;
  if op='add' then
   if v is null or not (v ~ '^[a-zA-Z0-9_-]{4,100}$' or
     (v ~ '^https://[a-z0-9-]+([.][a-z0-9-]+)*[/?#][^[:space:]\\]+$' and exists(
@@ -115,7 +129,8 @@ begin
    original:=k::uuid;
    select t.service into k from public.tickets t
     join public.receipts r on r.ticket=t.id
-    where t.id=original and r.recipient=u and not r.reported for update of t;
+    where t.id=original and r.recipient=u and not r.reported
+    and (t.service <> 'muse' or t.created > now() - interval '48 hours') for update of t;
    if not found then raise exception '신고 불가 또는 중복 신고'; end if;
    update public.receipts set reported=true, reason=why
     where recipient=u and ticket=original and not reported;
@@ -131,6 +146,7 @@ begin
   if outcome is null then
    select id into target from public.tickets t
     where service=k and owner<>u and remaining>0 and not paused and not deleted
+    and (t.service <> 'muse' or t.created > now() - interval '48 hours')
     and not exists(select from public.receipts where ticket=t.id and recipient=u)
     order by created,id limit 1 for update skip locked;
    if target is not null then
@@ -148,7 +164,8 @@ begin
   end if;
  elsif op in ('delete','more','toggle','set_count') then
   select total - remaining into assigned from public.tickets
-   where id=k::uuid and owner=u and not deleted for update;
+   where id=k::uuid and owner=u and not deleted
+   and (service <> 'muse' or created > now() - interval '48 hours') for update;
   if not found then raise exception '변경 권한 없음'; end if;
   if op<>'delete' and (select count(*) from public.receipts where ticket=k::uuid and reported)>=3 then
    raise exception '신고로 정지된 초대장'; end if;
@@ -165,7 +182,7 @@ begin
   end if;
  elsif op<>'list' then raise exception '지원하지 않는 요청'; end if;
  -- Supabase's safeupdate guard blocks UPDATE without WHERE, so keep the clause.
- if op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
+ if expired or op<>'list' then update public.inventory_clock set revision=revision+1 where singleton; end if;
  return (select coalesce(jsonb_agg(jsonb_build_object(
  'id',t.id,'service',service,'mine',owner=u,'received',r.ticket is not null and not r.reported,
  'reportResult',r.report_result,
@@ -174,7 +191,8 @@ begin
  'reports',(select count(*) from public.receipts where ticket=t.id and reported)
  ) order by created,id),'[]'::jsonb)
  from public.tickets t left join public.receipts r on r.ticket=t.id and r.recipient=u
- where not deleted or r.ticket is not null);
+ where (not deleted or r.ticket is not null)
+ and (t.service <> 'muse' or t.created > now() - interval '48 hours'));
 exception when unique_violation then raise exception '이미 등록했거나 받은 초대장이에요.';
 end $$;
 revoke all on function public.invite(jsonb) from public,anon;
