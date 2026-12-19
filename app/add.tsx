@@ -7,7 +7,7 @@ import { Page, Btn, c, st } from "../src/ui";
 import { useStore } from "../src/store";
 import { valid, normalizeInvite } from "../src/model";
 export default function Add() {
-  const { t: tr, language } = useLocale();
+  const { t: tr, language, museJoin } = useLocale();
   const [s, select] = useState<Service>(services[0]),
     [input, set] = useState(""),
     [n, count] = useState("1");
@@ -58,7 +58,7 @@ export default function Add() {
           />
           <Text style={st.sub}>{tr("format")}</Text>
           {s.id === "muse" && (
-            <Text style={[st.sub, { fontSize: 12 }]}>{tr("museExpiry")}</Text>
+            <Text style={[st.sub, { fontSize: 12 }]}>{museJoin}</Text>
           )}
         </View>
         <View style={st.row}>

@@ -22,19 +22,7 @@ export const seed: Ticket[] = services.flatMap((s, i) => {
     };
   });
 });
-export function localTickets(saved: Ticket[] = [], now = Date.now()) {
-  // Older local registrations have no timestamp. Start their clock on first load.
-  const mine = saved
-    .filter((t) => t.mine)
-    .map((t) =>
-      t.service === "muse" && t.localCreatedAt == null
-        ? { ...t, localCreatedAt: now }
-        : t,
-    )
-    .filter(
-      (t) =>
-        t.service !== "muse" || t.localCreatedAt! > now - 48 * 60 * 60 * 1000,
-    );
+export function localTickets(saved: Ticket[] = []) {
   const byId = new Map(saved.map((t) => [t.id, t]));
   return [
     ...seed.map((t) => {
@@ -50,6 +38,6 @@ export function localTickets(saved: Ticket[] = [], now = Date.now()) {
         reported: old.reports > 0,
       };
     }),
-    ...mine,
+    ...saved.filter((t) => t.mine),
   ];
 }

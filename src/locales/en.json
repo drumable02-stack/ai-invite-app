@@ -35,7 +35,6 @@
     "addTitle": "Share a {name} invite",
     "codeLink": "Invite code or link",
     "paste": "Paste here",
-    "museExpiry": "Meta Muse invite codes expire and are automatically deleted 48 hours after you post them.",
     "format": "Invite link (https://…) or invite code (4–100 characters)",
     "count": "Number of uses",
     "max": "Up to 50",
@@ -142,7 +141,7 @@
       "summary": "Sorts your inbox and helps book restaurants.",
       "features": "Email · Dining · Budget tracking",
       "languages": "46 incl. Korean and English",
-      "join": "Check your invite in Meta Muse",
+      "join": "Enter the code in Settings within 48 hours of signing up. Up to 30 uses per code.",
       "examples": [
         {
           "title": "Inbox priorities",

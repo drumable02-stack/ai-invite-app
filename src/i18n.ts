@@ -1,3 +1,4 @@
+import pt from "./locales/pt.json";
 import ko from "./locales/ko.json";
 import en from "./locales/en.json";
 import ja from "./locales/ja.json";
@@ -29,17 +30,26 @@ export function matchLanguage(locale?: string): Language {
   const tag = locale?.trim().toLowerCase().split(/[-_]/)[0];
   return languages.find((l) => l === tag) ?? "en";
 }
-export function detectLanguage(): Language {
+export function deviceLocale(): string {
   try {
     const browser =
       typeof navigator !== "undefined" ? navigator.language : undefined;
-    return matchLanguage(
-      browser || Intl.DateTimeFormat().resolvedOptions().locale,
-    );
+    return browser || Intl.DateTimeFormat().resolvedOptions().locale;
   } catch {
     return "en";
   }
 }
+export function resolveLocale(saved: string | null, device = deviceLocale()) {
+  const selected = languages.find((l) => l === saved);
+  const language = selected ?? matchLanguage(device);
+  // Portuguese is available for the Muse notice only. Explicit choices win.
+  const museJoin =
+    !selected && /^pt(?:[-_]|$)/i.test(device)
+      ? pt.guides.muse.join
+      : catalog[language].guides.muse.join;
+  return { language, museJoin };
+}
+
 export function translator(language: Language) {
   const numbers = new Intl.NumberFormat(language);
   return (key: Key, params: Record<string, string | number> = {}) =>

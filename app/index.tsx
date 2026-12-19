@@ -13,7 +13,7 @@ import { available, matches } from "../src/model";
 import { useStore } from "../src/store";
 
 export default function Find() {
-  const { t: tr, language } = useLocale();
+  const { t: tr, language, museJoin } = useLocale();
   const { rows, run, setMessage } = useStore();
   const [selected, select] = useState(services[0]),
     [searching, toggle] = useState(false),
@@ -204,7 +204,7 @@ export default function Find() {
             {Object.entries({
               [tr("features")]: info.features,
               [tr("languages")]: info.languages,
-              [tr("join")]: info.join,
+              [tr("join")]: current.s.id === "muse" ? museJoin : info.join,
             }).map(([label, value]) => (
               <View
                 key={label}

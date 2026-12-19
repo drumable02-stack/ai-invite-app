@@ -35,7 +35,6 @@
     "addTitle": "Compartir invitación a {name}",
     "codeLink": "Código o enlace",
     "paste": "Pega aquí",
-    "museExpiry": "Los códigos de invitación de Meta Muse caducan y se eliminan automáticamente 48 horas después de publicarlos.",
     "format": "Enlace de invitación (https://…) o código de invitación (4–100 caracteres)",
     "count": "Número de usos",
     "max": "Máximo 50",
@@ -142,7 +141,7 @@
       "summary": "Organiza el correo y ayuda a reservar mesa.",
       "features": "Correo · Restaurantes · Presupuesto",
       "languages": "46, incluidos coreano e inglés",
-      "join": "Consulta la invitación en Meta Muse",
+      "join": "Introduce el código en Ajustes dentro de las 48 horas siguientes al registro. Máximo 30 usos por código.",
       "examples": [
         {
           "title": "Correos prioritarios",

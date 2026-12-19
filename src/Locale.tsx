@@ -15,7 +15,7 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-  detectLanguage,
+  resolveLocale,
   languages,
   languageNames,
   translator,
@@ -26,18 +26,19 @@ const c = preset.colors;
 const storageKey = "invite.language";
 type Locale = {
   language: Language;
+  museJoin: string;
   t: ReturnType<typeof translator>;
   choose: (l: Language) => Promise<void>;
 };
 const Context = createContext<Locale | null>(null);
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [language, set] = useState<Language>();
+  const [selection, set] = useState<ReturnType<typeof resolveLocale>>();
   useEffect(() => {
     let alive = true;
     AsyncStorage.getItem(storageKey)
       .catch(() => null)
       .then((saved) => {
-        if (alive) set(languages.find((l) => l === saved) ?? detectLanguage());
+        if (alive) set(resolveLocale(saved));
       });
     return () => {
       alive = false;
@@ -45,15 +46,15 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const locale = useMemo(
     () =>
-      language && {
-        language,
-        t: translator(language),
+      selection && {
+        ...selection,
+        t: translator(selection.language),
         choose: async (l: Language) => {
           await AsyncStorage.setItem(storageKey, l);
-          set(l);
+          set(resolveLocale(l));
         },
       },
-    [language],
+    [selection],
   );
   return locale ? (
     <Context.Provider value={locale}>{children}</Context.Provider>

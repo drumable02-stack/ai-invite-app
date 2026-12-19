@@ -35,7 +35,6 @@
     "addTitle": "Einladung für {name} teilen",
     "codeLink": "Code oder Link",
     "paste": "Hier einfügen",
-    "museExpiry": "Einladungscodes für Meta Muse verfallen 48 Stunden nach der Veröffentlichung und werden automatisch gelöscht.",
     "format": "Einladungslink (https://…) oder Einladungscode (4–100 Zeichen)",
     "count": "Nutzungen",
     "max": "Bis zu 50",
@@ -142,7 +141,7 @@
       "summary": "Sortiert E-Mails und hilft bei der Tischreservierung.",
       "features": "Postfach · Reservierungen · Budget",
       "languages": "46, darunter Koreanisch und Englisch",
-      "join": "Einladung in Meta Muse prüfen",
+      "join": "Code innerhalb von 48 Stunden nach der Registrierung in den Einstellungen eingeben. Bis zu 30 Nutzungen pro Code.",
       "examples": [
         {
           "title": "Wichtige E-Mails",

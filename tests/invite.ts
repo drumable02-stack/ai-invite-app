@@ -3,6 +3,7 @@ import {
   catalog,
   languages,
   matchLanguage,
+  resolveLocale,
   errorKey,
   translator,
   type Key,
@@ -287,70 +288,45 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
         /잘못된 링크/,
       );
     }
-    const migration = readFileSync(
-      "supabase/migrations/202612180002_muse_48h_expiry.sql",
-      "utf8",
-    );
-    const addMuse = async (value: string) =>
-      (await call(1, "add", "muse", { value, count: 4 })).find(
-        (t) => t.value === value,
-      )!;
-    const legacy = await addMuse("LEGACY");
+    // Both new installs and upgraded DBs must allocate old, unspent Muse codes.
+    const firstMuse = (
+      await call(1, "add", "muse", { value: "MUSE_A", count: 30 })
+    ).find((t) => t.value === "MUSE_A")!;
     await db.exec(
-      "update public.tickets set created=now()-interval '49 hours' where service='muse'",
-    );
-    await db.exec(migration);
-    await db.exec(migration);
-    assert.ok(!(await call(1, "list", "")).some((t) => t.id === legacy.id));
-
-    const stale = await addMuse("EXPIRING");
-    await call(2, "claim", "muse");
-    await db.exec("begin");
-    await db.exec(
-      "update public.tickets set created=now()-interval '48 hours'+interval '1 millisecond' where service in ('muse','pickle') and not deleted",
+      "update public.tickets set created=now()-interval '7 days' where service='muse'",
     );
     assert.ok(
-      (await call(2, "list", "")).some((t) => t.id === stale.id && t.received),
+      (await call(2, "claim", "muse")).some(
+        (t) => t.id === firstMuse.id && t.received && t.left === 29,
+      ),
     );
-    const startRevision = await revision();
     await db.exec(
-      "update public.tickets set created=now()-interval '48 hours' where service in ('muse','pickle') and not deleted",
+      "create index if not exists muse_active_created on public.tickets(created) where service='muse' and not deleted",
     );
-    const list = await call(2, "list", "");
-    assert.ok(!list.some((t) => t.service === "muse"));
-    assert.ok(list.some((t) => t.service === "pickle" && !t.paused));
-    assert.equal(await revision(), startRevision + 1);
-    assert.ok(!(await call(1, "list", "")).some((t) => t.id === stale.id));
-    assert.equal(await revision(), startRevision + 1);
-    assert.equal(
-      (
-        await db.query<{ deleted: boolean }>(
-          "select deleted from public.tickets where id=$1",
-          [stale.id],
-        )
-      ).rows[0].deleted,
-      true,
+    const restore = readFileSync(
+      "supabase/migrations/202612180003_restore_muse_invites.sql",
+      "utf8",
     );
-    await db.exec("commit");
+    await db.exec(restore);
+    await db.exec(restore);
+    assert.ok((await call(2, "list", "")).some((t) => t.value === "MUSE_A"));
+    assert.ok(
+      (await call(1, "list", "")).some((t) => t.id === firstMuse.id && t.mine),
+    );
+    await call(1, "add", "muse", { value: "MUSE_B", count: 1 });
+    await db.exec(
+      "update public.tickets set created=now()-interval '3 days' where val='MUSE_B'",
+    );
+    const replacement = await call(2, "report", firstMuse.id, {
+      reason: "invalid",
+    });
+    assert.ok(
+      replacement.some(
+        (t) => t.received && t.value === "MUSE_B" && t.left === 0,
+      ),
+    );
+    await call(1, "delete", firstMuse.id);
     await assert.rejects(call(3, "claim", "muse"));
-    await assert.rejects(call(1, "toggle", stale.id));
-    await assert.rejects(call(2, "report", stale.id, { reason: "invalid" }));
-
-    const original = await addMuse("EXPIRING");
-    await call(2, "claim", "muse");
-    const age = async (id: string) =>
-      db.query(
-        "update public.tickets set created=now()-interval '49 hours' where id=$1",
-        [id],
-      );
-    await age((await addMuse("LATE")).id);
-    const ordinary = await call(3, "claim", "muse");
-    assert.ok(ordinary.some((t) => t.id === original.id && t.received));
-    await age((await addMuse("OLDREPLACE")).id);
-    const fresh = await addMuse("FRESH");
-    const report = await call(2, "report", original.id, { reason: "invalid" });
-    assert.ok(report.some((t) => t.id === fresh.id && t.received));
-    assert.equal(report.filter((t) => t.service === "muse").length, 2);
   } finally {
     await db.close();
   }
@@ -612,21 +588,15 @@ test("로컬 신고는 재고 부족 시에도 저장하고 실제 교체만 한
   assert.equal(rows[5].left, first.left);
 });
 
-test("로컬 뮤즈 등록만 48시간에 만료되고 이전 기록은 최초 조회부터 계산한다", async () => {
-  const { localTickets } = await import("../src/seed");
-  const muse = change(
-    [],
-    { id: "muse", op: "add", value: "MUSE1", count: 1 },
-    "mine",
-  )[0];
-  const other = { ...muse, id: "other", service: "pickle" };
-  const end = muse.localCreatedAt! + 48 * 3600000;
-  assert.ok(localTickets([muse], end - 1).some((t) => t.mine));
-  assert.deepEqual(
-    localTickets([muse, other], end).filter((t) => t.mine),
-    [other],
+test("뮤즈 안내는 가입 후 입력 시간과 사용 횟수를 표시하고 직접 선택한 언어를 우선한다", () => {
+  for (const code of [...languages, "pt-BR"]) {
+    const { museJoin } = resolveLocale(null, code);
+    assert.match(museJoin, /48/);
+    assert.match(museJoin, /30/);
+  }
+  assert.match(resolveLocale(null, "pt-BR").museJoin, /Configurações/);
+  assert.equal(
+    resolveLocale("en", "pt-BR").museJoin,
+    catalog.en.guides.muse.join,
   );
-  const old = localTickets([{ ...muse, localCreatedAt: undefined }], end);
-  assert.equal(old.find((t) => t.mine)?.localCreatedAt, end);
-  assert.ok(!localTickets(old, end + 48 * 3600000).some((t) => t.mine));
 });
