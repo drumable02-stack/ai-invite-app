@@ -12,14 +12,36 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
         "backgroundColor": "#F2F4F6"
-      }
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "drumable02-stack.github.io",
+              "path": "/ai-invite-app/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
-    "web": { "bundler": "metro" },
+    "web": {
+      "bundler": "metro"
+    },
     "plugins": [
       "expo-router",
+      "expo-notifications",
       [
         "react-native-google-mobile-ads",
-        { "androidAppId": "ca-app-pub-5616694974936244~4466180301" }
+        {
+          "androidAppId": "ca-app-pub-5616694974936244~4466180301"
+        }
       ]
     ]
   }

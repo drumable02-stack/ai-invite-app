@@ -64,6 +64,7 @@ export function translator(language: Language) {
 
 // The deployed RPC and local validators return these stable Korean messages.
 const errors: Record<string, Key> = {
+  DAILY_LIMIT: "dailyLimit",
   "로그인이 필요합니다": "network",
   "익명 세션이 필요해요.": "network",
   "잘못된 링크 또는 코드": "invalid",

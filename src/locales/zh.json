@@ -114,7 +114,42 @@
     "reportReplaced": "已收到举报，新的邀请已发放。",
     "reportEmpty": "已收到举报，暂无剩余邀请。",
     "reportLimit": "已收到举报，该服务的3次更换机会已用完。",
-    "androidOnly": "仅限 Android · 不支持 iOS"
+    "androidOnly": "仅限 Android · 不支持 iOS",
+    "top": "热门 AI 前三名",
+    "moreAI": "更多 AI 助手",
+    "compare": "比较邀请权益",
+    "compareTitle": "AI 邀请权益对比",
+    "guideTitle": "三步入门",
+    "step1": "观看广告，领取 {name} 邀请。",
+    "step3": "接受邀请或粘贴邀请码，确认已生效。",
+    "recentClaim": "24小时内已有{n}人领取",
+    "closed": "已领完",
+    "ready": "邀请已送达",
+    "launch": "打开应用",
+    "recopy": "重新复制链接",
+    "recode": "重新复制邀请码",
+    "loop": "发布自己的邀请码，邀请更多人",
+    "notify": "有新邀请时通知我",
+    "restocked": "{name} 又有邀请了！",
+    "alertFail": "请在设备设置中允许通知。",
+    "expiry": "发布的邀请将在48小时后自动删除。",
+    "sixHours": "Muse 邀请将在6小时后过期。",
+    "expires": "距到期 {time}",
+    "shareTitle": "用我的邀请码领取 {name} 免费福利",
+    "send": "分享给好友",
+    "bonusHint": "每天分享一次可优先展示12小时",
+    "channel": "复制文案和链接",
+    "kakaoMsg": "送你一份 {name} 邀请 😊",
+    "threadsMsg": "想试试 {name} 吗？分享一个邀请 🙌",
+    "xMsg": "分享 {name} 邀请 #AI",
+    "redditMsg": "[邀请] 分享 {name} 邀请，领取需观看广告。",
+    "boost": "看广告优先展示24小时",
+    "priority": "优先展示中 · {time}",
+    "dailyLimit": "今日次数已用完。",
+    "shareFail": "无法分享，请复制下方文案。",
+    "bonusDone": "已获12小时分享奖励。",
+    "boostDone": "已开启24小时优先展示。",
+    "alternate": "分享的邀请码不可用，将为你分配其他邀请。"
   },
   "guides": {
     "pickle": {
@@ -135,7 +170,8 @@
           "reply": "已加入购物车。要付款吗？",
           "summary": "咖啡两袋 · 120元"
         }
-      ]
+      ],
+      "benefit": "代打电话和预约"
     },
     "muse": {
       "summary": "帮你整理邮件和预订餐厅。",
@@ -155,7 +191,8 @@
           "reply": "有两款符合要求。",
           "summary": "最低399元 · 八折"
         }
-      ]
+      ],
+      "benefit": "统一管理邮件和预订"
     },
     "duet": {
       "summary": "每天早晨整理待办事项和会议资料。",
@@ -175,7 +212,8 @@
           "reply": "已汇总最新变动。",
           "summary": "3条消息 · 1份提案"
         }
-      ]
+      ],
+      "benefit": "每日晨间会议简报"
     },
     "guest": {
       "summary": "帮你写作并解决复杂问题。",
@@ -195,7 +233,8 @@
           "reply": "列表为空时除数为零。",
           "summary": "列表为空则跳过计算"
         }
-      ]
+      ],
+      "benefit": "用访客通行证体验 Claude"
     },
     "manus": {
       "summary": "分析数据并生成报告。",
@@ -215,7 +254,8 @@
           "reply": "两种商品销量上升。",
           "summary": "包 +18% · 帽子 +9%"
         }
-      ]
+      ],
+      "benefit": "将资料整理为报告"
     },
     "cue": {
       "summary": "通过已连接的应用规划行程和日程。",
@@ -235,7 +275,8 @@
           "reply": "“不用着急”用英语怎么说？",
           "summary": "提示 · Take your …"
         }
-      ]
+      ],
+      "benefit": "定制旅行日程"
     },
     "crack": {
       "summary": "和角色对话，创作自己的故事。",
@@ -255,7 +296,8 @@
           "reply": "守卫指了指西墙。",
           "summary": "新线索 · 松动的砖"
         }
-      ]
+      ],
+      "benefit": "与自创角色聊天"
     },
     "dream": {
       "summary": "用脚本和照片制作产品视频。",
@@ -275,7 +317,8 @@
           "reply": "其他镜头保持不变。",
           "summary": "镜头2 · 放大至150%"
         }
-      ]
+      ],
+      "benefit": "照片生成产品视频"
     },
     "aside": {
       "summary": "跨多个网站处理任务。",
@@ -295,7 +338,8 @@
           "reply": "在周二的记录里找到了。",
           "summary": "蘑菇烩饭 · 30分钟"
         }
-      ]
+      ],
+      "benefit": "跨标签页搜索"
     },
     "vooy": {
       "summary": "通过聊天推荐餐厅并规划路线。",
@@ -315,7 +359,8 @@
           "reply": "冷藏食品留到最后买。",
           "summary": "健身房 → 干洗店 → 超市"
         }
-      ]
+      ],
+      "benefit": "推荐地点和路线"
     },
     "keyring": {
       "summary": "帮你处理聊天中交代的日常事务。",
@@ -335,7 +380,8 @@
           "reply": "本月15日自动续订。",
           "summary": "下次扣款 · 18元"
         }
-      ]
+      ],
+      "benefit": "代拨客服电话"
     },
     "pally": {
       "summary": "在聊天应用中管理邮件和日程。",
@@ -355,7 +401,8 @@
           "reply": "已设置早间提醒。",
           "summary": "5月7日9点 · 订花"
         }
-      ]
+      ],
+      "benefit": "聊天中管理日历"
     },
     "instinct": {
       "summary": "帮你预订餐厅、查找航班和住宿。",
@@ -375,7 +422,8 @@
           "reply": "早到的航班更便宜。",
           "summary": "17:30 980元 · 19:10 1180元"
         }
-      ]
+      ],
+      "benefit": "比较航班与住宿"
     },
     "momo": {
       "summary": "由 Channel Talk 团队 Channel Corporation 开发的 AI 助手。",
@@ -395,7 +443,8 @@
           "reply": "可以这样问。",
           "summary": "“明天下午开会方便吗？”"
         }
-      ]
+      ],
+      "benefit": "免排队注册"
     },
     "bird": {
       "summary": "NAVER 的 AI 智能体，仅限年满19岁的用户。",
@@ -415,7 +464,8 @@
           "reply": "也要注意防风。",
           "summary": "雨衣 · 防水鞋"
         }
-      ]
+      ],
+      "benefit": "使用 NAVER 智能体 · 19+"
     },
     "click": {
       "summary": "Memory Labs 开发的 AI 助手。",
@@ -435,7 +485,8 @@
           "reply": "这是番茄意面的食材。",
           "summary": "意面 · 番茄 · 大蒜"
         }
-      ]
+      ],
+      "benefit": "Android 笔记摘要"
     }
   }
 }

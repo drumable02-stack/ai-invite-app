@@ -31,7 +31,7 @@ export function ServiceGrid({
     <View style={styles.grid}>
       {items.map((s) => {
         const chosen = s.id === selected?.id;
-        const fresh = s.status === "NEW";
+        const fresh = ["momo", "bird", "click"].includes(s.id);
         const name = serviceName(s, language);
         return (
           <View key={s.id} style={styles.cell}>
@@ -65,7 +65,7 @@ export function ServiceGrid({
                 {name}
               </Text>
               {fresh ? (
-                <Text style={styles.fresh}>{tr("tag")}</Text>
+                <Text style={styles.fresh}>NEW</Text>
               ) : (
                 <View
                   style={[
@@ -128,12 +128,12 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -2 },
   cell: { width: "20%", padding: 2 },
   tile: {
-    height: 88,
+    height: 79,
     alignItems: "center",
     justifyContent: "flex-start",
-    paddingTop: 14,
+    paddingTop: 12,
     paddingBottom: 6,
-    gap: 5,
+    gap: 3,
     borderRadius: 14,
     backgroundColor: c.card,
     borderWidth: 1,
@@ -146,8 +146,8 @@ const styles = StyleSheet.create({
     paddingTop: 13,
   },
   logo: {
-    width: 36,
-    height: 36,
+    width: 34,
+    height: 34,
     borderRadius: 10,
     borderColor: c.line,
     borderWidth: 1,

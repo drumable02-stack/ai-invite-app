@@ -288,45 +288,63 @@ test("PostgreSQL RPC 보호, 배정, 신고 정지 및 기록 보존", async () 
         /잘못된 링크/,
       );
     }
-    // Both new installs and upgraded DBs must allocate old, unspent Muse codes.
-    const firstMuse = (
-      await call(1, "add", "muse", { value: "MUSE_A", count: 30 })
-    ).find((t) => t.value === "MUSE_A")!;
-    await db.exec(
-      "update public.tickets set created=now()-interval '7 days' where service='muse'",
-    );
-    assert.ok(
-      (await call(2, "claim", "muse")).some(
-        (t) => t.id === firstMuse.id && t.received && t.left === 29,
-      ),
-    );
-    await db.exec(
-      "create index if not exists muse_active_created on public.tickets(created) where service='muse' and not deleted",
-    );
-    const restore = readFileSync(
-      "supabase/migrations/202612180003_restore_muse_invites.sql",
+    const upgrade102 = readFileSync(
+      "supabase/migrations/202612180004_priority_receipts_muse.sql",
       "utf8",
     );
-    await db.exec(restore);
-    await db.exec(restore);
-    assert.ok((await call(2, "list", "")).some((t) => t.value === "MUSE_A"));
+    await db.exec(upgrade102);
+    await db.exec(upgrade102);
+    const post = async (service: string, value: string) =>
+      (await call(1, "add", service, { value, count: 4 })).find(
+        (x) => x.value === value,
+      )!;
+    const first = await post("aside", "FIRST");
+    const second = await post("aside", "SECOND");
+    assert.equal(first.recent, 0);
+    await assert.rejects(call(3, "boost", second.id));
+    const raised = (await call(1, "boost", second.id)).find(
+      (x) => x.id === second.id,
+    )!;
+    assert.ok(raised.priorityUntil! > Date.now() + 23 * 3600000);
+    await assert.rejects(call(1, "boost", first.id), /DAILY_LIMIT/);
+    const shared = (await call(1, "share_bonus", second.id)).find(
+      (x) => x.id === second.id,
+    )!;
+    assert.equal(shared.priorityUntil! - raised.priorityUntil!, 12 * 3600000);
+    await assert.rejects(call(1, "share_bonus", first.id), /DAILY_LIMIT/);
+    const got = await call(2, "claim", "aside");
     assert.ok(
-      (await call(1, "list", "")).some((t) => t.id === firstMuse.id && t.mine),
+      got.some((x) => x.value === "SECOND" && x.received && x.recent === 1),
     );
-    await call(1, "add", "muse", { value: "MUSE_B", count: 1 });
+    const again = await call(2, "claim", "aside");
+    assert.ok(again.some((x) => x.value === "FIRST" && x.recent === 1));
+    const link = await call(3, "claim", "aside", { ref: first.id });
+    assert.ok(link.some((x) => x.value === "FIRST" && x.recent === 2));
+    await assert.rejects(call(3, "claim", "aside", { ref: first.id }));
     await db.exec(
-      "update public.tickets set created=now()-interval '3 days' where val='MUSE_B'",
+      "update public.receipts set claimed_at=now()-interval '25 hours'",
     );
-    const replacement = await call(2, "report", firstMuse.id, {
-      reason: "invalid",
-    });
-    assert.ok(
-      replacement.some(
-        (t) => t.received && t.value === "MUSE_B" && t.left === 0,
-      ),
+    assert.equal(
+      (await call(3, "list", "")).find((x) => x.id === first.id)?.recent,
+      0,
     );
-    await call(1, "delete", firstMuse.id);
+    const muse = await post("muse", "MUSE_A");
+    assert.ok(muse.expiresAt! > Date.now() + 47 * 3600000);
+    await call(2, "claim", "muse");
+    await db.exec(
+      "update public.tickets set created=now()-interval '48 hours' where service='muse'",
+    );
+    assert.ok(!(await call(2, "list", "")).some((t) => t.id === muse.id));
     await assert.rejects(call(3, "claim", "muse"));
+    assert.equal(
+      (
+        await db.query<{ deleted: boolean }>(
+          "select deleted from public.tickets where id=$1",
+          [muse.id],
+        )
+      ).rows[0].deleted,
+      true,
+    );
   } finally {
     await db.close();
   }
@@ -476,6 +494,7 @@ test("8개 언어의 번역 키, 문장 변수, 서비스 안내와 예시가 �
     for (const s of services) {
       const g = guideFor(s, l);
       assert.deepEqual(Object.keys(g).sort(), [
+        "benefit",
         "examples",
         "features",
         "join",
@@ -484,7 +503,9 @@ test("8개 언어의 번역 키, 문장 변수, 서비스 안내와 예시가 �
       ]);
       assert.equal(g.examples.length, 2);
       assert.ok(
-        [g.features, g.summary, g.languages, g.join].every((x) => x.trim()),
+        [g.benefit, g.features, g.summary, g.languages, g.join].every((x) =>
+          x.trim(),
+        ),
       );
       assert.equal(serviceName(s, l), l === "ko" ? s.name : s.en);
     }
@@ -598,5 +619,40 @@ test("뮤즈 안내는 가입 후 입력 시간과 사용 횟수를 표시하고
   assert.equal(
     resolveLocale("en", "pt-BR").museJoin,
     catalog.en.guides.muse.join,
+  );
+});
+
+test("우선 배정과 공유 링크 지정, 광고 조건, 만료 알림 시점", async () => {
+  const { inviteLink, routeFor } = await import("../src/links");
+  const { reminders } = await import("../src/model");
+  assert.equal(
+    routeFor(inviteLink("muse", "abc-123")),
+    "/?ai=muse&ref=abc-123",
+  );
+  assert.equal(routeFor("aiinvite:///?ai=bird"), "/?ai=bird");
+  assert.ok(needsAd("boost") && !needsAd("share_bonus"));
+  const add = { op: "add", id: "muse", count: 1 } as const;
+  let data = change([], { ...add, value: "code1" }, "a");
+  data = change(data, { ...add, value: "code2" }, "b");
+  data = change(data, { op: "boost", id: "b" }, "");
+  assert.throws(() => change(data, { op: "boost", id: "a" }, ""));
+  assert.equal(reminders(data)[0].date, data[0].expiresAt! - 6 * 3600000);
+  assert.equal(reminders(data, data[1].expiresAt!).length, 0);
+  const other = data.map((t) => ({ ...t, mine: false }));
+  assert.equal(
+    change(other, { op: "claim", id: "muse" }, "")[1].received,
+    true,
+  );
+  assert.equal(
+    change(other, { op: "claim", id: "muse", ref: "a" }, "")[0].received,
+    true,
+  );
+  assert.equal(
+    change(
+      [{ ...data[0], expiresAt: Date.now() - 1 }],
+      { op: "list", id: "" },
+      "",
+    ).length,
+    0,
   );
 });

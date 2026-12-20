@@ -362,10 +362,12 @@ function ReportButton({ id, compact }: { id: string; compact: boolean }) {
 export function Receipt({
   t,
   s,
+  featured = false,
   compact = false,
 }: {
   t: Ticket;
   s: Service;
+  featured?: boolean;
   compact?: boolean;
 }) {
   const { t: tr } = useLocale();
@@ -383,19 +385,43 @@ export function Receipt({
       {demo && !t.mine && !compact && (
         <Text style={st.sub}>{tr("demoNote")}</Text>
       )}
-      <View style={st.row}>
-        {!compact && <CopyButton value={t.value} />}
-        {url && (
+      {featured ? (
+        <View style={{ gap: 9 }}>
           <Btn
-            compact={compact}
-            title={tr("open")}
+            active
+            title={tr("launch")}
             on={() =>
               Linking.openURL(url).catch(() => setMessage(tr("openFail")))
             }
           />
-        )}
-        <ReportButton id={t.id} compact={compact} />
-      </View>
+          <Btn
+            title={tr(t.value.startsWith("https:") ? "recopy" : "recode")}
+            on={async () => {
+              const ok = await Clipboard.setStringAsync(t.value).catch(
+                () => false,
+              );
+              setMessage(tr(ok ? "copied" : "copyFail"));
+            }}
+          />
+          <View style={{ alignItems: "center" }}>
+            <ReportButton compact id={t.id} />
+          </View>
+        </View>
+      ) : (
+        <View style={st.row}>
+          {!compact && <CopyButton value={t.value} />}
+          {url && (
+            <Btn
+              compact={compact}
+              title={tr("open")}
+              on={() =>
+                Linking.openURL(url).catch(() => setMessage(tr("openFail")))
+              }
+            />
+          )}
+          <ReportButton id={t.id} compact={compact} />
+        </View>
+      )}
     </View>
   );
 }

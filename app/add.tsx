@@ -1,3 +1,5 @@
+import { router, useLocalSearchParams } from "expo-router";
+import { ShareCard } from "../src/ShareCard";
 import { useLocale } from "../src/Locale";
 import React, { useState } from "react";
 import { Text, TextInput, View, Keyboard } from "react-native";
@@ -13,6 +15,25 @@ export default function Add() {
     [n, count] = useState("1");
   const { rows, run, setMessage } = useStore();
 
+  const { ai } = useLocalSearchParams<{ ai?: string }>();
+  const [posted, show] = useState("");
+  React.useEffect(() => {
+    const item = services.find((x) => x.id === ai);
+    if (item) {
+      show("");
+      select(item);
+      router.setParams({ ai: "" });
+    }
+  }, [ai]);
+  const ticket = rows.find((x) => x.id === posted && x.mine);
+  if (ticket)
+    return (
+      <Page key="share" showDisclaimer>
+        <Text style={st.title}>{tr("posted")}</Text>
+        <ShareCard ticket={ticket} />
+        <Btn title={tr("share")} on={() => show("")} />
+      </Page>
+    );
   async function save() {
     Keyboard.dismiss();
     const value = normalizeInvite(input);
@@ -21,10 +42,14 @@ export default function Add() {
     if (!/^([1-9]|[1-4][0-9]|50)$/.test(n)) return setMessage(tr("limit"));
     if (rows.some((t) => t.service === s.id && t.value === value))
       return setMessage(tr("dup"));
-    if (await run({ op: "add", id: s.id, value, count: +n })) {
+    const next = await run({ op: "add", id: s.id, value, count: +n });
+    if (next) {
+      show(
+        next.find((x) => x.mine && x.value === value && x.service === s.id)
+          ?.id ?? "",
+      );
       set("");
       count("1");
-      setMessage(tr("posted"));
     }
   }
   return (
@@ -58,7 +83,11 @@ export default function Add() {
           />
           <Text style={st.sub}>{tr("format")}</Text>
           {s.id === "muse" && (
-            <Text style={[st.sub, { fontSize: 12 }]}>{museJoin}</Text>
+            <Text style={[st.sub, { fontSize: 12 }]}>
+              {museJoin}
+              {"\n"}
+              {tr("expiry")}
+            </Text>
           )}
         </View>
         <View style={st.row}>

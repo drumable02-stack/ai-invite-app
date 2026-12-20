@@ -1,3 +1,5 @@
+import { AppState, Platform } from "react-native";
+import { checkAlerts, permission } from "./alerts";
 import { errorKey } from "./i18n";
 import { useLocale } from "./Locale";
 import { normalizeRequest, submitAfterAd } from "./request";
@@ -14,7 +16,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { randomUUID } from "expo-crypto";
 import { createClient } from "@supabase/supabase-js";
 import { services } from "./data/services";
-import { Action, change, Ticket, needsAd } from "./model";
+import { Action, change, Ticket, needsAd, dayKey } from "./model";
 import { showAd } from "./ads";
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL,
   key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
@@ -42,13 +44,30 @@ async function sync(a: Action) {
   const s = services.find((s) => s.id === a.id);
   if (!db) {
     const name = "local:" + uuid;
+    const saved = await AsyncStorage.getItem(name);
+    const ledgerKey = name + ":priority";
+    const ledger = JSON.parse((await AsyncStorage.getItem(ledgerKey)) ?? "{}");
+    const field =
+      a.op === "boost"
+        ? "boostDay"
+        : a.op === "share_bonus"
+          ? "bonusDay"
+          : undefined;
+    if (field && ledger[field] === dayKey()) throw Error("DAILY_LIMIT");
     const rows = change(
-      localTickets(JSON.parse((await AsyncStorage.getItem(name)) ?? "[]")),
+      localTickets(JSON.parse(saved ?? "[]")),
       a,
       randomUUID(),
       s?.domains,
     );
-    if (a.op !== "list") await AsyncStorage.setItem(name, JSON.stringify(rows));
+    if (field) ledger[field] = dayKey();
+    for (const t of rows) if (t.mine) Object.assign(t, ledger);
+    const serialized = JSON.stringify(rows);
+    if (saved !== serialized)
+      await AsyncStorage.multiSet([
+        [name, serialized],
+        [ledgerKey, JSON.stringify(ledger)],
+      ]);
     return rows;
   }
   await ensureSession();
@@ -57,7 +76,7 @@ async function sync(a: Action) {
   return data as Ticket[];
 }
 function useStateStore() {
-  const { t: tr } = useLocale();
+  const { t: tr, language } = useLocale();
   const [rows, setRows] = useState<Ticket[]>([]),
     [message, setText] = useState(""),
     [busy, setBusy] = useState(false);
@@ -89,6 +108,16 @@ function useStateStore() {
         }
         const next = await sync(a);
         setRows(next);
+        if (a.op === "add" && a.id === "muse" && Platform.OS !== "web") {
+          void permission()
+            .then((ok) => {
+              if (ok) checkAlerts(next, language);
+              else setMessage(tr("alertFail"));
+            })
+            .catch(() => setMessage(tr("alertFail")));
+        } else checkAlerts(next, language);
+        if (a.op === "boost") setMessage(tr("boostDone"));
+        if (a.op === "share_bonus") setMessage(tr("bonusDone"));
         if (a.op === "set_count") setMessage(tr("changed", { n: a.count! }));
         return next;
       } catch (e) {
@@ -98,7 +127,7 @@ function useStateStore() {
         setBusy(false);
       }
     },
-    [setMessage, tr],
+    [setMessage, tr, language],
   );
   useEffect(() => {
     setMessage("");
@@ -112,9 +141,13 @@ function useStateStore() {
         refresh,
       )
       .subscribe();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") refresh();
+    });
     const timer = setInterval(refresh, db ? 15000 : 5000);
     return () => {
       clearTimeout(toast.current);
+      sub.remove();
       clearInterval(timer);
       if (channel) void channel.unsubscribe();
     };

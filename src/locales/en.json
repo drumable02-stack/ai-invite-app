@@ -114,7 +114,42 @@
     "reportReplaced": "Report received. Your new invite is ready.",
     "reportEmpty": "Report received. No invites are available right now.",
     "reportLimit": "Report received. You’ve used all 3 replacements for this service.",
-    "androidOnly": "Android only · iOS not supported"
+    "androidOnly": "Android only · iOS not supported",
+    "top": "Top 3 assistants",
+    "moreAI": "More assistants",
+    "compare": "Compare perks",
+    "compareTitle": "Compare invite benefits",
+    "guideTitle": "3 steps to get started",
+    "step1": "Watch an ad to get your {name} invite.",
+    "step3": "Accept the invite or paste the code and check that it worked.",
+    "recentClaim": "{n} claimed in 24h",
+    "closed": "Sold out",
+    "ready": "Your invite is ready",
+    "launch": "Open app",
+    "recopy": "Copy link again",
+    "recode": "Copy code again",
+    "loop": "Share your code and invite others",
+    "notify": "Notify me when available",
+    "restocked": "{name} invites are back!",
+    "alertFail": "Allow notifications in device settings.",
+    "expiry": "Posted invites are removed after 48 hours.",
+    "sixHours": "Your Muse invite expires in 6 hours.",
+    "expires": "Expires in {time}",
+    "shareTitle": "Unlock free {name} perks with my code",
+    "send": "Share with friends",
+    "bonusHint": "Share once a day for 12h of priority",
+    "channel": "Copy message and link",
+    "kakaoMsg": "Here’s your {name} invite 😊",
+    "threadsMsg": "Curious about {name}? Here’s an invite 🙌",
+    "xMsg": "Try {name} with my invite #AI",
+    "redditMsg": "[Invite] Sharing my {name} invite. Claiming requires an ad.",
+    "boost": "Watch an ad for 24h of priority",
+    "priority": "Priority active · {time}",
+    "dailyLimit": "Daily priority already used.",
+    "shareFail": "Sharing unavailable. Copy a message below.",
+    "bonusDone": "12h sharing bonus added.",
+    "boostDone": "24h priority activated.",
+    "alternate": "The shared code is unavailable. You’ll receive another invite."
   },
   "guides": {
     "pickle": {
@@ -135,7 +170,8 @@
           "reply": "Added both. Ready to pay?",
           "summary": "2 bags · $24"
         }
-      ]
+      ],
+      "benefit": "Delegate calls and bookings"
     },
     "muse": {
       "summary": "Sorts your inbox and helps book restaurants.",
@@ -155,7 +191,8 @@
           "reply": "Two models fit your budget.",
           "summary": "From $79 · 20% off"
         }
-      ]
+      ],
+      "benefit": "Manage mail and bookings"
     },
     "duet": {
       "summary": "Prepares your daily priorities and meeting notes.",
@@ -175,7 +212,8 @@
           "reply": "I gathered the latest changes.",
           "summary": "3 messages · 1 proposal"
         }
-      ]
+      ],
+      "benefit": "Morning meeting briefs"
     },
     "guest": {
       "summary": "Helps you write and solve complex problems.",
@@ -195,7 +233,8 @@
           "reply": "An empty list means division by zero.",
           "summary": "Skip the calculation if the list is empty."
         }
-      ]
+      ],
+      "benefit": "Try Claude with a guest pass"
     },
     "manus": {
       "summary": "Turns research and data into reports.",
@@ -215,7 +254,8 @@
           "reply": "Two products saw growth.",
           "summary": "Bags +18% · Hats +9%"
         }
-      ]
+      ],
+      "benefit": "Turn research into reports"
     },
     "cue": {
       "summary": "Plans trips and schedules with connected apps.",
@@ -235,7 +275,8 @@
           "reply": "How do you tell someone not to hurry?",
           "summary": "Hint · Take your …"
         }
-      ]
+      ],
+      "benefit": "Personal travel plans"
     },
     "crack": {
       "summary": "Create stories by chatting with characters.",
@@ -255,7 +296,8 @@
           "reply": "The guard points to the west wall.",
           "summary": "New clue · A loose brick"
         }
-      ]
+      ],
+      "benefit": "Chat with your own characters"
     },
     "dream": {
       "summary": "Creates product videos from scripts and photos.",
@@ -275,7 +317,8 @@
           "reply": "I left the other shots unchanged.",
           "summary": "Scene 2 · 150% zoom"
         }
-      ]
+      ],
+      "benefit": "Photos to product videos"
     },
     "aside": {
       "summary": "Completes tasks across multiple websites.",
@@ -295,7 +338,8 @@
           "reply": "Found it in Tuesday’s history.",
           "summary": "Mushroom risotto · 30 min"
         }
-      ]
+      ],
+      "benefit": "Search across tabs"
     },
     "vooy": {
       "summary": "Finds restaurants and plans routes in chat.",
@@ -315,7 +359,8 @@
           "reply": "Buy chilled groceries last.",
           "summary": "Gym → Dry cleaner → Market"
         }
-      ]
+      ],
+      "benefit": "Find places and routes"
     },
     "keyring": {
       "summary": "Handles everyday errands you send by chat.",
@@ -335,7 +380,8 @@
           "reply": "Your plan renews on the 15th.",
           "summary": "Next payment · $9.99"
         }
-      ]
+      ],
+      "benefit": "Delegate support calls"
     },
     "pally": {
       "summary": "Manages email and calendars through messaging apps.",
@@ -355,7 +401,8 @@
           "reply": "I set a morning reminder.",
           "summary": "May 7, 9 am · Order flowers"
         }
-      ]
+      ],
+      "benefit": "Manage calendars in chat"
     },
     "instinct": {
       "summary": "Books tables and helps find flights and stays.",
@@ -375,7 +422,8 @@
           "reply": "The earlier arrival costs less.",
           "summary": "5:30 pm $180 · 7:10 pm $210"
         }
-      ]
+      ],
+      "benefit": "Compare flights and stays"
     },
     "momo": {
       "summary": "An AI assistant from Channel Corporation, the team behind Channel Talk.",
@@ -395,7 +443,8 @@
           "reply": "Try this suggestion.",
           "summary": "“Could we meet tomorrow afternoon?”"
         }
-      ]
+      ],
+      "benefit": "Skip the waitlist"
     },
     "bird": {
       "summary": "NAVER’s AI agent for users aged 19 and over.",
@@ -415,7 +464,8 @@
           "reply": "Prepare for wind, too.",
           "summary": "Raincoat · Waterproof shoes"
         }
-      ]
+      ],
+      "benefit": "NAVER agent access · 19+"
     },
     "click": {
       "summary": "An AI assistant from Memory Labs.",
@@ -435,7 +485,8 @@
           "reply": "Here’s what you need for tomato pasta.",
           "summary": "Pasta · Tomatoes · Garlic"
         }
-      ]
+      ],
+      "benefit": "Note summaries on Android"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { services } from "./data/services";
-import type { Ticket } from "./model";
+import { hour, type Ticket } from "./model";
 
 // A device can claim each code only once. Split the stock across distinct codes.
 export const seed: Ticket[] = services.flatMap((s, i) => {
@@ -38,6 +38,12 @@ export function localTickets(saved: Ticket[] = []) {
         reported: old.reports > 0,
       };
     }),
-    ...saved.filter((t) => t.mine),
+    ...saved
+      .filter((t) => t.mine)
+      .map((t) =>
+        t.service === "muse" && !t.expiresAt
+          ? { ...t, expiresAt: Date.now() + 48 * hour }
+          : t,
+      ),
   ];
 }

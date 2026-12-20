@@ -114,7 +114,42 @@
     "reportReplaced": "Signalement reçu. Votre nouvelle invitation est prête.",
     "reportEmpty": "Signalement reçu. Aucune invitation disponible pour le moment.",
     "reportLimit": "Signalement reçu. Vous avez utilisé les 3 remplacements de ce service.",
-    "androidOnly": "Android uniquement · iOS non pris en charge"
+    "androidOnly": "Android uniquement · iOS non pris en charge",
+    "top": "Top 3 des IA",
+    "moreAI": "Autres assistants",
+    "compare": "Comparer les avantages",
+    "compareTitle": "Les avantages par IA",
+    "guideTitle": "Inscription en 3 étapes",
+    "step1": "Regardez une publicité pour recevoir votre invitation à {name}.",
+    "step3": "Acceptez l’invitation ou collez le code et vérifiez la confirmation.",
+    "recentClaim": "{n} bénéficiaires en 24 h",
+    "closed": "Épuisé",
+    "ready": "Votre invitation est prête",
+    "launch": "Ouvrir l’application",
+    "recopy": "Recopier le lien",
+    "recode": "Recopier le code",
+    "loop": "Publiez votre code et invitez vos proches",
+    "notify": "Me prévenir du retour des invitations",
+    "restocked": "Les invitations à {name} sont de retour !",
+    "alertFail": "Autorisez les notifications dans les réglages.",
+    "expiry": "Les invitations sont supprimées 48 h après publication.",
+    "sixHours": "Votre invitation Muse expire dans 6 h.",
+    "expires": "Expiration dans {time}",
+    "shareTitle": "Profitez des avantages gratuits de {name} avec mon code",
+    "send": "Partager avec des amis",
+    "bonusHint": "Partagez une fois par jour pour 12 h de priorité",
+    "channel": "Copier le texte et le lien",
+    "kakaoMsg": "Voici ton invitation à {name} 😊",
+    "threadsMsg": "Envie de tester {name} ? Voici une invitation 🙌",
+    "xMsg": "Invitation à {name} #IA",
+    "redditMsg": "[Invitation] Mon lien pour {name}. Une publicité est requise.",
+    "boost": "Voir une pub pour 24 h de priorité",
+    "priority": "Priorité active · {time}",
+    "dailyLimit": "Priorité du jour utilisée.",
+    "shareFail": "Partage indisponible. Copiez le texte ci-dessous.",
+    "bonusDone": "Bonus de 12 h obtenu.",
+    "boostDone": "Priorité de 24 h activée.",
+    "alternate": "Le code partagé est indisponible. Vous recevrez une autre invitation."
   },
   "guides": {
     "pickle": {
@@ -135,7 +170,8 @@
           "reply": "Les deux sont au panier. On paie ?",
           "summary": "2 paquets · 24 €"
         }
-      ]
+      ],
+      "benefit": "Déléguez appels et réservations"
     },
     "muse": {
       "summary": "Trie les e-mails et aide à réserver une table.",
@@ -155,7 +191,8 @@
           "reply": "Deux modèles respectent votre budget.",
           "summary": "Dès 79 € · 20 % de remise"
         }
-      ]
+      ],
+      "benefit": "Gérez mails et réservations"
     },
     "duet": {
       "summary": "Prépare les priorités du jour et les réunions.",
@@ -175,7 +212,8 @@
           "reply": "J’ai regroupé les changements récents.",
           "summary": "3 messages · 1 proposition"
         }
-      ]
+      ],
+      "benefit": "Briefing du matin"
     },
     "guest": {
       "summary": "Aide à rédiger et à résoudre des problèmes complexes.",
@@ -195,7 +233,8 @@
           "reply": "Une liste vide entraîne une division par zéro.",
           "summary": "Évitez le calcul si la liste est vide."
         }
-      ]
+      ],
+      "benefit": "Testez Claude en invité"
     },
     "manus": {
       "summary": "Analyse les données et crée des rapports.",
@@ -215,7 +254,8 @@
           "reply": "Deux produits progressent.",
           "summary": "Sacs +18 % · Chapeaux +9 %"
         }
-      ]
+      ],
+      "benefit": "Des données aux rapports"
     },
     "cue": {
       "summary": "Organise voyages et horaires avec vos applis connectées.",
@@ -235,7 +275,8 @@
           "reply": "Comment dire « prends ton temps » en anglais ?",
           "summary": "Indice · Take your …"
         }
-      ]
+      ],
+      "benefit": "Voyages sur mesure"
     },
     "crack": {
       "summary": "Créez des histoires en discutant avec des personnages.",
@@ -255,7 +296,8 @@
           "reply": "Le garde désigne le mur ouest.",
           "summary": "Nouvel indice · Une brique descellée"
         }
-      ]
+      ],
+      "benefit": "Créez vos personnages"
     },
     "dream": {
       "summary": "Crée des vidéos de produits à partir de textes et de photos.",
@@ -275,7 +317,8 @@
           "reply": "Les autres plans restent inchangés.",
           "summary": "Scène 2 · Zoom à 150 %"
         }
-      ]
+      ],
+      "benefit": "Des photos aux vidéos produit"
     },
     "aside": {
       "summary": "Effectue des tâches sur plusieurs sites.",
@@ -295,7 +338,8 @@
           "reply": "La recette était dans l’historique de mardi.",
           "summary": "Risotto aux champignons · 30 min"
         }
-      ]
+      ],
+      "benefit": "Recherche entre onglets"
     },
     "vooy": {
       "summary": "Trouve des restaurants et prépare vos trajets par chat.",
@@ -315,7 +359,8 @@
           "reply": "Gardez les produits frais pour la fin.",
           "summary": "Salle de sport → Pressing → Marché"
         }
-      ]
+      ],
+      "benefit": "Lieux et trajets adaptés"
     },
     "keyring": {
       "summary": "Gère les tâches que vous lui confiez par message.",
@@ -335,7 +380,8 @@
           "reply": "Le renouvellement est prévu le 15 du mois.",
           "summary": "Prochain débit · 9,99 €"
         }
-      ]
+      ],
+      "benefit": "Déléguez les appels au SAV"
     },
     "pally": {
       "summary": "Gère e-mails et agenda par messagerie.",
@@ -355,7 +401,8 @@
           "reply": "Le rappel est prévu le matin.",
           "summary": "7 mai, 9 h · Commander les fleurs"
         }
-      ]
+      ],
+      "benefit": "Agenda par messagerie"
     },
     "instinct": {
       "summary": "Réserve des tables et cherche vols et hébergements.",
@@ -375,7 +422,8 @@
           "reply": "Le vol qui arrive plus tôt coûte moins cher.",
           "summary": "17 h 30 180 € · 19 h 10 210 €"
         }
-      ]
+      ],
+      "benefit": "Comparez vols et hôtels"
     },
     "momo": {
       "summary": "Assistant IA de Channel Corporation, l’équipe de Channel Talk.",
@@ -395,7 +443,8 @@
           "reply": "Voici une proposition.",
           "summary": "« Pourrions-nous nous voir demain après-midi ? »"
         }
-      ]
+      ],
+      "benefit": "Accès sans attente"
     },
     "bird": {
       "summary": "Agent IA de NAVER pour les personnes de 19 ans et plus.",
@@ -415,7 +464,8 @@
           "reply": "Pensez aussi au vent.",
           "summary": "Imperméable · Chaussures étanches"
         }
-      ]
+      ],
+      "benefit": "Accès à NAVER · 19+"
     },
     "click": {
       "summary": "Assistant IA de Memory Labs.",
@@ -435,7 +485,8 @@
           "reply": "Voici de quoi faire des pâtes à la tomate.",
           "summary": "Pâtes · Tomates · Ail"
         }
-      ]
+      ],
+      "benefit": "Résumés sur Android"
     }
   }
 }

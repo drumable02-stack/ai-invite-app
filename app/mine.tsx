@@ -1,3 +1,4 @@
+import { ShareCard, remaining } from "../src/ShareCard";
 import { useLocale } from "../src/Locale";
 import React, { useState } from "react";
 import {
@@ -12,7 +13,7 @@ import { Page, Btn, CodeLine, Receipt, c, st } from "../src/ui";
 import { services, Service, serviceName } from "../src/data/services";
 import { logos } from "../src/logos";
 import { demo } from "../src/ads";
-import { Ticket } from "../src/model";
+import { Ticket, dayKey } from "../src/model";
 import { useStore } from "../src/store";
 
 function Identity({ s, children }: { s: Service; children?: React.ReactNode }) {
@@ -59,6 +60,7 @@ function Step({
 function Registered({ t }: { t: Ticket }) {
   const { t: tr, language } = useLocale();
   const { run, setMessage } = useStore();
+  const [sharing, expand] = useState(false);
   const [draft, set] = useState<number>(),
     [confirm, ask] = useState(false);
   const { id, total, left, paused } = t;
@@ -80,6 +82,18 @@ function Registered({ t }: { t: Ticket }) {
       <Identity s={s}>
         <Text style={[styles.badge, { color, backgroundColor }]}>{status}</Text>
       </Identity>
+      {t.expiresAt && (
+        <Text style={st.badge}>
+          {tr("expires", { time: remaining(t.expiresAt) })}
+        </Text>
+      )}
+      {t.priorityUntil && t.priorityUntil > Date.now() ? (
+        <Text style={st.badge}>
+          {tr("priority", {
+            time: remaining(Math.min(t.priorityUntil, t.expiresAt ?? Infinity)),
+          })}
+        </Text>
+      ) : null}
       <CodeLine value={t.value} />
       <Text style={styles.small}>{tr("left", { total, left })}</Text>
       <View style={styles.row}>
@@ -171,6 +185,26 @@ function Registered({ t }: { t: Ticket }) {
           )}
           <Btn compact title={tr("delete")} on={() => ask(true)} />
         </View>
+      )}
+      {!blocked && !paused && left > 0 && (
+        <>
+          <Btn
+            compact
+            title={tr(sharing ? "close" : "send")}
+            on={() => expand(!sharing)}
+          />
+          {sharing ? (
+            <ShareCard ticket={t} />
+          ) : (
+            <Btn
+              compact
+              active={t.boostDay !== dayKey()}
+              disabled={t.boostDay === dayKey()}
+              title={tr(t.boostDay === dayKey() ? "dailyLimit" : "boost")}
+              on={() => run({ op: "boost", id })}
+            />
+          )}
+        </>
       )}
     </View>
   );
