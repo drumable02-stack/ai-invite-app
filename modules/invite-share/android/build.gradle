@@ -4,6 +4,16 @@ plugins {
 }
 group = 'expo.modules.invites'
 version = '1.0.0'
+
 android {
   namespace "expo.modules.invites"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+expoModule {
+  // Local app module: not published to Maven/npm.
+  canBePublished false
 }
