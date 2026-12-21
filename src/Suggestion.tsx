@@ -54,7 +54,7 @@ export function Suggestion({ close }: { close: () => void }) {
         style={{
           flex: 1,
           justifyContent: "flex-end",
-          backgroundColor: "#191F2866",
+          backgroundColor: "#1F1C1866",
         }}
       >
         <Pressable
@@ -125,7 +125,7 @@ export function Suggestion({ close }: { close: () => void }) {
             )}
             {busy ? (
               <View style={[st.row, { justifyContent: "center", height: 46 }]}>
-                <ActivityIndicator color={c.blue} />
+                <ActivityIndicator color={c.coral} />
                 <Text style={st.text}>{tr("sending")}</Text>
               </View>
             ) : (

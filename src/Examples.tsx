@@ -43,7 +43,7 @@ export function Examples({ service }: { service: Service }) {
           <Ionicons
             name={page ? "chevron-back-circle" : "chevron-forward-circle"}
             size={23}
-            color={c.blue}
+            color={c.coral}
           />
         </Pressable>
       </View>
@@ -89,8 +89,8 @@ function PhoneCard({
   second: boolean;
 }) {
   const { language, t } = useLocale();
-  const accent = second ? "#4B54C8" : "#087956";
-  const tint = second ? "#F0F0FF" : "#E6F9F0";
+  const accent = second ? "#AC4228" : "#087956";
+  const tint = second ? "#FFF4EB" : "#E6F9F0";
   return (
     <View
       style={{
@@ -98,7 +98,7 @@ function PhoneCard({
         paddingHorizontal: 12,
         paddingVertical: 16,
         borderRadius: 18,
-        backgroundColor: second ? "#E7E7FF" : "#D6F7E6",
+        backgroundColor: second ? "#FFE4D3" : "#D6F7E6",
         gap: 12,
       }}
     >

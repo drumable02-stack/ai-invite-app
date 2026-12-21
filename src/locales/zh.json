@@ -149,7 +149,13 @@
     "shareFail": "无法分享，请复制下方文案。",
     "bonusDone": "已获12小时分享奖励。",
     "boostDone": "已开启24小时优先展示。",
-    "alternate": "分享的邀请码不可用，将为你分配其他邀请。"
+    "alternate": "分享的邀请码不可用，将为你分配其他邀请。",
+    "homeTab": "首页",
+    "addTab": "发布",
+    "subtitle": "AI 邀请码合集",
+    "recommended": "推荐邀请",
+    "confirmed": "已有人领取",
+    "take": "领取"
   },
   "guides": {
     "pickle": {

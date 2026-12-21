@@ -149,7 +149,13 @@
     "shareFail": "Teilen nicht möglich. Kopiere den Text unten.",
     "bonusDone": "12 Std. Bonus erhalten.",
     "boostDone": "24 Std. Vorrang aktiviert.",
-    "alternate": "Der geteilte Code ist nicht verfügbar. Du erhältst eine andere Einladung."
+    "alternate": "Der geteilte Code ist nicht verfügbar. Du erhältst eine andere Einladung.",
+    "homeTab": "Start",
+    "addTab": "Teilen",
+    "subtitle": "KI-Codes im Überblick",
+    "recommended": "Empfehlungen",
+    "confirmed": "Abgeholt",
+    "take": "Holen"
   },
   "guides": {
     "pickle": {

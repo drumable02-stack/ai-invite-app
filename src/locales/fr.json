@@ -149,7 +149,13 @@
     "shareFail": "Partage indisponible. Copiez le texte ci-dessous.",
     "bonusDone": "Bonus de 12 h obtenu.",
     "boostDone": "Priorité de 24 h activée.",
-    "alternate": "Le code partagé est indisponible. Vous recevrez une autre invitation."
+    "alternate": "Le code partagé est indisponible. Vous recevrez une autre invitation.",
+    "homeTab": "Accueil",
+    "addTab": "Publier",
+    "subtitle": "Invitations IA",
+    "recommended": "Invitations suggérées",
+    "confirmed": "Reçue",
+    "take": "Recevoir"
   },
   "guides": {
     "pickle": {

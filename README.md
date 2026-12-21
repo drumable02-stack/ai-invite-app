@@ -1,6 +1,6 @@
 # 초대장모아 - AI비서 초대코드
 
-Expo SDK 54 · Android com.foreston.aiinvite · 1.0.2 (versionCode 3)
+Expo SDK 54 · Android com.foreston.aiinvite · 1.0.3 (versionCode 4)
 
 ## 시작
 

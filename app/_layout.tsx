@@ -4,7 +4,7 @@ import { Banner } from "../src/ads";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import React from "react";
 import { Tabs } from "expo-router";
-import Ionicons from "@expo/vector-icons/Ionicons";
+import Icons from "@expo/vector-icons/MaterialCommunityIcons";
 import { StatusBar } from "expo-status-bar";
 import { Provider } from "../src/store";
 import { c } from "../src/ui";
@@ -27,31 +27,62 @@ function Navigation() {
             screenOptions={{
               headerShown: false,
               tabBarLabelStyle: { fontSize: 11, lineHeight: 16, flexShrink: 1 },
-              tabBarActiveTintColor: c.blue,
+              tabBarActiveTintColor: c.coral,
               tabBarInactiveTintColor: c.muted,
               tabBarStyle: {
                 height: 62,
                 paddingBottom: 4,
                 paddingTop: 2,
                 backgroundColor: c.card,
-                borderTopColor: c.line,
+                borderTopColor: "#EAE2D8",
+                borderTopWidth: 1,
               },
             }}
           >
-            {(["search", "add-circle-outline", "person-outline"] as const).map(
-              (icon, i) => (
-                <Tabs.Screen
-                  key={icon}
-                  name={["index", "add", "mine"][i]}
-                  options={{
-                    title: [tr("get"), tr("share"), tr("mine")][i],
-                    tabBarIcon: ({ color }) => (
-                      <Ionicons name={icon} color={color} size={22} />
-                    ),
-                  }}
-                />
-              ),
-            )}
+            {(
+              [
+                "ticket-confirmation-outline",
+                "plus-box-outline",
+                "ticket-account",
+              ] as const
+            ).map((icon, i) => (
+              <Tabs.Screen
+                key={icon}
+                name={["index", "add", "mine"][i]}
+                options={{
+                  title: [tr("homeTab"), tr("addTab"), tr("mine")][i],
+                  tabBarIcon: ({ color, focused }) => (
+                    <View
+                      style={{
+                        alignItems: "center",
+                        width: 48,
+                        height: 34,
+                        justifyContent: "center",
+                      }}
+                    >
+                      {focused && (
+                        <View
+                          style={{
+                            position: "absolute",
+                            top: -3,
+                            width: 34,
+                            height: 4,
+                            borderBottomLeftRadius: 4,
+                            borderBottomRightRadius: 4,
+                            backgroundColor: c.coral,
+                          }}
+                        />
+                      )}
+                      <Icons
+                        name={focused ? "ticket-confirmation" : icon}
+                        color={color}
+                        size={25}
+                      />
+                    </View>
+                  ),
+                }}
+              />
+            ))}
           </Tabs>
         </View>
         <View style={{ paddingBottom: bottom, backgroundColor: c.card }}>

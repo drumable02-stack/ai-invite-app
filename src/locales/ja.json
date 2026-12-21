@@ -149,7 +149,13 @@
     "shareFail": "共有できません。下の文をコピーしてください。",
     "bonusDone": "12時間の特典を獲得しました。",
     "boostDone": "24時間の優先表示を開始しました。",
-    "alternate": "共有されたコードは利用できないため、別の招待をお渡しします。"
+    "alternate": "共有されたコードは利用できないため、別の招待をお渡しします。",
+    "homeTab": "ホーム",
+    "addTab": "登録",
+    "subtitle": "AI招待コード一覧",
+    "recommended": "おすすめの招待",
+    "confirmed": "受取実績あり",
+    "take": "受取"
   },
   "guides": {
     "pickle": {

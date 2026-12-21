@@ -149,7 +149,13 @@
     "shareFail": "No se puede compartir. Copia el texto.",
     "bonusDone": "Has ganado 12 h de prioridad.",
     "boostDone": "Prioridad de 24 h activada.",
-    "alternate": "El código compartido no está disponible. Recibirás otra invitación."
+    "alternate": "El código compartido no está disponible. Recibirás otra invitación.",
+    "homeTab": "Inicio",
+    "addTab": "Publicar",
+    "subtitle": "Invitaciones para IA",
+    "recommended": "Recomendaciones",
+    "confirmed": "Recibida",
+    "take": "Obtener"
   },
   "guides": {
     "pickle": {

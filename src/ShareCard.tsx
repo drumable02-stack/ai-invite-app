@@ -1,3 +1,4 @@
+import { TicketStub, Perforation } from "./TicketStub";
 import React from "react";
 import { Image, Platform, Pressable, Share, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -55,10 +56,10 @@ export function ShareCard({ ticket }: { ticket: Ticket }) {
     }
   }
   return (
-    <View style={[st.card, { padding: 15, gap: 13 }]}>
+    <TicketStub style={{ padding: 15, gap: 13 }}>
       <View
         style={{
-          backgroundColor: "#E9F2FF",
+          backgroundColor: "#FFF4EB",
           borderRadius: 18,
           padding: 18,
           gap: 11,
@@ -74,13 +75,13 @@ export function ShareCard({ ticket }: { ticket: Ticket }) {
             textAlign: "center",
             fontSize: 19,
             fontWeight: "800",
-            color: "#163765",
+            color: "#1F1C18",
           }}
         >
           {title}
         </Text>
         <Text
-          style={{ color: "#305B9C", fontSize: 12, textAlign: "center" }}
+          style={{ color: "#6E655B", fontSize: 12, textAlign: "center" }}
           numberOfLines={1}
         >
           {url}
@@ -91,6 +92,7 @@ export function ShareCard({ ticket }: { ticket: Ticket }) {
           {t("expires", { time: remaining(ticket.expiresAt!) })}
         </Text>
       )}
+      <Perforation />
       <Btn active title={t("send")} on={share} />
       <Text style={[st.sub, { textAlign: "center" }]}>
         {t(bonus ? "bonusDone" : "bonusHint")}
@@ -145,6 +147,6 @@ export function ShareCard({ ticket }: { ticket: Ticket }) {
         title={t(boosted ? "dailyLimit" : "boost")}
         on={() => run({ op: "boost", id: ticket.id })}
       />
-    </View>
+    </TicketStub>
   );
 }

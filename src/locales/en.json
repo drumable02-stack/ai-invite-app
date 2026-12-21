@@ -149,7 +149,13 @@
     "shareFail": "Sharing unavailable. Copy a message below.",
     "bonusDone": "12h sharing bonus added.",
     "boostDone": "24h priority activated.",
-    "alternate": "The shared code is unavailable. You’ll receive another invite."
+    "alternate": "The shared code is unavailable. You’ll receive another invite.",
+    "homeTab": "Home",
+    "addTab": "Post",
+    "subtitle": "AI invites in one place",
+    "recommended": "Recommended invites",
+    "confirmed": "Claimed",
+    "take": "Get"
   },
   "guides": {
     "pickle": {

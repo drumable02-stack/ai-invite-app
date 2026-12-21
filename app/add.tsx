@@ -1,3 +1,4 @@
+import { TicketStub, Perforation } from "../src/TicketStub";
 import { router, useLocalSearchParams } from "expo-router";
 import { ShareCard } from "../src/ShareCard";
 import { useLocale } from "../src/Locale";
@@ -62,7 +63,7 @@ export default function Add() {
           select(item);
         }}
       />
-      <View style={[st.card, { padding: 16, gap: 12 }]}>
+      <TicketStub style={{ padding: 14, gap: 8 }}>
         <Text style={st.title}>
           {tr("addTitle", { name: serviceName(s, language) })}
         </Text>
@@ -70,8 +71,8 @@ export default function Add() {
           <Text style={[st.sub, { color: c.red }]}>{tr("androidOnly")}</Text>
         )}
         <View style={{ gap: 8 }}>
-          <Text style={st.text}>{tr("codeLink")}</Text>
           <TextInput
+            accessibilityLabel={tr("codeLink")}
             multiline
             style={[st.input, { maxHeight: 120 }]}
             placeholder={tr("paste")}
@@ -90,6 +91,7 @@ export default function Add() {
             </Text>
           )}
         </View>
+        <Perforation />
         <View style={st.row}>
           <View style={{ flex: 1 }}>
             <Text style={st.text}>{tr("count")}</Text>
@@ -111,7 +113,7 @@ export default function Add() {
           />
         </View>
         <Btn active title={tr("post")} on={save} />
-      </View>
+      </TicketStub>
     </Page>
   );
 }

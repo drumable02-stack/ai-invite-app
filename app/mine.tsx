@@ -1,3 +1,4 @@
+import { TicketStub, Perforation } from "../src/TicketStub";
 import { ShareCard, remaining } from "../src/ShareCard";
 import { useLocale } from "../src/Locale";
 import React, { useState } from "react";
@@ -74,16 +75,21 @@ function Registered({ t }: { t: Ticket }) {
     : paused
       ? [tr("paused"), "#8B5500", "#FFF4D9"]
       : left === 0
-        ? [tr("done"), "#185DB8", c.tint]
-        : [tr("sharing"), "#007A50", "#DFF9ED"];
+        ? [tr("done"), "#AF4026", c.tint]
+        : [tr("sharing"), "#1B7F5C", "#EFF9F5"];
   const s = services.find((x) => x.id === t.service)!;
   return (
-    <View style={styles.card}>
+    <TicketStub style={{ gap: 8 }}>
       <Identity s={s}>
         <Text style={[styles.badge, { color, backgroundColor }]}>{status}</Text>
       </Identity>
       {t.expiresAt && (
-        <Text style={st.badge}>
+        <Text
+          style={[
+            st.badge,
+            { backgroundColor: c.amber, color: c.ink, alignSelf: "flex-start" },
+          ]}
+        >
           {tr("expires", { time: remaining(t.expiresAt) })}
         </Text>
       )}
@@ -120,6 +126,7 @@ function Registered({ t }: { t: Ticket }) {
           )}
         </Text>
       </View>
+      <Perforation />
       {confirm ? (
         <View style={styles.row}>
           <Text style={[styles.small, { flex: 1 }]}>{tr("ask")}</Text>
@@ -206,7 +213,7 @@ function Registered({ t }: { t: Ticket }) {
           )}
         </>
       )}
-    </View>
+    </TicketStub>
   );
 }
 export default function Mine() {
@@ -226,7 +233,7 @@ export default function Mine() {
           style={{
             textAlign: "center",
             fontSize: width < 360 ? 10.5 : 12,
-            color: "#465369",
+            color: "#6E655B",
           }}
         >
           {tr("statistics", {
@@ -257,10 +264,11 @@ export default function Mine() {
       {received.map((t) => {
         const s = services.find((x) => x.id === t.service)!;
         return (
-          <View key={t.id} style={styles.card}>
+          <TicketStub key={t.id} paper={c.softMint}>
             <Identity s={s} />
+            <Perforation />
             <Receipt compact s={s} t={t} />
-          </View>
+          </TicketStub>
         );
       })}
     </Page>

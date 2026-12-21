@@ -3,15 +3,15 @@
     "name": "AI Invite",
     "slug": "ai-invite",
     "scheme": "aiinvite",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "android": {
       "package": "com.foreston.aiinvite",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
-        "backgroundColor": "#F2F4F6"
+        "backgroundColor": "#FAF7F2"
       },
       "intentFilters": [
         {

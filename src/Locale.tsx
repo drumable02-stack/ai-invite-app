@@ -78,7 +78,7 @@ export function LanguageButton() {
         }}
       >
         <Text style={{ color: c.ink, fontWeight: "600", fontSize: 12 }}>
-          🌐 {language.toUpperCase()}
+          {language.toUpperCase()}
         </Text>
       </Pressable>
       <Modal
@@ -128,12 +128,12 @@ export function LanguageButton() {
                     style={{
                       fontSize: 16,
                       fontWeight: "500",
-                      color: l === language ? c.blue : c.ink,
+                      color: l === language ? c.rust : c.ink,
                     }}
                   >
                     {languageNames[l]}
                   </Text>
-                  <Text style={{ color: l === language ? c.blue : c.muted }}>
+                  <Text style={{ color: l === language ? c.rust : c.muted }}>
                     {l === language ? "✓" : l.toUpperCase()}
                   </Text>
                 </Pressable>
@@ -151,12 +151,12 @@ const styles = StyleSheet.create({
     borderColor: c.line,
     borderWidth: 1,
     paddingHorizontal: 8,
-    paddingVertical: 7,
-    borderRadius: 12,
+    paddingVertical: 9,
+    borderRadius: 20,
   },
   overlay: {
     flex: 1,
-    backgroundColor: "#191F2866",
+    backgroundColor: "#1F1C1866",
     alignItems: "center",
     justifyContent: "center",
     padding: 24,

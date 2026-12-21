@@ -19,8 +19,8 @@
           15px/1.5 system-ui,
           -apple-system,
           sans-serif;
-        color: #15243c;
-        background: #f4f7fb;
+        color: #1F1C18;
+        background: #FAF7F2;
         word-break: keep-all;
       }
       main {
@@ -40,33 +40,36 @@
         font-weight: 800;
         letter-spacing: -0.5px;
       }
-      header img {
-        width: 34px;
-        border-radius: 11px;
-      }
+      .ticket {width:32px;height:21px;transform:rotate(-42deg);background:#FF6B4A;border-radius:4px;position:relative;display:grid;place-items:center;}
+      .ticket:after {content:"";height:100%;border-left:2px dashed white}
+      .ticket:before {content:"";position:absolute;inset:0;background:radial-gradient(circle at left,#FAF7F2 3px,transparent 3.5px),radial-gradient(circle at right,#FAF7F2 3px,transparent 3.5px)}
+      .tear {border-top:1.5px dashed #D9B99D;position:relative;margin-top:16px}
+      .tear:before,.tear:after {content:"";position:absolute;top:-12px;width:22px;height:22px;border:1px solid #E9CEB6;background:#FAF7F2;border-radius:50%}
+      .tear:before {left:-36px}.tear:after {right:-36px}
+      small {display:inline-block;padding:4px 10px;border-radius:20px;background:#FFE1CF}
       button {
         font: 600 13px system-ui;
         cursor: pointer;
-        border: 1px solid #dce5ef;
+        border: 1px solid #E9E1D6;
         background: white;
         border-radius: 24px;
         padding: 8px 14px;
         margin-left: auto;
-        color: #325281;
+        color: #1F1C18;
       }
       section {
         border-radius: 26px;
-        padding: 21px 22px;
-        background:
-          radial-gradient(ellipse at right bottom, #549efa, transparent 60%),
-          #1361e9;
-        color: white;
+        padding: 17px 22px;
+        background: #FFF4EB;
+        border: 1px solid #E9CEB6;
+        position:relative;
+        overflow:hidden;
       }
       small {
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.08em;
-        color: #d7eaff;
+        color: #AD4128;
       }
       h1 {
         font-size: clamp(30px, 6vw, 50px);
@@ -76,7 +79,7 @@
       }
       p {
         margin: 0;
-        color: #edf5ff;
+        color: #6E655B;
         font-size: 14px;
       }
       a {
@@ -86,20 +89,19 @@
       .cta {
         display: block;
         text-align: center;
-        background: white;
-        color: #1256cc;
-        border-radius: 15px;
+        background:#1F1C18;color:white;
+        border-radius: 24px;
         padding: 13px 10px;
-        margin: 20px 0 8px;
+        margin: 12px 0 8px;
         font-weight: 750;
       }
       .cta[hidden] {
         display: none;
       }
       #launch {
-        background: #13223c;
+        background: #1B7F5C;
         color: white;
-        margin-bottom: -10px;
+        margin-bottom:0;
       }
       #notice {
         text-align: center;
@@ -108,7 +110,7 @@
       h2 {
         font-size: 19px;
         letter-spacing: -0.45px;
-        margin: 23px 0 12px;
+        margin: 17px 0 10px;
       }
       #grid {
         display: grid;
@@ -121,32 +123,32 @@
         align-items: center;
         text-align: center;
         justify-content: center;
-        border-radius: 15px;
+        border-radius: 16px;
         background: white;
         gap: 5px;
-        min-height: 76px;
+        min-height: 72px;
         padding: 6px 2px;
         font-weight: 650;
         font-size: 11px;
         line-height: 1.2;
-        border: 1px solid #e9eef6;
+        border: 1px solid #E9E1D6;
         overflow-wrap: anywhere;
       }
       #grid img {
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        border: 1px solid #edf1f6;
+        border: 1px solid #E9E1D6;
       }
       #grid a:hover,
       #grid a[aria-current] {
-        border-color: #3182f6;
-        color: #175dec;
-        background: #ebf4ff;
+        border-color: #FF6B4A;
+        color: #A6381C;
+        background: #FFF4EB;
       }
       footer {
         padding: 14px 0 20px;
-        color: #64748b;
+        color: #6E655B;
         font-size: 12px;
         text-align: center;
       }
@@ -173,13 +175,13 @@
   <body>
     <main>
       <header>
-        <img src="app.png" alt="" /><span id="brand">AI Invite</span
+        <span class="ticket" aria-hidden="true"></span><span id="brand">AI Invite</span
         ><button id="locale">한국어</button>
       </header>
       <section>
         <small>AI INVITE　 /　 ANDROID</small>
         <h1 id="headline"></h1>
-        <p id="copy"></p>
+        <p id="copy"></p><div class="tear"></div>
         <a class="cta" id="launch" hidden></a>
         <a
           class="cta"

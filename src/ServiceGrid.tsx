@@ -59,21 +59,23 @@ export function ServiceGrid({
                   textAlign: "center",
                   lineHeight: 13,
                   fontWeight: chosen ? "700" : "500",
-                  color: chosen ? "#155CC3" : c.ink,
+                  color: chosen ? "#AF4026" : c.ink,
                 }}
               >
-                {name}
+                {language === "ko"
+                  ? ((
+                      {
+                        guest: "게스트패스",
+                        duet: "듀엣",
+                        muse: "뮤즈",
+                        bird: "버드",
+                        momo: "모모 AI",
+                      } as Record<string, string>
+                    )[s.id] ?? name)
+                  : name}
               </Text>
-              {fresh ? (
-                <Text style={styles.fresh}>NEW</Text>
-              ) : (
-                <View
-                  style={[
-                    styles.dot,
-                    active && !active(s) && { backgroundColor: c.line },
-                  ]}
-                />
-              )}
+              {fresh && <Text style={styles.fresh}>NEW</Text>}
+              {active?.(s) && !chosen && <View style={styles.dot} />}
               {chosen && <Text style={styles.check}>✓</Text>}
             </Pressable>
           </View>
@@ -88,7 +90,7 @@ export function ServiceGrid({
             styles.tile,
             {
               borderStyle: "dashed",
-              borderColor: "#CBD5E1",
+              borderColor: "#CEBFAF",
               backgroundColor: pressed ? c.tint : c.card,
             },
           ]}
@@ -98,8 +100,8 @@ export function ServiceGrid({
               color: c.muted,
               fontSize: 23,
               fontWeight: "700",
-              width: 34,
-              lineHeight: 34,
+              width: 29,
+              lineHeight: 29,
               borderRadius: 17,
               textAlign: "center",
               backgroundColor: c.bg,
@@ -112,7 +114,7 @@ export function ServiceGrid({
             style={{
               fontSize: width < 350 ? 9 : 10,
               textAlign: "center",
-              color: "#475569",
+              color: "#6E655B",
               fontWeight: "600",
             }}
           >
@@ -125,29 +127,29 @@ export function ServiceGrid({
   );
 }
 const styles = StyleSheet.create({
-  grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -2 },
-  cell: { width: "20%", padding: 2 },
+  grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -3 },
+  cell: { width: "20%", padding: 3 },
   tile: {
-    height: 79,
+    height: 71,
     alignItems: "center",
     justifyContent: "flex-start",
-    paddingTop: 12,
+    paddingTop: 11,
     paddingBottom: 6,
     gap: 3,
-    borderRadius: 14,
+    borderRadius: 16,
     backgroundColor: c.card,
     borderWidth: 1,
     borderColor: c.line,
   },
   selected: {
-    backgroundColor: "#EFF6FF",
-    borderColor: c.blue,
+    backgroundColor: "#FFF4EB",
+    borderColor: c.coral,
     borderWidth: 2,
-    paddingTop: 13,
+    paddingTop: 10,
   },
   logo: {
-    width: 34,
-    height: 34,
+    width: 29,
+    height: 29,
     borderRadius: 10,
     borderColor: c.line,
     borderWidth: 1,
@@ -159,8 +161,8 @@ const styles = StyleSheet.create({
     left: 3,
     fontSize: 8,
     fontWeight: "800",
-    color: "#007D50",
-    backgroundColor: "#DAF9EB",
+    color: "#A03920",
+    backgroundColor: "#FFE9DA",
     borderRadius: 5,
     paddingHorizontal: 3,
     lineHeight: 12,
@@ -168,9 +170,11 @@ const styles = StyleSheet.create({
   dot: {
     position: "absolute",
     top: 5,
-    left: 6,
-    width: 7,
-    height: 7,
+    right: 5,
+    width: 10,
+    height: 10,
+    borderWidth: 2,
+    borderColor: "#D5F3E6",
     borderRadius: 5,
     backgroundColor: c.mint,
   },
@@ -184,7 +188,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
     borderRadius: 8,
     color: c.card,
-    backgroundColor: c.blue,
+    backgroundColor: c.coral,
     fontSize: 11,
     fontWeight: "800",
   },

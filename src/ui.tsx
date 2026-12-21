@@ -1,3 +1,5 @@
+import { router } from "expo-router";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useLocale, LanguageButton } from "./Locale";
 import { useIsFocused } from "@react-navigation/native";
 import React from "react";
@@ -33,23 +35,27 @@ export const st = StyleSheet.create({
     padding: 20,
     gap: 16,
     borderRadius: 20,
+    borderWidth: 1,
+    borderColor: c.line,
     backgroundColor: c.card,
-    boxShadow: "0 3px 12px rgba(25,31,40,0.045)",
+    boxShadow: "0 2px 7px rgba(55,34,12,0.03)",
   },
   input: {
     backgroundColor: c.bg,
+    borderWidth: 1,
+    borderColor: c.line,
     padding: 15,
     borderRadius: 14,
     color: c.ink,
     fontSize: 16,
   },
-  title: { color: c.ink, fontWeight: "700", fontSize: 18 },
+  title: { color: c.ink, fontWeight: "800", fontSize: 18 },
   sub: { color: c.muted, fontSize: 13, lineHeight: 19 },
   text: { color: c.ink, fontSize: 15, lineHeight: 22 },
   badge: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#1763C3",
+    color: "#A4371D",
     backgroundColor: c.tint,
     paddingHorizontal: 10,
     paddingVertical: 6,
@@ -81,8 +87,8 @@ export function Btn({
         maxWidth: "100%",
         paddingHorizontal: compact ? 8 : 13,
         paddingVertical: compact ? 8 : 13,
-        borderRadius: compact ? 9 : 14,
-        backgroundColor: danger ? c.red : active ? c.blue : c.bg,
+        borderRadius: 30,
+        backgroundColor: danger ? c.red : active ? c.ink : c.bg,
         opacity: pressed ? 0.7 : 1,
       })}
     >
@@ -121,26 +127,56 @@ export function Page({
           alignSelf: "center",
           width: "100%",
           maxWidth: 560,
-          paddingHorizontal: 14,
-          paddingVertical: 12,
+          paddingHorizontal: 18,
+          paddingVertical: 14,
           gap: 9,
         }}
       >
         <View style={st.row}>
-          <Ionicons name="mail" size={24} color={c.blue} />
-          <Text
-            style={[
-              st.title,
-              {
-                fontSize: language === "ko" ? 19 : 16,
-                fontWeight: "700",
-                flex: 1,
-              },
-            ]}
+          <MaterialCommunityIcons
+            name="ticket-confirmation"
+            size={34}
+            color={c.coral}
+            style={{ transform: [{ rotate: "-44deg" }] }}
+          />
+          <View style={{ flex: 1, gap: 1 }}>
+            <Text
+              style={[
+                st.title,
+                {
+                  fontSize: language === "ko" ? 20 : 18,
+                  fontWeight: "800",
+                  letterSpacing: -0.65,
+                },
+              ]}
+            >
+              {tr("brand")}
+            </Text>
+            <Text style={{ fontSize: 12, color: c.muted }}>
+              {tr("subtitle")}
+            </Text>
+          </View>
+          {(demo || mock) && (
+            <Text style={{ fontSize: 10, color: c.muted }}>{tr("test")}</Text>
+          )}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr("mine")}
+            onPress={() => router.navigate("/mine")}
+            style={{
+              backgroundColor: c.card,
+              borderRadius: 11,
+              borderWidth: 1,
+              borderColor: c.line,
+              padding: 7,
+            }}
           >
-            {tr("brand")}
-          </Text>
-          {(demo || mock) && <Text style={st.badge}>{tr("test")}</Text>}
+            <MaterialCommunityIcons
+              name="ticket-confirmation-outline"
+              size={19}
+              color={c.ink}
+            />
+          </Pressable>
           <LanguageButton />
           {headerAction}
         </View>
@@ -157,7 +193,7 @@ export function Page({
               },
             ]}
           >
-            <Ionicons name="sparkles" size={16} color={c.blue} />
+            <Ionicons name="sparkles" size={16} color={c.coral} />
             <Text
               style={{
                 color: c.ink,
@@ -177,7 +213,7 @@ export function Page({
             style={{
               fontSize: 11,
               lineHeight: 17,
-              color: "#8B95A1",
+              color: "#84786B",
               textAlign: "center",
               marginVertical: 20,
             }}
@@ -208,13 +244,13 @@ export function Page({
         <View
           style={{
             flex: 1,
-            backgroundColor: "#191F2866",
+            backgroundColor: "#1F1C1866",
             justifyContent: "center",
             alignItems: "center",
           }}
         >
           <View style={st.card}>
-            <ActivityIndicator color={c.blue} />
+            <ActivityIndicator color={c.coral} />
             <Text style={st.text}>{mock ? tr("watching") : tr("loading")}</Text>
           </View>
         </View>
@@ -327,7 +363,7 @@ function ReportButton({ id, compact }: { id: string; compact: boolean }) {
                           name={
                             checked ? "radio-button-on" : "radio-button-off"
                           }
-                          color={checked ? c.blue : c.muted}
+                          color={checked ? c.coral : c.muted}
                           size={20}
                         />
                         <Text style={[st.text, { flex: 1 }]}>
